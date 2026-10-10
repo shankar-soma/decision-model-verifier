@@ -1,0 +1,278 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2026_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+
+
+\title{Verifiers That Know When They Are Unsure: \\ Project Proposal}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Sreenidhi Kumba Sathia Saravana \& Shankar Soma \& Surendra Chandrasekaran \\
+University of Maryland, College Park \\
+\texttt{\{nidhiks, nilesh04, schandr3\}@umd.edu}
+}
+
+\iclrfinalcopy % Uncommented so author names are visible for class submission.
+\usepackage{graphicx}
+\usepackage{float}
+\raggedbottom
+\begin{document}
+
+
+\maketitle
+
+% \begin{abstract}
+% Give general overview of project idea here
+% \end{abstract}
+
+% -----------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Motivation}
+\label{sec:motivation}
+
+Computer-use agents complete multi-step tasks that change the state of a
+real application, file system, or browser session. The correctness of an
+agent's work depends on that resulting state, and not just how good the final report looks or sounds. For example, a screenshot can show a successfully edited spreadsheet even though the actual file was never written. Additionally, a correct edit can also cause an unrelated change the user never asked for, such as a deleted sheet in the process. Therefore, a verifier needs to check two separate things. First, it needs to check whether the requested outcome actually happened. Second, it needs to check whether the action caused a side effect nobody asked for.
+
+Recent work has established that a "cascade" of deterministic, encoder-based,
+and LLM-based verifiers can outperform a single holistic LLM judge, at a fraction of the cost \citep{sage2026, ira2026, universalverifier2026}. However, they attach a verdict to a turn or a full trajectory, and not to the individual action that caused a failure. These systems can flag that "something went wrong", but it does not determine which specific action caused it. Another useful consideration that arises along this line of thinking is whether a given action was even necessary for success. The cascade from previous works seem to under detect the ignored-user-value failure class, reaching only 16 of 32 and 18 of 41 recall on their two benchmark slices. That failure class is about whether one specific action correctly wrote one specific value. We propose adding a counterfactual action replay module to a verification cascade. The module re-executes a trajectory with one action removed or reverted, then compares the resulting state against the task's success and side-effect conditions. This lets the verifier label each action as necessary, redundant, or harmful, instead of only judging the trajectory as a whole. As a secondary effect, these labels can also serve as an automatically generated calibration set. That set lets us attach a formal statistical guarantee to the verifier's abstention decisions without needing human-labeled trajectories.
+
+\subsection{Research Questions}
+\label{sec:research-questions}
+
+Our central question asks whether adding a counterfactual action-replay
+module improves a verification cascade, compared to an equivalent cascade without it. We break this into five concrete questions:
+
+\textbf{RQ1 (action attribution).} Does counterfactual action
+replay attribute actions as necessary, redundant, or harmful more
+accurately than asking an LLM directly which action caused a failure? For trajectories with a known failure or side effect, we remove or modify a candidate action, replay the trajectory, and compare the resulting state against the task's success and side-effect conditions. We compare this replay-derived attribution against direct LLM attribution, and we test whether it improves detection on failure classes existing cascades underdetect, such as the ignored-user-value class \citet{sage2026} report
+as their weakest.
+
+\textbf{RQ2 (mechanism and cost).} Where does replay help most?
+We test whether conditioning replay on the task's explicit goals and
+constraints improves detection of instruction-violating actions. We also
+test whether replacing part of the neural goal-completion channel with
+deterministic, replay-derived attribution reduces paid LLM calls per
+trajectory without losing recall. We also must characterize where replay fails to help. For example actions with irreversible side effects that cannot be cleanly isolated by removing a single action.
+
+\textbf{RQ3 (checker generation).} Can an LLM improve
+goal-completion verification by generating executable evaluator code from
+the task instruction, then running that code against the resulting
+application state, rather than judging goal completion through a semantic
+LLM call alone? We test whether pairing a generated executable check for
+the parts of a task that are checkable, with a semantic LLM call and
+replay-based attribution for the parts that are not, outperforms either
+approach alone.
+
+\textbf{RQ4 (evidence grounding).} Which forms of environment
+evidence best ground verifier judgments and action attribution? We ablate
+combinations of task instruction with trajectory, final state, and state
+diff, and separately ablate screenshots, DOM or accessibility trees, and
+combinations of these. We measure whether adding more evidence ever hurts
+verification or attribution accuracy. We test whether trajectory evidence helps detect temporary process violations that are no longer visible in the final state.
+
+\textbf{RQ5 (calibration).} Can independently labeled counterfactual examples be used to calibrate abstention on action-attribution decisions? Using examples where the correct action label is known, we set a confidence threshold below which the verifier abstains instead of predicting that an action is necessary, redundant, or harmful. We then test whether a threshold learned on desktop tasks still separates reliable from unreliable attributions on browser tasks.
+
+% -----------------------------------------------------------
+% -----------------------------------------------------------
+\section{Related Work}
+
+\noindent\textbf{AgentRewardBench \citep{agentrewardbench2025}.} This
+paper provides a set of labeled web agent trajectories. Human annotators
+label each trajectory for whether the agent's action actually succeeded,
+and separately for whether the action caused an unintended side effect.
+The authors use these labels to test how well existing LLM judges agree
+with human judgment, and find meaningful disagreement, especially on
+whether a trajectory caused a side effect. This benchmark is one of two
+assigned readings for our project brief, and it is the source of the
+two-label structure, success and side effect, that our project builds on.
+We use AgentRewardBench as our held-out browser-task slice for RQ5, since
+it lets us test whether a guarantee calibrated on desktop tasks still holds on a different kind of environment with its own separate ground truth.
+
+\noindent\textbf{OSWorld \citep{osworld2024}.} This paper introduces 369
+real desktop tasks spanning real applications such as office software,
+image editors, and file managers. Unlike benchmarks that rely on an LLM
+judgment for ground truth, OSWorld scores task completion with executable
+evaluation scripts that check the actual post-task state of a file or
+application. This paper is the other assigned reading for our project
+brief. We use OSWorld as our primary environment because its existing
+evaluation scripts are a natural source for the deterministic state diff
+checks our verifier depends on, and because its tasks give us a domain
+where ground truth can be checked exactly rather than estimated.
+
+\noindent\textbf{Conformal Risk Control \citep{conformalriskcontrol2022}.}
+This paper formalizes a method for calibrating a decision threshold on a
+held out calibration set, so that a chosen loss function stays below a
+target bound in expectation. The method makes no assumption about the
+distribution of the underlying model's outputs, which makes it usable with any verifier, deterministic or neural. To our knowledge, this method has not yet been applied to agent trajectory verification. We rely on it for RQ5, using the necessary, redundant, and harmful labels our replay module produces as an automatically generated calibration set in place of human annotation.
+
+      \noindent\textbf{Universal Verifier \citep{universalverifier2026}.} This
+paper builds an LLM based verifier for computer-use agent trajectories. It
+decomposes a single holistic judgment into a set of non-overlapping rubric criteria, and separates process reward, whether the agent followed a reasonable sequence of steps, from outcome reward, whether the agent reached the goal. The paper also introduces a divide and conquer scheme for handling long trajectories of screenshots. The authors release CUAVerifierBench, a set of human labeled computer-use trajectories, and report that holistic baseline judges such as WebVoyager and WebJudge reach false positive rates between 22 and 45 percent. This paper motivates the uncertainty focus of our project, but it does not include a deterministic verification layer, a calibrated abstention mechanism, or any attribution of a verdict to a specific action.
+
+\noindent\textbf{SAGE \citep{sage2026}.} This paper is architecturally the
+closest prior work to our proposed cascade. SAGE verifies task-oriented
+dialogue agents using a three stage cascade. The first stage applies
+deterministic rules to a state diff. The second stage uses a calibrated
+encoder model with a confidence margin that triggers abstention when the
+model is unsure. The third stage is an optional LLM fallback used only
+when the first two stages abstain. SAGE matches or exceeds a GPT-4.1
+holistic judge at zero marginal cost on most of its benchmark slices,
+because the large majority of criteria are resolved by the free
+deterministic and encoder stages before an LLM call is ever needed. SAGE's own ablation reports a clear weakness. Its cascade under detects the ignored-user-value failure class, the class that depends on whether one specific action correctly wrote one specific value. SAGE's confidence
+threshold is also tuned empirically to maximize accuracy on a development
+split, rather than calibrated to a formal statistical guarantee. Our
+project builds directly on SAGE's cascade design, and targets both of
+these gaps, first by adding action level attribution through
+counterfactual replay, and second by replacing the empirically tuned
+threshold with a calibrated guarantee as a secondary contribution.
+
+\noindent\textbf{IRA \citep{ira2026}.} This paper verifies GUI agent
+trajectories with a "propose then verify" framework. Given a task
+instruction and the post-execution environment, a vision language model
+first proposes explicit task completion conditions, then verifies each
+condition by invoking system tools, application tools, and GUI tools
+against the real environment state, rather than relying on a screenshot
+alone. IRA introduces GUI-RewardBench, a benchmark of 321 GUI task
+trajectories across ten desktop application categories, and reports 86.9
+percent accuracy on this benchmark. Like SAGE, IRA attaches its verdict to a turn or trajectory as a whole, and does not test whether a specific
+action was necessary for the outcome it verifies. IRA also does not
+attach a formal guarantee to its verification decisions. Our project
+differs from IRA by attributing a verdict to individual actions rather
+than proposed conditions, and by adding a calibrated abstention mechanism.
+
+\section{Evaluation \& Environment}
+\label{sec:eval_env}
+
+\subsection{Tasks}
+\label{sec:tasks}
+
+This project studies ordinary computer-use tasks in which correctness can depend on more than whether the requested result is visible at the end of an execution. The same underlying task may be used under several verification settings. The categories below therefore describe the property being tested rather than mutually exclusive application domains. 
+
+\subsubsection{Outcome-Verifiable Tasks}
+
+The simplest setting contains tasks with a machine-checkable target state. Examples include changing a specified spreadsheet value, renaming or moving a file, changing a document field, or updating a particular database record. These tasks provide the control condition for asking whether the requested outcome can be verified reliably from the resulting state
+
+\subsubsection{Goal Success with Side Effects}
+
+A second setting keeps the requested outcome correct while introducing a change the user did not request. For example, a spreadsheet value may be updated correctly while another cell is modified, a file may be copied successfully while the original is deleted. These executions separate goal completion from execution correctness and provide direct cases for testing whether state-difference checks identify collateral changes that a goal-only verifier overlooks.
+
+\subsubsection{State-Equivalent but Process-Incorrect Tasks}
+
+Some tasks will contain an explicit constraint on how the work may be performed. For example, an instruction may require information to be copied from a source spreadsheet without modifying that source. An execution could temporarily edit the source and later restore it, producing the correct final files while still violating the instruction. These cases test whether examining the action trajectory can identify process violations that are invisible in the final state.
+
+\subsubsection{Causally Ambiguous Executions}
+
+For action attribution, this project will select or construct multi-step executions in which several actions are plausible explanations for an observed failure or side effect. Suitable examples include multi-step spreadsheet edits, file-organization workflows, and transfers between spreadsheets and presentations. Candidate actions can then be removed or reverted when replay remains valid. These executions test whether counterfactual replay can identify necessary, redundant, and harmful actions more accurately than direct LLM attribution.
+
+\subsubsection{Mixed-Verifiability Tasks}
+
+A smaller set of tasks will contain both exact requirements and requirements that depend on visual or semantic interpretation. A presentation task, for example, may require a particular title and numerical value while also asking that a modified chart match the surrounding presentation. Exact values can be checked against structured application state, while the less structured requirement requires semantic evidence. These tasks test whether executable checks can verify precise requirements while semantic evaluation handles requirements that cannot be checked deterministically.
+
+\subsection{Benchmarks}
+\label{sec:benchmarks}
+
+Our primary benchmark is OSWorld, which has 369 real desktop tasks that run in virtual machines and come with executable evaluation scripts \citep{osworld2024}. The virtual machines can be reset to the same initial state, which makes replay possible, and the scripts give us exact goal checks. OSWorld mostly scores goals, so we will add side-effect checks to a subset of tasks by comparing the state of files and sheets that the task should not touch. For the browser transfer test, we use AgentRewardBench, which provides labeled web trajectories with separate success and side-effect labels \citep{agentrewardbench2025}. If we can match their setup, we will also compare against the numbers reported on CUAVerifierBench and GUI-RewardBench \citep{universalverifier2026, ira2026}.
+
+\subsection{Datasets}
+\label{sec:datasets}
+
+The study will combine existing human-labeled trajectories with execution data collected from the selected tasks.
+
+\subsubsection{Existing Trajectories}
+AgentRewardBench provides human-labeled trajectories for evaluating success and side-effect judgments independently of the proposed verifier.
+
+\subsubsection{Execution Data}
+For each OSWorld or controlled task, the project will record the instruction, initial state $S_0$, action trajectory $T$, final state $S_1$, and task outcome. Structured before-and-after state will also be retained where available to compute state differences.
+
+\subsubsection{Counterfactual Data}
+Selected trajectories will be replayed after removing or modifying candidate actions. Each replay will record the resulting state, replay validity, and whether the goal or side effect changes. Controlled tasks will provide known action-level labels where possible, allowing replay-based attribution to be evaluated independently.
+
+
+\subsection{Environments}
+\label{sec:environments}
+
+\subsubsection{OSWorld Environment}
+OSWorld will provide the primary execution environment for desktop tasks. Its reproducible task initialization and real applications make it suitable for collecting trajectories, inspecting final state, and restoring tasks for counterfactual replay \citep{osworld2024}. Experiments will focus on applications where the relevant state can be inspected reliably.
+
+\subsubsection{Controlled Local Environment}
+A lightweight local environment will support the constructed database and file-based tasks. Each task can be reset to an identical initial state before replay, allowing controlled interventions and deterministic comparison of the resulting state. This environment will be used to validate replay and side-effect detection under simpler, fully observable conditions before applying them to more complex OSWorld tasks.
+
+
+\section{Methodology}
+\label{sec:methodology}
+
+We propose a hybrid verification framework that combines state-grounded verification with counterfactual action replay. For a given task instruction and an agent trajectory, we first check whether the final environment state achieves the goal and whether the execution caused any unintended side effects. We consider both persistent side effects that remain in the final state and temporary process violations that occur during execution but are later reverted. Afterward, we replay the trajectory to determine how much each action contributed to the final outcome. Figure~\ref{fig:methodology} shows the proposed framework.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Flowchart.png}    
+    \caption{Overview of the proposed verification framework. 
+    Original and counterfactual executions are evaluated against the 
+    same goal and side-effect conditions. The counterfactual branch is 
+    repeated for each candidate action. Comparing outcomes 
+    enables action-level attribution, while the calibration layer 
+    allows abstention on uncertain cases.}
+    \label{fig:methodology}
+\end{figure}
+
+\subsection{Hybrid Verification}
+For each task, we check two questions: whether the requested goal was achieved and whether the execution caused an unintended side effect. Side effects that remain in the final state can be checked using the final environment state. Temporary process violations that are later reverted require us to also check the action trajectory. Whenever a condition can be checked directly from the environment state, we use an executable state-based check. For conditions that need semantic interpretation, we use an LLM-based verifier. We organize these as a cascade. The executable checks run first, the LLM is called only when the checks cannot decide, and the verifier abstains when it is still unsure. The same verification criteria are applied to both the original execution and its counterfactual replays. In our first experiments, we will write the executable checks by hand, using OSWorld's evaluation scripts where they exist. We then test whether an LLM can generate these checks from the task instruction (RQ3).
+
+\subsection{Counterfactual Action Replay}
+Our replay module decides the role of each action in a trajectory. For an action $a_i$, we remove or revert it and replay the remaining actions from the same initial state. We check the new final state $S^{-i}$ with the same goal and side-effect conditions used on the original final state $S$, using both final-state and trajectory evidence where required. We then compare the two results and label the action as follows.
+
+\begin{itemize}
+    \item \textbf{Necessary:} the goal passes in $S$ but fails in $S^{-i}$.
+    \item \textbf{Harmful:} removing $a_i$ eliminates a side effect, or turns a failed goal into a pass.
+    \item \textbf{Redundant:} removing $a_i$ changes neither the goal result nor the side effects.
+\end{itemize}
+
+If an action is both necessary and harmful, we report it as a trade-off case instead of forcing one label. Replay has three practical issues, and we plan for each of them.
+
+\noindent\textbf{Cost.} Replaying every action is expensive for long trajectories. We only replay actions that change the environment state, since an action with no state change is redundant by definition. Among the rest, a short ReAct-style reasoning step reads the task and the state changes and picks the actions most likely to matter. We measure how often this filter misses the true culprit.
+
+\noindent\textbf{Broken dependencies.} Removing an action can make later actions invalid. We detect these cases with a simple dependency graph of which actions read or write which parts of the state. We report them as replay failures instead of forcing a label.
+
+\noindent\textbf{Judge noise.} A noisy LLM judge could give different verdicts on the original and counterfactual states for reasons unrelated to the removed action. To reduce this, we run the judge at temperature zero. We only trust a difference in outcomes when it comes from an executable check, or when repeated judge calls agree. Otherwise, the action receives an abstain label.
+
+\subsection{Why We Expect Replay to Work}
+Direct LLM attribution is correlational, where the model guesses which action caused a failure based on patterns it has seen before. Replay is a causal intervention. We change one action, hold everything else fixed, and measure the actual result. This gives stronger evidence when several actions interact, for example when a later action overwrites an earlier correct one. These are the cases where direct attribution and template-based repair signals are most likely to fail.
+
+\subsection{Calibration and Abstention}
+We then explore whether replay-derived labels can help the verifier recognize uncertain cases. Instead of forcing a prediction for every action, the verifier can abstain when it lacks the confidence to make a reliable decision. We investigate conformal risk control as a way to calibrate this decision using a set of labeled examples. Existing cascades use one fixed threshold across all failure classes and domains \citep{sage2026}. We instead plan to calibrate a separate threshold for each failure class, since some classes are much harder to detect than others.
+
+\section{Future Plan}
+\label{sec:future}
+
+We will work in the order below. Our primary goal is RQ1 and RQ2. RQ3 is secondary, and RQ4 and RQ5 are more so supporting analysis that we report if time allows.
+
+\begin{enumerate}
+    \item \textbf{Environment Setup.} We set up the environment and hand pick five to ten simple trajectories with an obvious failure or side effect. We check that removing an action and replaying it produces a state difference we can detect. We also collect our first cost number, which is the average number of replays needed per trajectory.
+
+    \item \textbf{Baselines.} We build the hand-written executable checks and the LLM-only judge. We also reproduce a SAGE-style cascade without replay. We run all three on a small set of OSWorld tasks.
+
+    \item \textbf{Replay module.} We implement replay with the ReAct-style filter and the dependency graph. We compare replay attribution against direct LLM attribution, and we measure accuracy and paid LLM calls per trajectory. This is our midterm result.
+
+    \item \textbf{Checker generation.} We test whether an LLM can generate the executable checks from the task instruction, and we compare them against our hand-written checks.
+
+    \item \textbf{Calibration and evidence ablations.} We calibrate per-class thresholds with conformal risk control using replay-derived labels. We then run the evidence ablations and the browser transfer test on AgentRewardBench.
+
+    \item \textbf{Final evaluation and writing.} We conclude experiments, finish the analysis of failure cases, and write the report and presentation.
+\end{enumerate}
+{
+    \small
+    \bibliography{iclr2026_conference}
+    \bibliographystyle{iclr2026_conference}
+}
+
+\end{document}
