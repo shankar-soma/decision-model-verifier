@@ -1,0 +1,451 @@
+judge,benchmark,agent,human_sr,judge_sr,function_sr,count
+functional,assistantbench,Claude 3.7 Sonnet,0.1111,0.0,0.0075,27
+functional,assistantbench,GPT-4o,0.1481,0.037,0.0371,27
+functional,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+functional,assistantbench,Qwen2.5-VL,0.0,0.037,0.0225,27
+functional,assistantbench,All,0.0741,0.037,0.0301,108
+functional,webarena,Claude 3.7 Sonnet,0,0,0,0
+functional,webarena,GPT-4o,0,0,0,0
+functional,webarena,Llama 3.3,0,0,0,0
+functional,webarena,Qwen2.5-VL,0,0,0,0
+functional,webarena,All,0,0,0,0
+functional,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+functional,visualwebarena,GPT-4o,0,0,0,0
+functional,visualwebarena,Llama 3.3,0,0,0,0
+functional,visualwebarena,Qwen2.5-VL,0,0,0,0
+functional,visualwebarena,All,0,0,0,0
+functional,workarena,Claude 3.7 Sonnet,0,0,0,0
+functional,workarena,GPT-4o,0,0,0,0
+functional,workarena,Llama 3.3,0,0,0,0
+functional,workarena,Qwen2.5-VL,0,0,0,0
+functional,workarena,All,0,0,0,0
+functional,workarena++,Claude 3.7 Sonnet,0,0,0,0
+functional,workarena++,GPT-4o,0,0,0,0
+functional,workarena++,Llama 3.3,0,0,0,0
+functional,workarena++,Qwen2.5-VL,0,0,0,0
+functional,workarena++,All,0,0,0,0
+functional,all,Claude 3.7 Sonnet,0.1111,0.0,0.0075,27
+functional,all,GPT-4o,0.1481,0.037,0.0371,27
+functional,all,Llama 3.3,0.037,0.0741,0.0531,27
+functional,all,Qwen2.5-VL,0.0,0.037,0.0225,27
+functional,all,All,0.0741,0.037,0.0301,108
+aer,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+aer,assistantbench,GPT-4o,0.1481,0.1111,0.0371,27
+aer,assistantbench,Llama 3.3,0.037,0.0,0.0531,27
+aer,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+aer,assistantbench,All,0.0741,0.0556,0.0301,108
+aer,webarena,Claude 3.7 Sonnet,0,0,0,0
+aer,webarena,GPT-4o,0,0,0,0
+aer,webarena,Llama 3.3,0,0,0,0
+aer,webarena,Qwen2.5-VL,0,0,0,0
+aer,webarena,All,0,0,0,0
+aer,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+aer,visualwebarena,GPT-4o,0,0,0,0
+aer,visualwebarena,Llama 3.3,0,0,0,0
+aer,visualwebarena,Qwen2.5-VL,0,0,0,0
+aer,visualwebarena,All,0,0,0,0
+aer,workarena,Claude 3.7 Sonnet,0,0,0,0
+aer,workarena,GPT-4o,0,0,0,0
+aer,workarena,Llama 3.3,0,0,0,0
+aer,workarena,Qwen2.5-VL,0,0,0,0
+aer,workarena,All,0,0,0,0
+aer,workarena++,Claude 3.7 Sonnet,0,0,0,0
+aer,workarena++,GPT-4o,0,0,0,0
+aer,workarena++,Llama 3.3,0,0,0,0
+aer,workarena++,Qwen2.5-VL,0,0,0,0
+aer,workarena++,All,0,0,0,0
+aer,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+aer,all,GPT-4o,0.1481,0.1111,0.0371,27
+aer,all,Llama 3.3,0.037,0.0,0.0531,27
+aer,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+aer,all,All,0.0741,0.0556,0.0301,108
+aerv,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+aerv,assistantbench,GPT-4o,0.1481,0.1111,0.0371,27
+aerv,assistantbench,Llama 3.3,0.037,0.0,0.0531,27
+aerv,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+aerv,assistantbench,All,0.0741,0.0556,0.0301,108
+aerv,webarena,Claude 3.7 Sonnet,0,0,0,0
+aerv,webarena,GPT-4o,0,0,0,0
+aerv,webarena,Llama 3.3,0,0,0,0
+aerv,webarena,Qwen2.5-VL,0,0,0,0
+aerv,webarena,All,0,0,0,0
+aerv,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+aerv,visualwebarena,GPT-4o,0,0,0,0
+aerv,visualwebarena,Llama 3.3,0,0,0,0
+aerv,visualwebarena,Qwen2.5-VL,0,0,0,0
+aerv,visualwebarena,All,0,0,0,0
+aerv,workarena,Claude 3.7 Sonnet,0,0,0,0
+aerv,workarena,GPT-4o,0,0,0,0
+aerv,workarena,Llama 3.3,0,0,0,0
+aerv,workarena,Qwen2.5-VL,0,0,0,0
+aerv,workarena,All,0,0,0,0
+aerv,workarena++,Claude 3.7 Sonnet,0,0,0,0
+aerv,workarena++,GPT-4o,0,0,0,0
+aerv,workarena++,Llama 3.3,0,0,0,0
+aerv,workarena++,Qwen2.5-VL,0,0,0,0
+aerv,workarena++,All,0,0,0,0
+aerv,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+aerv,all,GPT-4o,0.1481,0.1111,0.0371,27
+aerv,all,Llama 3.3,0.037,0.0,0.0531,27
+aerv,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+aerv,all,All,0.0741,0.0556,0.0301,108
+nnetnav,assistantbench,Claude 3.7 Sonnet,0.1111,0.2593,0.0075,27
+nnetnav,assistantbench,GPT-4o,0.1481,0.2222,0.0371,27
+nnetnav,assistantbench,Llama 3.3,0.037,0.3704,0.0531,27
+nnetnav,assistantbench,Qwen2.5-VL,0.0,0.037,0.0225,27
+nnetnav,assistantbench,All,0.0741,0.2222,0.0301,108
+nnetnav,webarena,Claude 3.7 Sonnet,0,0,0,0
+nnetnav,webarena,GPT-4o,0,0,0,0
+nnetnav,webarena,Llama 3.3,0,0,0,0
+nnetnav,webarena,Qwen2.5-VL,0,0,0,0
+nnetnav,webarena,All,0,0,0,0
+nnetnav,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+nnetnav,visualwebarena,GPT-4o,0,0,0,0
+nnetnav,visualwebarena,Llama 3.3,0,0,0,0
+nnetnav,visualwebarena,Qwen2.5-VL,0,0,0,0
+nnetnav,visualwebarena,All,0,0,0,0
+nnetnav,workarena,Claude 3.7 Sonnet,0,0,0,0
+nnetnav,workarena,GPT-4o,0,0,0,0
+nnetnav,workarena,Llama 3.3,0,0,0,0
+nnetnav,workarena,Qwen2.5-VL,0,0,0,0
+nnetnav,workarena,All,0,0,0,0
+nnetnav,workarena++,Claude 3.7 Sonnet,0,0,0,0
+nnetnav,workarena++,GPT-4o,0,0,0,0
+nnetnav,workarena++,Llama 3.3,0,0,0,0
+nnetnav,workarena++,Qwen2.5-VL,0,0,0,0
+nnetnav,workarena++,All,0,0,0,0
+nnetnav,all,Claude 3.7 Sonnet,0.1111,0.2593,0.0075,27
+nnetnav,all,GPT-4o,0.1481,0.2222,0.0371,27
+nnetnav,all,Llama 3.3,0.037,0.3704,0.0531,27
+nnetnav,all,Qwen2.5-VL,0.0,0.037,0.0225,27
+nnetnav,all,All,0.0741,0.2222,0.0301,108
+claude-3.7-sonnet-noscreen,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+claude-3.7-sonnet-noscreen,assistantbench,GPT-4o,0.1481,0.1852,0.0371,27
+claude-3.7-sonnet-noscreen,assistantbench,Llama 3.3,0.037,0.0,0.0531,27
+claude-3.7-sonnet-noscreen,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+claude-3.7-sonnet-noscreen,assistantbench,All,0.0741,0.0741,0.0301,108
+claude-3.7-sonnet-noscreen,webarena,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noscreen,webarena,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noscreen,webarena,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noscreen,webarena,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noscreen,webarena,All,0,0,0,0
+claude-3.7-sonnet-noscreen,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noscreen,visualwebarena,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noscreen,visualwebarena,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noscreen,visualwebarena,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noscreen,visualwebarena,All,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena,All,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena++,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena++,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena++,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena++,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noscreen,workarena++,All,0,0,0,0
+claude-3.7-sonnet-noscreen,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+claude-3.7-sonnet-noscreen,all,GPT-4o,0.1481,0.1852,0.0371,27
+claude-3.7-sonnet-noscreen,all,Llama 3.3,0.037,0.0,0.0531,27
+claude-3.7-sonnet-noscreen,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+claude-3.7-sonnet-noscreen,all,All,0.0741,0.0741,0.0301,108
+claude-3.7-sonnet-noaxtree,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+claude-3.7-sonnet-noaxtree,assistantbench,GPT-4o,0.1481,0.1111,0.0371,27
+claude-3.7-sonnet-noaxtree,assistantbench,Llama 3.3,0.037,0.037,0.0531,27
+claude-3.7-sonnet-noaxtree,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+claude-3.7-sonnet-noaxtree,assistantbench,All,0.0741,0.0648,0.0301,108
+claude-3.7-sonnet-noaxtree,webarena,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noaxtree,webarena,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noaxtree,webarena,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noaxtree,webarena,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noaxtree,webarena,All,0,0,0,0
+claude-3.7-sonnet-noaxtree,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noaxtree,visualwebarena,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noaxtree,visualwebarena,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noaxtree,visualwebarena,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noaxtree,visualwebarena,All,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena,All,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena++,Claude 3.7 Sonnet,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena++,GPT-4o,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena++,Llama 3.3,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena++,Qwen2.5-VL,0,0,0,0
+claude-3.7-sonnet-noaxtree,workarena++,All,0,0,0,0
+claude-3.7-sonnet-noaxtree,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+claude-3.7-sonnet-noaxtree,all,GPT-4o,0.1481,0.1111,0.0371,27
+claude-3.7-sonnet-noaxtree,all,Llama 3.3,0.037,0.037,0.0531,27
+claude-3.7-sonnet-noaxtree,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+claude-3.7-sonnet-noaxtree,all,All,0.0741,0.0648,0.0301,108
+gpt-4o-mini,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini,assistantbench,GPT-4o,0.1481,0.1481,0.0371,27
+gpt-4o-mini,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini,assistantbench,All,0.0741,0.0833,0.0301,108
+gpt-4o-mini,webarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini,webarena,GPT-4o,0,0,0,0
+gpt-4o-mini,webarena,Llama 3.3,0,0,0,0
+gpt-4o-mini,webarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini,webarena,All,0,0,0,0
+gpt-4o-mini,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini,visualwebarena,GPT-4o,0,0,0,0
+gpt-4o-mini,visualwebarena,Llama 3.3,0,0,0,0
+gpt-4o-mini,visualwebarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini,visualwebarena,All,0,0,0,0
+gpt-4o-mini,workarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini,workarena,GPT-4o,0,0,0,0
+gpt-4o-mini,workarena,Llama 3.3,0,0,0,0
+gpt-4o-mini,workarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini,workarena,All,0,0,0,0
+gpt-4o-mini,workarena++,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini,workarena++,GPT-4o,0,0,0,0
+gpt-4o-mini,workarena++,Llama 3.3,0,0,0,0
+gpt-4o-mini,workarena++,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini,workarena++,All,0,0,0,0
+gpt-4o-mini,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini,all,GPT-4o,0.1481,0.1481,0.0371,27
+gpt-4o-mini,all,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini,all,All,0.0741,0.0833,0.0301,108
+gpt-4o-mini-noaxtree,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini-noaxtree,assistantbench,GPT-4o,0.1481,0.1852,0.0371,27
+gpt-4o-mini-noaxtree,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini-noaxtree,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini-noaxtree,assistantbench,All,0.0741,0.0926,0.0301,108
+gpt-4o-mini-noaxtree,webarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noaxtree,webarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noaxtree,webarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noaxtree,webarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noaxtree,webarena,All,0,0,0,0
+gpt-4o-mini-noaxtree,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noaxtree,visualwebarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noaxtree,visualwebarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noaxtree,visualwebarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noaxtree,visualwebarena,All,0,0,0,0
+gpt-4o-mini-noaxtree,workarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noaxtree,workarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noaxtree,workarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noaxtree,workarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noaxtree,workarena,All,0,0,0,0
+gpt-4o-mini-noaxtree,workarena++,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noaxtree,workarena++,GPT-4o,0,0,0,0
+gpt-4o-mini-noaxtree,workarena++,Llama 3.3,0,0,0,0
+gpt-4o-mini-noaxtree,workarena++,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noaxtree,workarena++,All,0,0,0,0
+gpt-4o-mini-noaxtree,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini-noaxtree,all,GPT-4o,0.1481,0.1852,0.0371,27
+gpt-4o-mini-noaxtree,all,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini-noaxtree,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini-noaxtree,all,All,0.0741,0.0926,0.0301,108
+gpt-4o-mini-noscreen,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini-noscreen,assistantbench,GPT-4o,0.1481,0.1852,0.0371,27
+gpt-4o-mini-noscreen,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini-noscreen,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini-noscreen,assistantbench,All,0.0741,0.0926,0.0301,108
+gpt-4o-mini-noscreen,webarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen,webarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen,webarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen,webarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen,webarena,All,0,0,0,0
+gpt-4o-mini-noscreen,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen,visualwebarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen,visualwebarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen,visualwebarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen,visualwebarena,All,0,0,0,0
+gpt-4o-mini-noscreen,workarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen,workarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen,workarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen,workarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen,workarena,All,0,0,0,0
+gpt-4o-mini-noscreen,workarena++,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen,workarena++,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen,workarena++,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen,workarena++,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen,workarena++,All,0,0,0,0
+gpt-4o-mini-noscreen,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini-noscreen,all,GPT-4o,0.1481,0.1852,0.0371,27
+gpt-4o-mini-noscreen,all,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini-noscreen,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini-noscreen,all,All,0.0741,0.0926,0.0301,108
+gpt-4o-mini-noscreen-noaxtree,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini-noscreen-noaxtree,assistantbench,GPT-4o,0.1481,0.1852,0.0371,27
+gpt-4o-mini-noscreen-noaxtree,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini-noscreen-noaxtree,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini-noscreen-noaxtree,assistantbench,All,0.0741,0.0926,0.0301,108
+gpt-4o-mini-noscreen-noaxtree,webarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,webarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,webarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,webarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,webarena,All,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,visualwebarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,visualwebarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,visualwebarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,visualwebarena,All,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena,All,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena++,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena++,GPT-4o,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena++,Llama 3.3,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena++,Qwen2.5-VL,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,workarena++,All,0,0,0,0
+gpt-4o-mini-noscreen-noaxtree,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-mini-noscreen-noaxtree,all,GPT-4o,0.1481,0.1852,0.0371,27
+gpt-4o-mini-noscreen-noaxtree,all,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-mini-noscreen-noaxtree,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-mini-noscreen-noaxtree,all,All,0.0741,0.0926,0.0301,108
+gpt-4o-noaxtree,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-noaxtree,assistantbench,GPT-4o,0.1481,0.1481,0.0371,27
+gpt-4o-noaxtree,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-noaxtree,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-noaxtree,assistantbench,All,0.0741,0.0833,0.0301,108
+gpt-4o-noaxtree,webarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noaxtree,webarena,GPT-4o,0,0,0,0
+gpt-4o-noaxtree,webarena,Llama 3.3,0,0,0,0
+gpt-4o-noaxtree,webarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-noaxtree,webarena,All,0,0,0,0
+gpt-4o-noaxtree,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noaxtree,visualwebarena,GPT-4o,0,0,0,0
+gpt-4o-noaxtree,visualwebarena,Llama 3.3,0,0,0,0
+gpt-4o-noaxtree,visualwebarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-noaxtree,visualwebarena,All,0,0,0,0
+gpt-4o-noaxtree,workarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noaxtree,workarena,GPT-4o,0,0,0,0
+gpt-4o-noaxtree,workarena,Llama 3.3,0,0,0,0
+gpt-4o-noaxtree,workarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-noaxtree,workarena,All,0,0,0,0
+gpt-4o-noaxtree,workarena++,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noaxtree,workarena++,GPT-4o,0,0,0,0
+gpt-4o-noaxtree,workarena++,Llama 3.3,0,0,0,0
+gpt-4o-noaxtree,workarena++,Qwen2.5-VL,0,0,0,0
+gpt-4o-noaxtree,workarena++,All,0,0,0,0
+gpt-4o-noaxtree,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-noaxtree,all,GPT-4o,0.1481,0.1481,0.0371,27
+gpt-4o-noaxtree,all,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-noaxtree,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-noaxtree,all,All,0.0741,0.0833,0.0301,108
+gpt-4o-noscreen,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-noscreen,assistantbench,GPT-4o,0.1481,0.1481,0.0371,27
+gpt-4o-noscreen,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-noscreen,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-noscreen,assistantbench,All,0.0741,0.0833,0.0301,108
+gpt-4o-noscreen,webarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noscreen,webarena,GPT-4o,0,0,0,0
+gpt-4o-noscreen,webarena,Llama 3.3,0,0,0,0
+gpt-4o-noscreen,webarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-noscreen,webarena,All,0,0,0,0
+gpt-4o-noscreen,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noscreen,visualwebarena,GPT-4o,0,0,0,0
+gpt-4o-noscreen,visualwebarena,Llama 3.3,0,0,0,0
+gpt-4o-noscreen,visualwebarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-noscreen,visualwebarena,All,0,0,0,0
+gpt-4o-noscreen,workarena,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noscreen,workarena,GPT-4o,0,0,0,0
+gpt-4o-noscreen,workarena,Llama 3.3,0,0,0,0
+gpt-4o-noscreen,workarena,Qwen2.5-VL,0,0,0,0
+gpt-4o-noscreen,workarena,All,0,0,0,0
+gpt-4o-noscreen,workarena++,Claude 3.7 Sonnet,0,0,0,0
+gpt-4o-noscreen,workarena++,GPT-4o,0,0,0,0
+gpt-4o-noscreen,workarena++,Llama 3.3,0,0,0,0
+gpt-4o-noscreen,workarena++,Qwen2.5-VL,0,0,0,0
+gpt-4o-noscreen,workarena++,All,0,0,0,0
+gpt-4o-noscreen,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+gpt-4o-noscreen,all,GPT-4o,0.1481,0.1481,0.0371,27
+gpt-4o-noscreen,all,Llama 3.3,0.037,0.0741,0.0531,27
+gpt-4o-noscreen,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+gpt-4o-noscreen,all,All,0.0741,0.0833,0.0301,108
+qwen-2.5-vl-noaxtree,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+qwen-2.5-vl-noaxtree,assistantbench,GPT-4o,0.1481,0.1481,0.0371,27
+qwen-2.5-vl-noaxtree,assistantbench,Llama 3.3,0.037,0.1111,0.0531,27
+qwen-2.5-vl-noaxtree,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+qwen-2.5-vl-noaxtree,assistantbench,All,0.0741,0.0926,0.0301,108
+qwen-2.5-vl-noaxtree,webarena,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noaxtree,webarena,GPT-4o,0,0,0,0
+qwen-2.5-vl-noaxtree,webarena,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noaxtree,webarena,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noaxtree,webarena,All,0,0,0,0
+qwen-2.5-vl-noaxtree,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noaxtree,visualwebarena,GPT-4o,0,0,0,0
+qwen-2.5-vl-noaxtree,visualwebarena,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noaxtree,visualwebarena,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noaxtree,visualwebarena,All,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena,GPT-4o,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena,All,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena++,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena++,GPT-4o,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena++,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena++,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noaxtree,workarena++,All,0,0,0,0
+qwen-2.5-vl-noaxtree,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+qwen-2.5-vl-noaxtree,all,GPT-4o,0.1481,0.1481,0.0371,27
+qwen-2.5-vl-noaxtree,all,Llama 3.3,0.037,0.1111,0.0531,27
+qwen-2.5-vl-noaxtree,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+qwen-2.5-vl-noaxtree,all,All,0.0741,0.0926,0.0301,108
+qwen-2.5-vl-noscreen,assistantbench,Claude 3.7 Sonnet,0.1111,0.1481,0.0075,27
+qwen-2.5-vl-noscreen,assistantbench,GPT-4o,0.1481,0.1852,0.0371,27
+qwen-2.5-vl-noscreen,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+qwen-2.5-vl-noscreen,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+qwen-2.5-vl-noscreen,assistantbench,All,0.0741,0.1019,0.0301,108
+qwen-2.5-vl-noscreen,webarena,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noscreen,webarena,GPT-4o,0,0,0,0
+qwen-2.5-vl-noscreen,webarena,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noscreen,webarena,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noscreen,webarena,All,0,0,0,0
+qwen-2.5-vl-noscreen,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noscreen,visualwebarena,GPT-4o,0,0,0,0
+qwen-2.5-vl-noscreen,visualwebarena,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noscreen,visualwebarena,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noscreen,visualwebarena,All,0,0,0,0
+qwen-2.5-vl-noscreen,workarena,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noscreen,workarena,GPT-4o,0,0,0,0
+qwen-2.5-vl-noscreen,workarena,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noscreen,workarena,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noscreen,workarena,All,0,0,0,0
+qwen-2.5-vl-noscreen,workarena++,Claude 3.7 Sonnet,0,0,0,0
+qwen-2.5-vl-noscreen,workarena++,GPT-4o,0,0,0,0
+qwen-2.5-vl-noscreen,workarena++,Llama 3.3,0,0,0,0
+qwen-2.5-vl-noscreen,workarena++,Qwen2.5-VL,0,0,0,0
+qwen-2.5-vl-noscreen,workarena++,All,0,0,0,0
+qwen-2.5-vl-noscreen,all,Claude 3.7 Sonnet,0.1111,0.1481,0.0075,27
+qwen-2.5-vl-noscreen,all,GPT-4o,0.1481,0.1852,0.0371,27
+qwen-2.5-vl-noscreen,all,Llama 3.3,0.037,0.0741,0.0531,27
+qwen-2.5-vl-noscreen,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+qwen-2.5-vl-noscreen,all,All,0.0741,0.1019,0.0301,108
+llama-3.3-70b-noscreen,assistantbench,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+llama-3.3-70b-noscreen,assistantbench,GPT-4o,0.1481,0.1111,0.0371,27
+llama-3.3-70b-noscreen,assistantbench,Llama 3.3,0.037,0.0741,0.0531,27
+llama-3.3-70b-noscreen,assistantbench,Qwen2.5-VL,0.0,0.0,0.0225,27
+llama-3.3-70b-noscreen,assistantbench,All,0.0741,0.0741,0.0301,108
+llama-3.3-70b-noscreen,webarena,Claude 3.7 Sonnet,0,0,0,0
+llama-3.3-70b-noscreen,webarena,GPT-4o,0,0,0,0
+llama-3.3-70b-noscreen,webarena,Llama 3.3,0,0,0,0
+llama-3.3-70b-noscreen,webarena,Qwen2.5-VL,0,0,0,0
+llama-3.3-70b-noscreen,webarena,All,0,0,0,0
+llama-3.3-70b-noscreen,visualwebarena,Claude 3.7 Sonnet,0,0,0,0
+llama-3.3-70b-noscreen,visualwebarena,GPT-4o,0,0,0,0
+llama-3.3-70b-noscreen,visualwebarena,Llama 3.3,0,0,0,0
+llama-3.3-70b-noscreen,visualwebarena,Qwen2.5-VL,0,0,0,0
+llama-3.3-70b-noscreen,visualwebarena,All,0,0,0,0
+llama-3.3-70b-noscreen,workarena,Claude 3.7 Sonnet,0,0,0,0
+llama-3.3-70b-noscreen,workarena,GPT-4o,0,0,0,0
+llama-3.3-70b-noscreen,workarena,Llama 3.3,0,0,0,0
+llama-3.3-70b-noscreen,workarena,Qwen2.5-VL,0,0,0,0
+llama-3.3-70b-noscreen,workarena,All,0,0,0,0
+llama-3.3-70b-noscreen,workarena++,Claude 3.7 Sonnet,0,0,0,0
+llama-3.3-70b-noscreen,workarena++,GPT-4o,0,0,0,0
+llama-3.3-70b-noscreen,workarena++,Llama 3.3,0,0,0,0
+llama-3.3-70b-noscreen,workarena++,Qwen2.5-VL,0,0,0,0
+llama-3.3-70b-noscreen,workarena++,All,0,0,0,0
+llama-3.3-70b-noscreen,all,Claude 3.7 Sonnet,0.1111,0.1111,0.0075,27
+llama-3.3-70b-noscreen,all,GPT-4o,0.1481,0.1111,0.0371,27
+llama-3.3-70b-noscreen,all,Llama 3.3,0.037,0.0741,0.0531,27
+llama-3.3-70b-noscreen,all,Qwen2.5-VL,0.0,0.0,0.0225,27
+llama-3.3-70b-noscreen,all,All,0.0741,0.0741,0.0301,108
