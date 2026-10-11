@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# downloaded benchmark data, too large to commit
+data/agent_reward_bench/
