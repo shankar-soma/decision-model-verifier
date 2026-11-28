@@ -93,15 +93,12 @@ Do steps 1 and 2 from Path A first. The GPU step needs Linux.
 **1. Add your keys**
 
 ```bash
-cp .env.example .env
+#.env
+JEV_API=<your Jev key>
+HF_TOKEN=<your Hugging Face token, optional>
 ```
 
-Open `.env` and fill in:
- 
-- `JEV_API`: a TypeSafe API key for the Jev model (required)
-- `HF_TOKEN`: a Hugging Face token (optional, for downloads)
-Then load it. The code reads environment variables and does **not** read `.env` by itself, so do this in every new
-terminal:
+Load it in the terminal. Alternatively, update ~/.bashrc or ~/.zshrc.
 
 ```bash
 set -a; source .env; set +a
