@@ -1,0 +1,1 @@
+{"chosen": "neutral_reasoned", "dev_auroc": {"neutral_reasoned": 0.8519753086419753, "strict_reasoned": 0.8495679012345679}, "model": "Qwen/Qwen3.8-27B"}

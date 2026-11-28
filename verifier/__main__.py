@@ -1,0 +1,91 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import time
+
+from verifier import followup, folds, per_change, released, reproduce
+from verifier.data import ROOT, official
+from verifier.models import JEV_USD_PER_M, LLM_MODEL
+from verifier.pipeline import collect_stage, devcheck, fit
+from verifier.questions import CHANGE_QUESTION
+from verifier.records import CHANGE_ARMS, INPUT_ARMS, MAIN_ARMS
+from verifier.report import report
+from verifier.runner import Runner
+
+STAGES = ["reproduce", "prepare", "devcheck", "jev", "llm", "fit", "report", "followup", "per-change", "folds", "released"]
+
+
+def parse(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="python -m verifier", description="Judge recorded web agent runs for success and side effects.",
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("stage", choices=STAGES)
+    parser.add_argument("--out", type=Path, help="output folder of the run")
+    parser.add_argument("--cleaned", type=Path, help="cleaned AgentRewardBench trajectories (prepare)")
+    parser.add_argument("--per-change-out", type=Path, help="folder for the LLM per-change answers")
+    parser.add_argument("--results", type=Path, default=ROOT / "results", help="published results (reproduce)")
+    parser.add_argument("--judge-cache", type=Path, help="folder written by the released stage; adds released-judge comparisons")
+    parser.add_argument("--judgments", type=Path, help="released judgment files")
+    parser.add_argument("--llm-model", default=LLM_MODEL)
+    parser.add_argument("--llm-url", default="http://localhost:8000/v1")
+    parser.add_argument("--llm-workers", type=int, default=32)
+    parser.add_argument("--jev-budget", type=float, default=2.5, help="stop before Jev spend exceeds this many dollars")
+    parser.add_argument("--timing-n", type=int, default=50)
+    parser.add_argument("--bootstrap", type=int, default=2000)
+    parser.add_argument("--refit", action="store_true", help="overwrite config.json (only before the test report is seen)")
+    parser.add_argument("--offline", action="store_true", help="never send a request; stop if a saved answer is missing")
+    parser.add_argument("--mock", action="store_true", help="fake model answers, for testing the pipeline")
+    args = parser.parse_args(argv)
+    if args.stage == "reproduce":
+        args.out = args.out or ROOT / "outputs" / f"reproduce_{time.strftime('%Y%m%d_%H%M%S')}"
+    elif args.out is None:
+        parser.error("--out is required")
+    if args.stage == "per-change" and args.per_change_out is None:
+        parser.error("--per-change-out is required")
+    if args.stage == "released" and args.judgments is None:
+        parser.error("--judgments is required")
+    return args
+
+
+def prepare_stage(runner: Runner) -> None:
+    keys = list(official("dev")) + list(official("test"))
+    rows = runner.inputs.load(keys)
+    print(f"prepared {len(keys)} runs")
+    if not all("texts" in rows[k] for k in keys):
+        return
+    # Rough upper estimate of the whole Jev stage (3 characters per token).
+    chars = sum(sum(len(rows[k]["texts"][a]) for a in INPUT_ARMS) + sum(len(rows[k]["texts"][a]) for a in MAIN_ARMS)
+                + len(CHANGE_QUESTION) * len(rows[k]["changes"]) * len(CHANGE_ARMS) + 4000 for k in keys)
+    print(f"jev stage, rough upper estimate: ${chars / 3 * JEV_USD_PER_M / 1e6:.2f}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse(argv)
+    if args.stage == "released":
+        released.build(args.judgments, args.out)
+    elif args.stage == "reproduce":
+        reproduce.run(args)
+    elif args.stage == "followup":
+        args.offline = True
+        followup.run(args)
+    elif args.stage == "folds":
+        args.offline = True
+        folds.run(args)
+    elif args.stage == "per-change":
+        per_change.run(args)
+    else:
+        runner = Runner(args)
+        if args.stage == "prepare":
+            prepare_stage(runner)
+        elif args.stage == "devcheck":
+            devcheck(runner)
+        elif args.stage in ("jev", "llm"):
+            collect_stage(runner, args.stage)
+        elif args.stage == "fit":
+            fit(runner)
+        else:
+            report(runner)
+
+
+if __name__ == "__main__":
+    main()

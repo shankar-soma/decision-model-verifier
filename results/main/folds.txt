@@ -1,0 +1,22 @@
+Test results over 50 random dev splits. Jev on the record alone: F1 73.2, precision 67.7.
+
+variant                        reported  median    min    max   change vs full, median [min, max]
+Ours (full)                        69.9    72.8   68.7   74.4
+- record (raw input)               67.5    72.3   66.4   74.6   F1 -0.2 [-6.9, +3.5]
+- change list                      70.2    69.4   63.8   72.8   F1 -3.0 [-9.5, +2.8]
+- page content                     73.1    72.0   68.1   73.7   F1 -0.9 [-5.2, +3.6]
+- checklist questions              69.3    71.1   66.9   73.6   F1 -1.5 [-6.9, +3.4]
+- side-effect questions            68.5    72.0   67.4   73.2   F1 -0.9 [-5.2, +3.8]
+- rule features                    72.9    72.2   70.7   74.4   F1 -0.3 [-2.9, +4.5]
+- second judge                     73.1    72.6   66.8   73.7   F1 +0.0 [-4.6, +4.2]
+- fitted combiner (average)        74.1    74.1   74.1   74.1   F1 +1.3 [-0.3, +5.3]
+
+Full system F1 above Jev alone in 36% of splits.
+- record (raw input)           F1 above full in  44% of splits, precision above full in  48%
+- change list                  F1 above full in  10% of splits, precision above full in  70%
+- page content                 F1 above full in  34% of splits, precision above full in  40%
+- checklist questions          F1 above full in  20% of splits, precision above full in  62%
+- side-effect questions        F1 above full in  22% of splits, precision above full in  60%
+- rule features                F1 above full in  44% of splits, precision above full in   4%
+- second judge                 F1 above full in  18% of splits, precision above full in  42%
+- fitted combiner (average)    F1 above full in  94% of splits, precision above full in  20%

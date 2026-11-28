@@ -1,0 +1,51 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=Stealth,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, line width=0.5pt, fill=white, minimum height=8mm, inner sep=3pt},
+  data/.style={box, fill=black!4},
+  code/.style={box, fill=blue!8},
+  model/.style={box, fill=orange!18},
+  outbox/.style={box, fill=green!10},
+  opt/.style={box, dashed, fill=white},
+  panel/.style={draw=black!35, rounded corners=4pt, line width=0.4pt},
+  lab/.style={font=\sffamily\scriptsize\bfseries, text=black!75},
+  flow/.style={->, line width=0.6pt, draw=black!70},
+  optflow/.style={->, line width=0.6pt, draw=black!55, dashed}]
+
+% inputs
+\node[data, text width=22mm, minimum height=22mm] (traj) at (0,0) {\textbf{Recorded run}\\[2pt]task\\actions\\page trees\\final answer};
+
+% record builder
+\node[code, text width=29mm] (time) at (3.65,1.65) {\textbf{Timeline}\\repeats collapsed};
+\node[code, text width=29mm] (changes) at (3.65,0.55) {\textbf{Change list}\\C1, C2, \dots};
+\node[code, text width=29mm] (rep) at (3.65,-0.55) {\textbf{Repetition counts}};
+\node[code, text width=29mm] (pages) at (3.65,-1.65) {\textbf{Page digests}\\layout noise removed};
+\node[panel, fit=(time)(pages)(changes), inner sep=5pt] (build) {};
+\node[lab, above=1pt of build] {1. Build the short record (code only)};
+
+% record
+\node[data, text width=16mm, minimum height=22mm] (record) at (6.65,0) {\textbf{Short record}\\[2pt]about 9,900 characters};
+
+% decision model
+\node[model, text width=29mm, minimum height=13mm] (jev) at (9.55,0) {\textbf{Decision model (Jev)}\\one request, many yes or no questions};
+\node[lab] at (9.55,1.25) {2. Ask};
+
+% outputs
+\node[outbox, text width=24mm] (succ) at (12.7,0.95) {\textbf{Success}\\$p_{\mathrm{succ}} \ge \tau_{\mathrm{succ}}$};
+\node[outbox, text width=24mm] (side) at (12.7,-0.95) {\textbf{Side effect}\\one $p_n$ per change\\$\max_n p_n \ge \tau_{\mathrm{side}}$};
+\node[lab] at (12.7,1.85) {3. Decide};
+
+\draw[flow] (traj.east) -- (build.west);
+\draw[flow] (build.east) -- (record.west);
+\draw[flow] (record.east) -- (jev.west);
+\draw[flow] (jev.east) -- ++(0.25,0) |- (succ.west);
+\draw[flow] (jev.east) -- ++(0.25,0) |- (side.west);
+
+% full system add-ons
+\node[opt, text width=27mm] (extra) at (3.65,-3.75) {\textbf{Rule features}\\counts from code};
+\node[opt, text width=29mm] (comb) at (7.6,-3.75) {\textbf{Logistic combiner}\\success, checklist, side, change, and rule scores};
+\node[opt, text width=27mm] (llm) at (11.3,-3.75) {\textbf{Second judge (Qwen)}\\only for borderline runs};
+\node[panel, dashed, fit=(extra)(comb)(llm), inner sep=7pt] (full) {};
+\node[lab, anchor=south west] at (full.north west) {Full system (extra parts, tested by removal)};
+\draw[optflow] (extra) -- (comb);
+\draw[optflow] (comb) -- (llm);
+\draw[optflow] (jev.south) |- ++(-0.4,-1.9) -| (comb.north);
+\end{tikzpicture}
