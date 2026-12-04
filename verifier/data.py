@@ -29,7 +29,8 @@ def read_jsonl(path: Path) -> list[dict]:
 
 def official(split: str, column: str = "trajectory_success") -> dict[tuple, int]:
     """(benchmark, task_id, agent) -> primary annotator's label, for 'dev' or 'test'. Unsure labels are left out."""
-    values = {"trajectory_success": ("Successful", "Unsuccessful"), "trajectory_side_effect": ("Yes", "No")}[column]
+    values = {"trajectory_success": ("Successful", "Unsuccessful"), "trajectory_side_effect": ("Yes", "No"),
+              "trajectory_looping": ("Yes", "No")}[column]
     with (ROOT / "data" / "official_splits.csv").open(encoding="utf-8-sig") as stream:
         part = {r["task_id"]: r["split"] for r in csv.DictReader(stream)}
     primary: dict[tuple, str] = {}

@@ -6,14 +6,15 @@ import time
 
 from verifier import followup, folds, per_change, released, reproduce
 from verifier.data import ROOT, official
-from verifier.models import JEV_USD_PER_M, LLM_MODEL
+from verifier.graph import stage as graph_stage
+from verifier.models import JEV_USD_PER_M, LLM_MODEL, load_env
 from verifier.pipeline import collect_stage, devcheck, fit
 from verifier.questions import CHANGE_QUESTION
 from verifier.records import CHANGE_ARMS, INPUT_ARMS, MAIN_ARMS
 from verifier.report import report
 from verifier.runner import Runner
 
-STAGES = ["reproduce", "prepare", "devcheck", "jev", "llm", "fit", "report", "followup", "per-change", "folds", "released"]
+STAGES = ["reproduce", "prepare", "devcheck", "jev", "llm", "fit", "report", "followup", "per-change", "folds", "released", "graph-build", "graph-diag", "graph-core", "graph-ask", "graph-score", "graph-fetch-build", "graph-test"]
 
 
 def parse(argv: list[str] | None = None) -> argparse.Namespace:
@@ -35,6 +36,9 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--refit", action="store_true", help="overwrite config.json (only before the test report is seen)")
     parser.add_argument("--offline", action="store_true", help="never send a request; stop if a saved answer is missing")
     parser.add_argument("--mock", action="store_true", help="fake model answers, for testing the pipeline")
+    parser.add_argument("--split", choices=["dev", "test"], default="dev", help="graph stages: which split to run on")
+    parser.add_argument("--scratch", type=Path, default=Path("D:/arb_tmp"), help="graph-fetch-build: where each raw file sits briefly")
+    parser.add_argument("--chat-model", default="gpt-6-luna", help="OpenAI model for requirement extraction (graph-ask)")
     args = parser.parse_args(argv)
     if args.stage == "reproduce":
         args.out = args.out or ROOT / "outputs" / f"reproduce_{time.strftime('%Y%m%d_%H%M%S')}"
@@ -60,8 +64,23 @@ def prepare_stage(runner: Runner) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    load_env()
     args = parse(argv)
-    if args.stage == "released":
+    if args.stage == "graph-build":
+        graph_stage.build_stage(args)
+    elif args.stage == "graph-diag":
+        graph_stage.diag_stage(args)
+    elif args.stage == "graph-core":
+        graph_stage.core_stage(args)
+    elif args.stage == "graph-ask":
+        graph_stage.ask_stage(args)
+    elif args.stage == "graph-score":
+        graph_stage.score_stage(args)
+    elif args.stage == "graph-fetch-build":
+        graph_stage.fetch_build_stage(args)
+    elif args.stage == "graph-test":
+        graph_stage.test_stage(args)
+    elif args.stage == "released":
         released.build(args.judgments, args.out)
     elif args.stage == "reproduce":
         reproduce.run(args)

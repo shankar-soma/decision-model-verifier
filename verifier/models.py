@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+from pathlib import Path
 import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -87,3 +88,15 @@ def mock_request(text: str, names: list[str]) -> dict:
     values = {n: int(digest(n, text)[:6], 16) / 16**6 for n in names}
     return {"values": values, "parsed": True, "usage": {"input_tokens": len(text) // 4, "output_tokens": 20,
             "prompt_tokens": len(text) // 4, "completion_tokens": 100}, "seconds": 0.01, "text": "mock"}
+
+
+def load_env(path: Path | None = None) -> None:
+    """Read KEY=VALUE lines from the repo's .env into the environment (existing variables win). Values are never printed."""
+    path = path or Path(__file__).resolve().parents[1] / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            name, value = line.split("=", 1)
+            os.environ.setdefault(name.strip(), value.strip().strip('"').strip("'"))

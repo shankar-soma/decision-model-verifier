@@ -3,6 +3,8 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 outputs/
+# AgentRewardBench trajectories (large; the dev copy lives on the D: drive)
+trajectories/
 # prepared inputs hold benchmark page content
 inputs.jsonl
 # LaTeX
