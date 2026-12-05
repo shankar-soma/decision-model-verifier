@@ -37,7 +37,7 @@ class Embedder:
                 with urlopen(req, timeout=120) as r:
                     data = json.load(r)["data"]
                 return [d["embedding"] for d in sorted(data, key=lambda d: d["index"])]
-            except (HTTPError, URLError) as error:
+            except (HTTPError, URLError, TimeoutError) as error:
                 code = getattr(error, "code", None)
                 if (code is None or code in (429, 500, 502, 503, 504)) and attempt < 4:
                     time.sleep(2 ** attempt * 3)

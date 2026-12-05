@@ -24,6 +24,7 @@ from verifier.graph.jev import GraphJev
 from verifier.graph.loops import candidates
 from verifier.graph.questions import LOOP_RUN
 from verifier.graph.render_concise import render_c
+from verifier.graph.requirements import by_goal, run_goal
 from verifier.graph.side_eval import C1_SHRINK, REQ_TITLE
 from verifier.graph.stage import GRAPH_BUDGET_CHARS, GRAPH_TOKEN_OFFSET, GRAPH_TOKENS_PER_CHAR, SHRINK, _auroc
 from verifier.metrics import interval, task_samples
@@ -39,7 +40,7 @@ def main() -> None:
     ap.add_argument("--estimate-only", action="store_true")
     args = ap.parse_args()
     load_env()
-    reqs = {r["task"]: r["requirements"] for r in read_jsonl(OUT / "requirements.jsonl")}
+    reqs = {k: r["requirements"] for k, r in by_goal(read_jsonl(OUT / "requirements.jsonl")).items()}
     report = {}
     for r in read_jsonl(Path("results/main/jev_responses.jsonl")):
         if r["arm"] == "record" and r["qset"] == "main":
@@ -59,7 +60,7 @@ def main() -> None:
             loops = candidates(g)
             across = across_visits(g)
             rr = render_c(g, across, run_facts(g), {k: loops[k] for k in ("a", "b", "c")},
-                          int(GRAPH_BUDGET_CHARS * shrink.get(g["key"], 1.0)), reqs["|".join(key[:2])], REQ_TITLE)
+                          int(GRAPH_BUDGET_CHARS * shrink.get(g["key"], 1.0)), reqs[run_goal(g)], REQ_TITLE)
             if rr["overflow"] or rr["survived"] < rr["must_keep"]:
                 sys.exit(f"render check failed for {g['key']}")
             chars.append(rr["chars"])

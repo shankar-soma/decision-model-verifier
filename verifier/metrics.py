@@ -30,11 +30,18 @@ def auroc(items: list[tuple[float, int]]) -> float | None:
     return float((rankdata(scores)[y].sum() - positives * (positives + 1) / 2) / (positives * negatives))
 
 
+def task_group(key) -> str:
+    """Task identity for resampling and folds. A run key (benchmark, task_id, agent) or a "benchmark|task_id" string.
+    VisualWebArena serves 100 tasks under two ids, N and resized.N, with the same goal; they are one task here."""
+    bench, task = (key.split("|")[:2] if isinstance(key, str) else key[:2])
+    return f"{bench}|{task.replace('.resized.', '.')}"
+
+
 def task_samples(keys: list[tuple], n: int = 2000, seed: int = 0) -> list[np.ndarray]:
     """Bootstrap index sets that resample whole tasks, so the agents on one task stay together."""
-    groups: dict[tuple, list] = {}
+    groups: dict[str, list] = {}
     for i, k in enumerate(keys):
-        groups.setdefault(k[:2], []).append(i)
+        groups.setdefault(task_group(k), []).append(i)
     members, rng = list(groups.values()), random.Random(seed)
     return [np.array([i for c in rng.choices(members, k=len(members)) for i in c]) for _ in range(n)]
 

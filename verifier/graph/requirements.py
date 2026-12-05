@@ -3,7 +3,7 @@
 Each requirement must be an exact span of the task (checked by code), and together the
 spans must cover the task's content words (checked by code). Failing a check gets one
 retry with the failure stated; a task still failing is kept but flagged. Results are
-frozen in requirements.jsonl: a task already there is never asked again.
+frozen in requirements.jsonl: a (task, goal text) already there is never asked again.
 """
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def _chat(model: str, messages: list[dict]) -> str:
                 time.sleep(2 ** attempt * 3)
                 continue
             raise RuntimeError(f"OpenAI HTTP {error.code}: {detail.get('code')} {(detail.get('message') or '')[:200]}") from None
-        except URLError:
+        except (URLError, TimeoutError):
             if attempt < 4:
                 time.sleep(2 ** attempt * 3)
                 continue
@@ -109,19 +109,28 @@ def extract(task: str, model: str) -> dict:
             "missing_words": final["missing_words"], "dropped_not_spans": final["not_spans"], "attempts": len(attempts)}
 
 
-def extract_all(goals: dict[str, str], path: Path, model: str) -> dict[str, dict]:
-    """goals: task id -> goal text. Frozen: tasks already in `path` are never asked again."""
-    frozen = {r["task"]: r for r in read_jsonl(path)}
-    todo = [t for t in goals if t not in frozen]
+def run_goal(graph: dict) -> tuple[str, str]:
+    """(task id, task text) of one run. Per-task GPT outputs are keyed by both: 89 WorkArena task ids give each
+    run its own goal (random user ids, names and values), so a task id alone does not identify the goal."""
+    return "|".join(graph["key"].split("|")[:2]), task_text(graph["goal"])
+
+
+def by_goal(rows: list[dict]) -> dict[tuple[str, str], dict]:
+    return {(r["task"], r["task_text"]): r for r in rows}
+
+
+def extract_all(goals, path: Path, model: str) -> dict[tuple[str, str], dict]:
+    """goals: iterable of (task id, task text). Frozen: a (task, text) already in `path` is never asked again."""
+    frozen = by_goal(read_jsonl(path))
+    todo = sorted({g for g in goals if g not in frozen})
     if todo:
         if not os.environ.get("OPENAI_API_KEY"):
             sys.exit("OPENAI_API_KEY is not set. Put it in decision-model-verifier/.env (never in chat).")
-        print(f"  extracting requirements for {len(todo)} tasks with {model} ({len(frozen)} frozen already)")
+        print(f"  extracting requirements for {len(todo)} goals with {model} ({len(frozen)} frozen already)")
         with path.open("a", encoding="utf-8") as stream:
-            for n, task_id in enumerate(todo, 1):
-                text = task_text(goals[task_id])
+            for n, (task_id, text) in enumerate(todo, 1):
                 row = {"task": task_id, "model": model, "task_text": text, **extract(text, model)}
-                frozen[task_id] = row
+                frozen[(task_id, text)] = row
                 stream.write(json.dumps(row, ensure_ascii=False) + "\n")
                 stream.flush()
                 if n % 20 == 0:
@@ -429,7 +438,7 @@ def extract_checklist_v6(task: str, model: str) -> dict:
 #     otherwise one retry naming the words (Universal Verifier, 2026: "phantom criteria").
 #  2. length rules only flag an item for the audit; they never force a retry (retries made the model cut
 #     items into fragments in v6).
-# Checklists are frozen in checklists_v7.jsonl: a task already there is never generated again.
+# Checklists are frozen in checklists_v7.jsonl: a (task, goal text) already there is never generated again.
 ACTION_WORDS = set("""identify answer answers give provide tell state report use find confirm check name set count
 whether value values field fields make made text""".split())
 
@@ -479,16 +488,17 @@ def extract_checklist_v7(task: str, model: str) -> dict:
             "attempts": attempts, **result}
 
 
-def checklists_v7(texts: dict[str, str], path: Path, model: str, workers: int = 6) -> dict[str, dict]:
-    """texts: task id -> task text. Frozen: tasks already in `path` are never generated again."""
+def checklists_v7(goals, path: Path, model: str, workers: int = 6) -> dict[tuple[str, str], dict]:
+    """goals: iterable of (task id, task text). Frozen: a (task, text) already in `path` is never generated again."""
     from concurrent.futures import ThreadPoolExecutor
-    frozen = {r["task"]: r for r in read_jsonl(path)}
-    todo = [t for t in texts if t not in frozen]
+    frozen = by_goal(read_jsonl(path))
+    todo = sorted({g for g in goals if g not in frozen})
     if todo:
         if not os.environ.get("OPENAI_API_KEY"):
             sys.exit("OPENAI_API_KEY is not set. Put it in decision-model-verifier/.env (never in chat).")
         with ThreadPoolExecutor(workers) as pool, path.open("a", encoding="utf-8") as stream:
-            for t, row in zip(todo, pool.map(lambda t: extract_checklist_v7(texts[t], model), todo)):
-                frozen[t] = {"task": t, "model": model, "task_text": texts[t], **row}
-                stream.write(json.dumps(frozen[t], ensure_ascii=False) + "\n")
+            for (t, text), row in zip(todo, pool.map(lambda g: extract_checklist_v7(g[1], model), todo)):
+                frozen[(t, text)] = {"task": t, "model": model, "task_text": text, **row}
+                stream.write(json.dumps(frozen[(t, text)], ensure_ascii=False) + "\n")
+                stream.flush()
     return frozen

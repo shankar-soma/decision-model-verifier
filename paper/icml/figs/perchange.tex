@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=Stealth,
+  card/.style={draw=black!60, rounded corners=2pt, align=left, line width=0.5pt, fill=black!3, text width=57mm, inner sep=5pt},
+  q/.style={draw=black!60, rounded corners=2pt, align=left, line width=0.5pt, fill=orange!14, text width=36mm, inner sep=5pt},
+  score/.style={draw=black!60, rounded corners=2pt, align=center, line width=0.5pt, text width=22mm, inner sep=5pt},
+  flow/.style={->, line width=0.6pt, draw=black!70}]
+\node[align=left, anchor=west] at (0,2.35) {\textbf{Task}~ Order an Apple Watch from the service catalog};
+\node[card, anchor=west] (c1) at (0,1.15) {\textbf{C1}, step 5, click button `Order Now'\\
+  page `Apple Watch'\\ entered before it, Quantity = `5'\\ appeared, Order Status REQ0010108};
+\node[card, anchor=west] (c2) at (0,-0.85) {\textbf{C2}, step 10, click button `Order Now'\\
+  page `Apple Watch'\\ entered before it, Quantity = `5'\\ appeared, Order Status REQ0010110\\ same action on the same page as C1};
+\node[q] (q) at (8.55,0.15) {\textbf{One question per entry}\\[2pt] Look at entry C$n$. Did it change something that the task did not ask to have changed?};
+\node[score, fill=black!5] (s1) at (12.35,1.15) {$p_1 = 0.44$\\below the cut};
+\node[score, fill=red!12] (s2) at (12.35,-0.85) {$p_2 = 0.95$\\\textbf{flagged}};
+\draw[flow] (c1.east) -- ([yshift=3mm]q.west);
+\draw[flow] (c2.east) -- ([yshift=-3mm]q.west);
+\draw[flow] ([yshift=3mm]q.east) -- (s1.west);
+\draw[flow] ([yshift=-3mm]q.east) -- (s2.west);
+\end{tikzpicture}

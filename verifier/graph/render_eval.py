@@ -30,7 +30,8 @@ from verifier.graph.loops import candidates
 from verifier.graph.questions import NOTE, SUCCESS, chunks
 from verifier.graph.render import render
 from verifier.graph.render_concise import render_b, render_c
-from verifier.graph.requirements import ACTION_WORDS, FILLER_V6, _chat, as_question_v5, content_words
+from verifier.graph.saved_answers import RENDER, save
+from verifier.graph.requirements import ACTION_WORDS, FILLER_V6, _chat, as_question_v5, by_goal, content_words, run_goal
 from verifier.graph.stage import (GRAPH_BUDGET_CHARS, GRAPH_TOKEN_OFFSET, GRAPH_TOKENS_PER_CHAR,
                                   QUESTIONS_PER_REQUEST, SHRINK, _auroc)
 from verifier.metrics import interval, task_samples
@@ -78,8 +79,8 @@ def relevance_all(runs: list[dict], cl: dict, model: str) -> dict[str, list[int]
     cache = {r["id"]: r["scores"] for r in read_jsonl(RELEVANCE_PATH)} if RELEVANCE_PATH.exists() else {}
     todo = {}
     for r in runs:
-        items = [i["item"] for i in cl[r["task"]]["checklist"]]
-        task = cl[r["task"]]["task_text"] if "task_text" in cl[r["task"]] else r["graph"]["goal"]
+        items = [i["item"] for i in cl[r["goal"]]["checklist"]]
+        task = cl[r["goal"]]["task_text"] if "task_text" in cl[r["goal"]] else r["graph"]["goal"]
         final = r["graph"]["states"][-1]["l0"]
         for s in r["graph"]["states"]:
             if s["l0"] == final:
@@ -124,7 +125,8 @@ def main() -> None:
     args = ap.parse_args()
     load_env()
 
-    cl = {r["task"]: r for r in read_jsonl(OUT / "checklists_v7.jsonl")}
+    cl = by_goal(read_jsonl(OUT / "checklists_v7.jsonl"))
+    cl_tasks = {t for t, _ in cl}
     print("1. runs of the 90 checklist tasks with a success label (dev + test)")
     runs = []
     for split in ("dev", "test"):
@@ -134,8 +136,12 @@ def main() -> None:
             g = json.loads(line)
             key = tuple(g["key"].split("|"))
             task = "|".join(key[:2])
-            if task in cl and key in labels and cl[task]["checklist"]:
-                runs.append({"key": key, "task": task, "split": split, "y": labels[key], "graph": g, "old": answers[g["key"]]})
+            if task in cl_tasks and key in labels:
+                if run_goal(g) not in cl:
+                    sys.exit(f"no checklist for the goal of {g['key']}: run python -m verifier.graph.checklist_eval first")
+                if not cl[run_goal(g)]["checklist"]:
+                    continue
+                runs.append({"key": key, "task": task, "goal": run_goal(g), "split": split, "y": labels[key], "graph": g, "old": answers[g["key"]]})
     print(f"  {len(runs)} runs, {sum(r['y'] for r in runs)} successes, {len({r['task'] for r in runs})} tasks")
 
     print("2. relevance of each page to the checklist (C2 only; OpenAI)")
@@ -148,7 +154,7 @@ def main() -> None:
     jobs, parts = [], []
     for r in runs:
         g = r["graph"]
-        items = [i["item"] for i in cl[r["task"]]["checklist"]]
+        items = [i["item"] for i in cl[r["goal"]]["checklist"]]
         loops = candidates(g)
         loops = {k: loops[k] for k in ("a", "b", "c")}
         across, facts = across_visits(g), run_facts(g)
@@ -211,11 +217,12 @@ def main() -> None:
     got: dict = {}
     for (r, v), row in zip(parts, jev.collect(jobs)):
         got.setdefault((r["key"], v), {}).update(row["values"])
+    save(RENDER, {v: {"|".join(r["key"]): got[(r["key"], v)] for r in runs} for v in VARIANTS}, "render_eval")
 
     print("5. scores")
     y = np.array([r["y"] for r in runs])
     tasks = [r["task"] for r in runs]
-    n_items = {r["key"]: len(cl[r["task"]]["checklist"]) for r in runs}
+    n_items = {r["key"]: len(cl[r["goal"]]["checklist"]) for r in runs}
     scores = {}
     for v in VARIANTS:
         whole = np.array([got[(r["key"], v)]["success"] for r in runs], dtype=float)

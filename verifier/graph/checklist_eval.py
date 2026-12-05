@@ -24,10 +24,10 @@ from verifier.graph.jev import GraphJev
 from verifier.graph.loops import candidates
 from verifier.graph.questions import NOTE, SUCCESS, chunks
 from verifier.graph.render import render
-from verifier.graph.requirements import as_question_v5, checklists_v7
+from verifier.graph.requirements import as_question_v5, checklists_v7, run_goal
 from verifier.graph.stage import (GRAPH_BUDGET_CHARS, GRAPH_TOKEN_OFFSET, GRAPH_TOKENS_PER_CHAR,
                                   QUESTIONS_PER_REQUEST, SHRINK, _auroc)
-from verifier.metrics import best_threshold, interval, prf, task_samples
+from verifier.metrics import best_threshold, interval, prf, task_group, task_samples
 from verifier.models import load_env
 
 OUT = Path("outputs/graph")
@@ -35,6 +35,10 @@ TITLE = "CHECKLIST (what a correct run must do)"
 
 
 def write_audit(rows: list[dict], groups: dict[str, str], path: Path) -> None:
+    """Hand-check sheet. Never overwritten: the user's verdicts in an existing sheet must survive a re-run."""
+    if path.exists():
+        print(f"  audit sheet already exists, left as is: {path}")
+        return
     with path.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["task_n", "group", "task", "task_text", "analysis", "item", "checklist_item", "question_sent_to_jev",
@@ -50,10 +54,12 @@ def write_audit(rows: list[dict], groups: dict[str, str], path: Path) -> None:
                             k, i["item"], as_question_v5(i["item"]), " | ".join(i["from"]), "; ".join(flags), "", ""])
             w.writerow([t, groups[r["task"]], name, "", "", "MISSING",
                         "(write any requirement the checklist left out; blank if none)", "", "", "", "", ""])
+    print(f"  wrote {path}")
 
 
 def cv_f1(scores: np.ndarray, y: np.ndarray, tasks: list[str], seeds: int = 50, folds: int = 5) -> list[float]:
     """Task-grouped CV: the cut-off is chosen on the other folds, never on the runs it is applied to."""
+    tasks = [task_group(t) for t in tasks]
     names = sorted(set(tasks))
     out = []
     for seed in range(seeds):
@@ -79,13 +85,12 @@ def main() -> None:
     groups = {r["task"]: r["group"] for r in trial}
     texts = {r["task"]: r["task_text"] for r in trial}
     print(f"1. v7 checklists for {len(texts)} tasks (frozen in checklists_v7.jsonl)")
-    cl = checklists_v7(texts, OUT / "checklists_v7.jsonl", args.chat_model)
-    rows = [cl[t] for t in texts]
+    cl = checklists_v7([(t, x) for t, x in texts.items()], OUT / "checklists_v7.jsonl", args.chat_model)
+    rows = [cl[(t, x)] for t, x in texts.items()]
     print(f"  passed checks {sum(r['ok'] for r in rows)}/{len(rows)}; retried {sum(r['attempts'] > 1 for r in rows)}; "
           f"items {sum(len(r['checklist']) for r in rows)}; still with words not in task: "
           f"{sum(len(r['phantom']) for r in rows)} items; length-flagged: {sum(len(r['length_flags']) for r in rows)} items")
     write_audit(rows, groups, OUT / "labels" / "checklist_v7_audit.csv")
-    print("  wrote labels/checklist_v7_audit.csv")
 
     print("2. runs of these tasks with a success label (dev + test)")
     runs = []
@@ -96,8 +101,12 @@ def main() -> None:
             g = json.loads(line)
             key = tuple(g["key"].split("|"))
             task = "|".join(key[:2])
-            if task in cl and key in labels and cl[task]["checklist"]:
-                runs.append({"key": key, "task": task, "split": split, "y": labels[key], "graph": g, "old": answers[g["key"]]})
+            if task in texts and key in labels:
+                runs.append({"key": key, "task": task, "goal": run_goal(g), "split": split, "y": labels[key], "graph": g,
+                             "old": answers[g["key"]]})
+    # each run is judged against the checklist of its own goal (89 WorkArena task ids change the goal per run)
+    cl = checklists_v7([r["goal"] for r in runs], OUT / "checklists_v7.jsonl", args.chat_model)
+    runs = [r for r in runs if cl[r["goal"]]["checklist"]]
     print(f"  {len(runs)} runs ({sum(r['split'] == 'dev' for r in runs)} dev, {sum(r['split'] == 'test' for r in runs)} test), "
           f"{sum(r['y'] for r in runs)} successes, {len({r['task'] for r in runs})} tasks")
 
@@ -105,7 +114,7 @@ def main() -> None:
     jobs, parts = [], []
     for r in runs:
         g = r["graph"]
-        items = [i["item"] for i in cl[r["task"]]["checklist"]]
+        items = [i["item"] for i in cl[r["goal"]]["checklist"]]
         loops = candidates(g)
         rr = render(g, across_visits(g), run_facts(g), {k: loops[k] for k in ("a", "b", "c")},
                     int(GRAPH_BUDGET_CHARS * SHRINK.get(g["key"], 1.0)), items, TITLE)
@@ -129,7 +138,7 @@ def main() -> None:
             report[tuple(line["key"])] = line["values"]["success"]
     y = np.array([r["y"] for r in runs])
     tasks = [r["task"] for r in runs]
-    chk = lambda r: [got[r["key"]][f"chk_{k}"] for k in range(1, len(cl[r["task"]]["checklist"]) + 1)]
+    chk = lambda r: [got[r["key"]][f"chk_{k}"] for k in range(1, len(cl[r["goal"]]["checklist"]) + 1)]
     old_req = lambda r, how, w=None: S.success_req(r["old"], how, w)
     scores = {
         "BASELINE record, whole-run (report)": [report[r["key"]] for r in runs],

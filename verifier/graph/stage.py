@@ -297,7 +297,7 @@ SHRINK = {"assistantbench|assistantbench.improved.validation.10|GenericAgent-met
 AUDIT_TASKS = 30
 
 
-def _write_audit(path: Path, reqs: dict[str, dict], tasks: list[str]) -> None:
+def _write_audit(path: Path, reqs: dict[tuple[str, str], dict], tasks: list[tuple[str, str]]) -> None:
     """CSV for the user's hand check of requirement extraction. Never overwritten."""
     import csv
     import random
@@ -312,8 +312,8 @@ def _write_audit(path: Path, reqs: dict[str, dict], tasks: list[str]) -> None:
         for t in sample:
             r = reqs[t]
             for i, span in enumerate(r["requirements"], 1):
-                w.writerow([t, r["task_text"] if i == 1 else "", f"R{i}", span, "", ""])
-            w.writerow([t, "", "missing", "(list any requirement the extraction missed, or leave empty)", "", ""])
+                w.writerow([t[0], r["task_text"] if i == 1 else "", f"R{i}", span, "", ""])
+            w.writerow([t[0], "", "missing", "(list any requirement the extraction missed, or leave empty)", "", ""])
     print(f"  wrote hand-check sheet for {len(sample)} tasks: {path}")
 
 
@@ -326,21 +326,18 @@ def ask_stage(args) -> None:
     from verifier.graph.loops import _merge, all_action_texts, candidates, near_duplicates_semantic, segment_text
     from verifier.graph.questions import LOOP_SEGMENT, WORDINGS, chunks, run_questions
     from verifier.graph.render import render
-    from verifier.graph.requirements import extract_all
+    from verifier.graph.requirements import extract_all, run_goal
     if args.mock:
         sys.exit("graph stages never use --mock: results come from real runs only")
     graphs = [json.loads(line) for line in (args.out / f"graphs_{args.split}.jsonl").open(encoding="utf-8")]
-    task_of = lambda g: "|".join(g["key"].split("|")[:2])
 
     print("1. requirements")
-    goals = {}
-    for g in graphs:
-        goals.setdefault(task_of(g), g["goal"])
+    goals = sorted({run_goal(g) for g in graphs})
     reqs = extract_all(goals, args.out / "requirements.jsonl", args.chat_model)
     bad = [t for t in goals if not reqs[t]["ok"]]
-    print(f"  {len(goals)} tasks; passed both code checks: {len(goals) - len(bad)}; flagged: {len(bad)}"
-          + (f" e.g. {bad[:3]}" if bad else ""))
-    _write_audit(args.out / "labels" / "requirements_audit.csv", reqs, list(goals))
+    print(f"  {len(goals)} goals ({len({t for t, _ in goals})} tasks); passed both code checks: {len(goals) - len(bad)}; "
+          f"flagged: {len(bad)}" + (f" e.g. {bad[:3]}" if bad else ""))
+    _write_audit(args.out / "labels" / "requirements_audit.csv", reqs, goals)
 
     print("2. embeddings for loop detector (c)")
     embedder = Embedder(args.out / "embeddings.jsonl")
@@ -355,7 +352,7 @@ def ask_stage(args) -> None:
         loops = candidates(g)
         loops["c_semantic"] = near_duplicates_semantic(g, vectors)
         loops["any"] = _merge(loops["any"] + loops["c_semantic"])
-        requirements = reqs[task_of(g)]["requirements"]
+        requirements = reqs[run_goal(g)]["requirements"]
         r = render(g, across, facts, {k: loops[k] for k in ("a", "b", "c")},
                    int(GRAPH_BUDGET_CHARS * SHRINK.get(g["key"], 1.0)), requirements)
         if r["overflow"] or r["survived"] < r["must_keep"]:
@@ -485,8 +482,11 @@ def score_stage(args) -> None:
     success, side_v, loop = labels["success"], labels["side"], labels["loop"]
     result, frozen = {}, {}
     for label, variants in (("success", success), ("side", side_v), ("loop", loop)):
-        yy = y[label]
-        f1 = {name: np.array(_cv_f1(s, yy, keys)) for name, s in variants.items()}
+        has = y[label] >= 0  # score only runs with this label; -1 (unsure) would count as a positive in auroc
+        yy = y[label][has]
+        variants = {n: np.asarray(v)[has] for n, v in variants.items()}
+        label_keys = [k for k, h in zip(keys, has) if h]
+        f1 = {name: np.array(_cv_f1(s, yy, label_keys)) for name, s in variants.items()}
         main = next(n for n in variants if n.startswith("MAIN"))
         rows = {}
         for name, s in variants.items():

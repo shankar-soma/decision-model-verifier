@@ -6,7 +6,7 @@ import random
 import numpy as np
 
 from verifier.data import CHANGE_FEATURES, OTHER_FEATURES, ROOT
-from verifier.metrics import best_threshold, prf
+from verifier.metrics import best_threshold, prf, task_group
 from verifier.questions import CHECKLIST
 from verifier.records import CHANGE_ARMS
 from verifier.runner import worst_change
@@ -17,10 +17,11 @@ N_FOLDS = 5
 
 def dev_folds(keys: list[tuple], seed: int | None = None) -> np.ndarray:
     """Cross-validation fold of each dev run. All runs of one task share a fold."""
-    tasks = ["|".join(k[:2]) for k in keys]
-    if seed is None:
+    if seed is None:  # the saved folds (data/dev_folds.json) are frozen and keyed by the raw task id
+        tasks = ["|".join(k[:2]) for k in keys]
         saved = json.loads((ROOT / "data" / "dev_folds.json").read_text())
         return np.array([saved[str(t)] for t in tasks])
+    tasks = [task_group(k) for k in keys]
     unique = sorted(set(tasks))
     random.Random(seed).shuffle(unique)
     fold_of = {t: i % N_FOLDS for i, t in enumerate(unique)}

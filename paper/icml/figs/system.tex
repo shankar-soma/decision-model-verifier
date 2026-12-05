@@ -1,0 +1,78 @@
+\begin{tikzpicture}[font=\sffamily\footnotesize, >=Stealth,
+  box/.style={draw=black!65, rounded corners=3pt, align=center, line width=0.55pt, fill=white, inner sep=4pt},
+  data/.style={box, fill=black!5},
+  code/.style={box, fill=blue!8},
+  gpt/.style={box, fill=violet!12},
+  emb/.style={box, fill=teal!14},
+  model/.style={box, fill=orange!22},
+  outbox/.style={box, fill=green!12},
+  opt/.style={box, dashed, draw=black!50, text=black!70},
+  head/.style={font=\sffamily\footnotesize\bfseries, text=black!75},
+  flow/.style={->, line width=0.7pt, draw=black!70},
+  dflow/.style={->, line width=0.7pt, draw=black!50, dashed},
+  note/.style={font=\sffamily\scriptsize, text=black!65, align=center}]
+
+% ---- column heads
+\node[head] at (0,4.3) {Input};
+\node[head] at (4.2,4.3) {1. Code builds the text};
+\node[head] at (8.9,4.3) {2. Questions};
+\node[head] at (12.6,4.3) {3. Decision model};
+\node[head] at (16.4,4.3) {4. Score (test AUROC)};
+
+% ---- input
+\node[data, text width=20mm, minimum height=26mm] (run) at (0,1.3) {\textbf{Recorded run}\\[3pt]task\\actions\\pages\\final answer};
+
+% ---- row 1: short record
+\node[code, text width=34mm, minimum height=15mm] (rec) at (4.2,2.9) {\textbf{Stage 1: short record}\\timeline, change list,\\page summaries};
+\node[code, text width=34mm, minimum height=15mm] (q1) at (8.9,2.9) {success?\\harm? for each change};
+
+% ---- row 2: graph
+\node[code, text width=34mm, minimum height=19mm] (graph) at (4.2,0.4) {\textbf{Stage 2: run graph}\\pages = states\\actions = edges\\written as text};
+\node[code, text width=34mm, minimum height=19mm] (q2) at (8.9,0.4) {success? per requirement\\harm? per commit edge\\changed? per revisited page\\loop? per flagged stretch};
+\node[gpt, text width=30mm] (gpt) at (8.9,-1.65) {GPT splits the task\\into requirements};
+
+% ---- Jev (shared by both rows)
+\node[model, text width=22mm, minimum height=44mm] (jev) at (12.6,1.65) {\textbf{Jev}\\[3pt]reads one text,\\returns a yes\\probability\\per question};
+
+% ---- row 3: embeddings
+\node[emb, text width=34mm, minimum height=12mm] (emb) at (4.2,-3.0) {\textbf{Page embeddings}\\one vector per page};
+\node[emb, text width=34mm, minimum height=12mm] (rev) at (8.9,-3.0) {count returns to a\\near-identical page};
+
+% ---- outputs
+\node[outbox, text width=28mm, minimum height=13mm] (succ) at (16.4,2.9) {\textbf{Success}\\record .908\\graph .893--.913};
+\node[outbox, text width=28mm, minimum height=13mm] (side) at (16.4,1.1) {\textbf{Side effect}\\record, per change .726\\graph .684};
+\node[outbox, text width=28mm, minimum height=13mm] (loop) at (16.4,-0.7) {\textbf{Looping}\\graph .927\\+ revisits .936$^\dagger$};
+
+% ---- not kept
+\node[opt, text width=40mm] (full) at (8.9,5.35) {full system: + rule features, fitted\\combiner, Qwen judge (not kept)};
+
+% ---- arrows
+\draw[flow] (run.east) ++(0,1.6) -- (rec.west);
+\draw[flow] (run.east) ++(0,-0.9) -- (graph.west);
+\draw[flow] (run.south) |- (emb.west);
+\draw[flow] (rec) -- (q1);
+\draw[flow] (graph) -- (q2);
+\draw[flow] (gpt) -- (q2);
+\draw[flow] (q1.east) -- (q1.east -| jev.west);
+\draw[flow] (q2.east) -- (q2.east -| jev.west);
+\draw[flow] (jev.east |- succ.west) -- (succ.west);
+\draw[flow] (jev.east |- side.west) -- (side.west);
+\draw[flow] (jev.east |- loop.west) -- (loop.west);
+\draw[flow] (emb) -- (rev);
+\draw[flow] (rev.east) -| node[pos=0.25, below, note] {no decision model} (loop.south);
+\draw[dflow] (q1.north) -- (full.south);
+\draw[densely dotted, line width=0.7pt, draw=blue!60] (rec.south) -- node[note, right] {same change rule} (graph.north);
+
+% ---- legend
+\node[data, minimum width=5mm, minimum height=3.5mm, inner sep=0pt] (k1) at (0.6,-4.35) {};
+\node[note, anchor=west] at (k1.east) {run data};
+\node[code, minimum width=5mm, minimum height=3.5mm, inner sep=0pt] (k2) at (2.9,-4.35) {};
+\node[note, anchor=west] at (k2.east) {code};
+\node[gpt, minimum width=5mm, minimum height=3.5mm, inner sep=0pt] (k3) at (4.6,-4.35) {};
+\node[note, anchor=west] at (k3.east) {GPT (task text only)};
+\node[emb, minimum width=5mm, minimum height=3.5mm, inner sep=0pt] (k4) at (8.0,-4.35) {};
+\node[note, anchor=west] at (k4.east) {embeddings};
+\node[model, minimum width=5mm, minimum height=3.5mm, inner sep=0pt] (k5) at (10.4,-4.35) {};
+\node[note, anchor=west] at (k5.east) {decision model};
+\node[note, anchor=west] at (13.2,-4.35) {$\dagger$ exploratory (reuses test runs)};
+\end{tikzpicture}

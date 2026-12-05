@@ -24,6 +24,8 @@ from verifier.data import official, read_jsonl
 from verifier.graph import score as S
 from verifier.graph.checklist_eval import cv_f1
 from verifier.graph.evidence import across_visits
+from verifier.graph.requirements import by_goal, run_goal
+from verifier.graph.saved_answers import RENDER, SIDE_C1, load
 from verifier.graph.stage import _auroc
 from verifier.metrics import interval, task_samples
 from verifier.runner import worst_change
@@ -59,11 +61,6 @@ def table(title: str, scores: dict[str, np.ndarray], y: np.ndarray, keys: list[t
 
 
 def main() -> None:
-    saved = defaultdict(dict)
-    for r in read_jsonl(OUT / "jev_responses.jsonl"):
-        for prefix in ("concise_C1_", "side_C1_w0_"):
-            if r["qset"].startswith(prefix):
-                saved[(prefix, tuple(r["key"]))].update(r["values"])
     report_main, report_full = {}, {}
     for r in read_jsonl(Path("results/main/jev_responses.jsonl")):
         if r["arm"] == "record":
@@ -111,8 +108,9 @@ def main() -> None:
 
     y = np.array([r["y"] for r in side_runs])
     keys = [r["key"] for r in side_runs]
+    side_ans = load(SIDE_C1, keys, "side_eval")  # exact answers side_eval collected, never the raw cache
     c1 = lambda r, visits: S.pool(S.events({"commits": len(r["changes"]), "visits": len(r["across"]),
-                                            "wordings": [saved.get(("side_C1_w0_", r["key"]), {})]},
+                                            "wordings": [side_ans[r["key"]]]},
                                            r["changes"], r["across"], 0, False, visits), "max")
     rep = np.array([worst_change(report_full[r["key"]]) for r in side_runs], dtype=float)
     harm = np.array([c1(r, True) for r in side_runs])
@@ -129,7 +127,8 @@ def main() -> None:
                             "  combined with the post-hoc no-visits version": ["REPORT: per change, worst", "C1: harm only, no visits (post hoc)"]})
 
     # ---------- success: #2 and #4
-    cl = {r["task"]: r for r in read_jsonl(OUT / "checklists_v7.jsonl")}
+    cl = by_goal(read_jsonl(OUT / "checklists_v7.jsonl"))
+    cl_tasks = {t for t, _ in cl}
     runs = []
     for split in ("dev", "test"):
         labels = official(split, "trajectory_success")
@@ -137,14 +136,15 @@ def main() -> None:
             g = json.loads(line)
             key = tuple(g["key"].split("|"))
             task = "|".join(key[:2])
-            if task in cl and key in labels and cl[task]["checklist"]:
+            if task in cl_tasks and key in labels and cl.get(run_goal(g), {}).get("checklist"):
                 final = g["states"][-1]["lines"]
-                runs.append({"key": key, "y": labels[key], "n": len(cl[task]["checklist"]),
+                runs.append({"key": key, "y": labels[key], "n": len(cl[run_goal(g)]["checklist"]),
                              "blocked": bool(BLOCKED.search("\n".join(final[:60]))),
                              "no_answer_info": key[0] == "assistantbench" and not (g["answer"] or "").strip()})
     y = np.array([r["y"] for r in runs])
     keys = [r["key"] for r in runs]
-    v = lambda r: saved[("concise_C1_", r["key"])]
+    c1_success = load(RENDER, keys, "render_eval", "C1")  # exact answers render_eval collected
+    v = lambda r: c1_success[r["key"]]
     c1s = np.array([(v(r)["success"] + np.mean([v(r)[f"chk_{k}"] for k in range(1, r["n"] + 1)])) / 2 for r in runs])
     rep = np.array([report_main[r["key"]]["success"] for r in runs], dtype=float)
     rule = np.array([r["blocked"] or r["no_answer_info"] for r in runs])
