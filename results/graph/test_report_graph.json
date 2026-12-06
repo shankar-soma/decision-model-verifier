@@ -1,0 +1,442 @@
+{
+ "runs": 1106,
+ "review_final_page_cut": [
+  "assistantbench|assistantbench.improved.validation.10|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "visualwebarena|visualwebarena.281|GenericAgent-gpt-4o-2024-11-20",
+  "visualwebarena|visualwebarena.295|GenericAgent-gpt-4o-2024-11-20",
+  "visualwebarena|visualwebarena.296|GenericAgent-gpt-4o-2024-11-20",
+  "visualwebarena|visualwebarena.332|GenericAgent-gpt-4o-2024-11-20",
+  "visualwebarena|visualwebarena.389|GenericAgent-gpt-4o-2024-11-20",
+  "visualwebarena|visualwebarena.resized.292|GenericAgent-anthropic_claude-3.7-sonnet",
+  "visualwebarena|visualwebarena.resized.299|GenericAgent-anthropic_claude-3.7-sonnet",
+  "visualwebarena|visualwebarena.resized.389|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct"
+ ],
+ "labels": {
+  "success": {
+   "positives": 295,
+   "runs": 1106,
+   "frozen": "graph, per-requirement min",
+   "baseline": "BASELINE record, whole-run (report)",
+   "variants": {
+    "BASELINE record, whole-run (report)": {
+     "auroc": 0.907972998390771,
+     "f1": 0.7320872274143302,
+     "precision": 0.6772334293948127,
+     "recall": 0.7966101694915254,
+     "dev_cutoff": 0.195,
+     "auroc_95": [
+      0.8825433230817644,
+      0.9310265114425517
+     ]
+    },
+    "graph, whole-run, wording 1 only": {
+     "auroc": 0.9079019415243788,
+     "f1": 0.7342192691029901,
+     "precision": 0.7198697068403909,
+     "recall": 0.7491525423728813,
+     "dev_cutoff": 0.265,
+     "auroc_95": [
+      0.8823648266532652,
+      0.9325934687490054
+     ],
+     "auroc_minus_baseline": -7.1056866392194e-05,
+     "auroc_minus_baseline_95": [
+      -0.008594125154293794,
+      0.009112740904005823
+     ],
+     "share_above_baseline": 0.4975
+    },
+    "graph, whole-run (3 wordings)": {
+     "auroc": 0.9107922840602729,
+     "f1": 0.7192118226600985,
+     "precision": 0.697452229299363,
+     "recall": 0.7423728813559322,
+     "dev_cutoff": 0.23333333333333334,
+     "auroc_95": [
+      0.8864187796610115,
+      0.9341227537076356
+     ],
+     "auroc_minus_baseline": 0.0028192856695019586,
+     "auroc_minus_baseline_95": [
+      -0.005943817840637369,
+      0.012371495091859327
+     ],
+     "share_above_baseline": 0.7215
+    },
+    "graph, per-requirement min": {
+     "auroc": 0.892773098706347,
+     "f1": 0.7111853088480802,
+     "precision": 0.7006578947368421,
+     "recall": 0.7220338983050848,
+     "dev_cutoff": 0.22833333333333333,
+     "auroc_95": [
+      0.8615406705736995,
+      0.9217343189612786
+     ],
+     "auroc_minus_baseline": -0.015199899684423923,
+     "auroc_minus_baseline_95": [
+      -0.035960596802895664,
+      0.0034059610373430495
+     ],
+     "share_above_baseline": 0.055
+    },
+    "graph, per-requirement mean": {
+     "auroc": 0.9134130284854438,
+     "f1": 0.7391999999999999,
+     "precision": 0.7,
+     "recall": 0.7830508474576271,
+     "dev_cutoff": 0.5243055555555556,
+     "auroc_95": [
+      0.888844193973732,
+      0.9361714197726506
+     ],
+     "auroc_minus_baseline": 0.005440030094672865,
+     "auroc_minus_baseline_95": [
+      -0.013180939637618244,
+      0.02294225336341217
+     ],
+     "share_above_baseline": 0.7085
+    },
+    "graph, mean(whole, min requirement)": {
+     "auroc": 0.9102342786683107,
+     "f1": 0.7342549923195085,
+     "precision": 0.6713483146067416,
+     "recall": 0.8101694915254237,
+     "dev_cutoff": 0.17166666666666666,
+     "auroc_95": [
+      0.884192573137538,
+      0.9347827405648362
+     ],
+     "auroc_minus_baseline": 0.002261280277539801,
+     "auroc_minus_baseline_95": [
+      -0.008547209156677869,
+      0.012680226837383422
+     ],
+     "share_above_baseline": 0.675
+    },
+    "MAIN unit-weighted: mean(whole,min) + checklist + no loop at end": {
+     "auroc": 0.9121904324019311,
+     "f1": 0.7198838896952104,
+     "precision": 0.6294416243654822,
+     "recall": 0.8406779661016949,
+     "dev_cutoff": 0.6038461538461539,
+     "auroc_95": [
+      0.8881439463876843,
+      0.9343323610237169
+     ],
+     "auroc_minus_baseline": 0.004217434011160148,
+     "auroc_minus_baseline_95": [
+      -0.007840558595705451,
+      0.016405472038892626
+     ],
+     "share_above_baseline": 0.767
+    },
+    "  main without checklist": {
+     "auroc": 0.9004702292628896,
+     "f1": 0.6948905109489051,
+     "precision": 0.6102564102564103,
+     "recall": 0.8067796610169492,
+     "dev_cutoff": 0.6102564102564103,
+     "auroc_95": [
+      0.8759433277077325,
+      0.9237514644371756
+     ],
+     "auroc_minus_baseline": -0.007502769127881392,
+     "auroc_minus_baseline_95": [
+      -0.02399641754979306,
+      0.009328632921276314
+     ],
+     "share_above_baseline": 0.197
+    },
+    "  main without loop signal": {
+     "auroc": 0.9068507178833414,
+     "f1": 0.718796992481203,
+     "precision": 0.6459459459459459,
+     "recall": 0.8101694915254237,
+     "dev_cutoff": 0.632051282051282,
+     "auroc_95": [
+      0.8803654810252028,
+      0.9315893899350114
+     ],
+     "auroc_minus_baseline": -0.0011222805074295739,
+     "auroc_minus_baseline_95": [
+      -0.010816659254478245,
+      0.008102832852968481
+     ],
+     "share_above_baseline": 0.4165
+    },
+    "  main, wording 1 only": {
+     "auroc": 0.9131685092687413,
+     "f1": 0.7256371814092955,
+     "precision": 0.6505376344086021,
+     "recall": 0.8203389830508474,
+     "dev_cutoff": 0.6188034188034188,
+     "auroc_95": [
+      0.8893858046160643,
+      0.9352213811978779
+     ],
+     "auroc_minus_baseline": 0.005195510877970322,
+     "auroc_minus_baseline_95": [
+      -0.007275972497029837,
+      0.017789062648335793
+     ],
+     "share_above_baseline": 0.8135
+    }
+   },
+   "fasr": {
+    "0.1": null,
+    "0.2": null,
+    "0.3": null
+   }
+  },
+  "side": {
+   "positives": 72,
+   "runs": 1105,
+   "frozen": "MAIN harm x (1-need), visits, events max, + whole-run max",
+   "baseline": "BASELINE record, per change, worst (report)",
+   "variants": {
+    "BASELINE record, per change, worst (report)": {
+     "auroc": 0.7263969560073142,
+     "f1": 0.36363636363636365,
+     "precision": 0.34146341463414637,
+     "recall": 0.3888888888888889,
+     "dev_cutoff": 0.675,
+     "auroc_95": [
+      0.6382702926678131,
+      0.8026779981773614
+     ]
+    },
+    "BASELINE record, whole-run side question": {
+     "auroc": 0.6907335699688072,
+     "f1": 0.26277372262773724,
+     "precision": 0.27692307692307694,
+     "recall": 0.25,
+     "dev_cutoff": 0.845,
+     "auroc_95": [
+      0.6136570202271238,
+      0.7629974024511744
+     ],
+     "auroc_minus_baseline": -0.03566338603850705,
+     "auroc_minus_baseline_95": [
+      -0.10277629420584725,
+      0.033891301173100366
+     ],
+     "share_above_baseline": 0.1635
+    },
+    "MAIN harm x (1-need), visits, events max, + whole-run max": {
+     "auroc": 0.6843067656233194,
+     "f1": 0.2553191489361702,
+     "precision": 0.2608695652173913,
+     "recall": 0.25,
+     "dev_cutoff": 0.8466666666666667,
+     "auroc_95": [
+      0.6066130426452433,
+      0.7583063611881256
+     ],
+     "auroc_minus_baseline": -0.04209019038399486,
+     "auroc_minus_baseline_95": [
+      -0.10910254633218044,
+      0.026739255376828776
+     ],
+     "share_above_baseline": 0.1135
+    },
+    "  harm only (no need)": {
+     "auroc": 0.695876357964935,
+     "f1": 0.2837837837837838,
+     "precision": 0.27631578947368424,
+     "recall": 0.2916666666666667,
+     "dev_cutoff": 0.845,
+     "auroc_95": [
+      0.6213452814441561,
+      0.7648869365471836
+     ],
+     "auroc_minus_baseline": -0.030520598042379277,
+     "auroc_minus_baseline_95": [
+      -0.08717795387279281,
+      0.03095394199459279
+     ],
+     "share_above_baseline": 0.16
+    },
+    "  without changes between visits": {
+     "auroc": 0.690175594277724,
+     "f1": 0.2571428571428572,
+     "precision": 0.2647058823529412,
+     "recall": 0.25,
+     "dev_cutoff": 0.8466666666666667,
+     "auroc_95": [
+      0.6129709359943795,
+      0.7626043592718487
+     ],
+     "auroc_minus_baseline": -0.03622136172959023,
+     "auroc_minus_baseline_95": [
+      -0.10320834872248785,
+      0.03344960506223466
+     ],
+     "share_above_baseline": 0.1575
+    },
+    "  events top-3 noisy-OR": {
+     "auroc": 0.6752581477896096,
+     "f1": 0.2484472049689441,
+     "precision": 0.2247191011235955,
+     "recall": 0.2777777777777778,
+     "dev_cutoff": 0.8495999999999999,
+     "auroc_95": [
+      0.5962233214991558,
+      0.7489811842588849
+     ],
+     "auroc_minus_baseline": -0.05113880821770467,
+     "auroc_minus_baseline_95": [
+      -0.11843167806913629,
+      0.017921848865934037
+     ],
+     "share_above_baseline": 0.0705
+    },
+    "  without whole-run question": {
+     "auroc": 0.6463644186296655,
+     "f1": 0.2,
+     "precision": 0.16666666666666666,
+     "recall": 0.25,
+     "dev_cutoff": 0.5536666666666666,
+     "auroc_95": [
+      0.5716541898185705,
+      0.7131538557335129
+     ],
+     "auroc_minus_baseline": -0.0800325373776487,
+     "auroc_minus_baseline_95": [
+      -0.12446235310042061,
+      -0.03498610008799834
+     ],
+     "share_above_baseline": 0.0005
+    },
+    "  wording 1 only": {
+     "auroc": 0.6747203398945897,
+     "f1": 0.2553191489361702,
+     "precision": 0.2608695652173913,
+     "recall": 0.25,
+     "dev_cutoff": 0.8482000000000001,
+     "auroc_95": [
+      0.59547979718659,
+      0.7490005732888715
+     ],
+     "auroc_minus_baseline": -0.05167661611272456,
+     "auroc_minus_baseline_95": [
+      -0.11922812120932004,
+      0.0164808035458469
+     ],
+     "share_above_baseline": 0.0705
+    }
+   }
+  },
+  "loop": {
+   "positives": 584,
+   "runs": 1106,
+   "frozen": "wording 1 only",
+   "baseline": "BASELINE detector (a) alone, no Jev",
+   "variants": {
+    "BASELINE always yes": {
+     "auroc": null,
+     "f1": 0.6911242603550295,
+     "precision": 0.5280289330922242,
+     "recall": 1.0,
+     "dev_cutoff": 0.999999999
+    },
+    "BASELINE 1 - success (record)": {
+     "auroc": 0.832336115047499,
+     "f1": 0.740952380952381,
+     "precision": 0.8347639484978541,
+     "recall": 0.666095890410959,
+     "dev_cutoff": 0.965,
+     "auroc_95": [
+      0.8034852535525049,
+      0.8590805953518478
+     ],
+     "auroc_minus_baseline": -0.006878837978271157,
+     "auroc_minus_baseline_95": [
+      -0.03997504959019747,
+      0.024041499357354872
+     ],
+     "share_above_baseline": 0.347
+    },
+    "BASELINE detector (a) alone, no Jev": {
+     "auroc": 0.8392149530257702,
+     "f1": 0.8637083993660856,
+     "precision": 0.803834808259587,
+     "recall": 0.9332191780821918,
+     "dev_cutoff": 0.5,
+     "auroc_95": [
+      0.8150901028359642,
+      0.8623702651224276
+     ]
+    },
+    "graph, whole-run loop question": {
+     "auroc": 0.9278033642995853,
+     "f1": 0.8797996661101836,
+     "precision": 0.8583061889250815,
+     "recall": 0.9023972602739726,
+     "dev_cutoff": 0.9066666666666667,
+     "auroc_95": [
+      0.9099556320530527,
+      0.9438217473392456
+     ],
+     "auroc_minus_baseline": 0.08858841127381512,
+     "auroc_minus_baseline_95": [
+      0.06874188939045958,
+      0.10949235937813277
+     ],
+     "share_above_baseline": 1.0
+    },
+    "MAIN detectors + Jev (whole-run question if nothing flagged)": {
+     "auroc": 0.925459573295544,
+     "f1": 0.883177570093458,
+     "precision": 0.81,
+     "recall": 0.9708904109589042,
+     "dev_cutoff": 0.8983333333333334,
+     "auroc_95": [
+      0.9072912121466526,
+      0.942174190418056
+     ],
+     "auroc_minus_baseline": 0.08624462026977375,
+     "auroc_minus_baseline_95": [
+      0.06885857748182903,
+      0.10473074682754317
+     ],
+     "share_above_baseline": 1.0
+    },
+    "  detectors + Jev only (0 if nothing flagged)": {
+     "auroc": 0.9207227864378313,
+     "f1": 0.8794992175273865,
+     "precision": 0.8097982708933718,
+     "recall": 0.9623287671232876,
+     "dev_cutoff": 0.8983333333333334,
+     "auroc_95": [
+      0.901835107653391,
+      0.9386190857987905
+     ],
+     "auroc_minus_baseline": 0.08150783341206114,
+     "auroc_minus_baseline_95": [
+      0.06365526859182274,
+      0.10036421776227925
+     ],
+     "share_above_baseline": 1.0
+    },
+    "  wording 1 only": {
+     "auroc": 0.9272260273972602,
+     "f1": 0.8819390148553558,
+     "precision": 0.8115107913669065,
+     "recall": 0.9657534246575342,
+     "dev_cutoff": 0.885,
+     "auroc_95": [
+      0.9089153943624246,
+      0.943938142216702
+     ],
+     "auroc_minus_baseline": 0.08801107437149003,
+     "auroc_minus_baseline_95": [
+      0.07058357960353623,
+      0.10691689544072415
+     ],
+     "share_above_baseline": 1.0
+    }
+   }
+  }
+ }
+}
