@@ -5,7 +5,7 @@ import numpy as np
 
 from verifier.combiner import cascade, dev_folds
 from verifier.data import official
-from verifier.metrics import auroc, best_threshold, min_accepts, prf, select_threshold, upper_bound
+from verifier.metrics import auroc, best_threshold, min_accepts, prf, select_threshold, task_group, upper_bound
 from verifier.models import verdict_probability
 from verifier.questions import CHANGE_QUESTION
 from verifier.runner import flagged_changes, worst_change
@@ -52,7 +52,7 @@ class ScoringTest(unittest.TestCase):
             self.assertEqual(sorted(set(folds.tolist())), [0, 1, 2, 3, 4])
             seen = {}
             for key, fold in zip(keys, folds):
-                self.assertEqual(seen.setdefault(key[:2], fold), fold)
+                self.assertEqual(seen.setdefault(task_group(key), fold), fold)
 
     def test_auroc_counts_ties_as_half(self):
         self.assertEqual(auroc([(1.0, 1), (0.5, 1), (0.5, 0), (0.0, 0)]), 0.875)

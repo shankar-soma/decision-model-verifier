@@ -28,6 +28,7 @@ import csv
 import json
 from pathlib import Path
 import re
+import sys
 
 from verifier.changes import describe, listed
 from verifier.data import ROOT, find_files, official, read_jsonl
@@ -74,6 +75,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cleaned", type=Path, default=None, help="dev trajectory files, to include the record text")
     args = ap.parse_args()
+    # The sheets hold hand labels once filled in; regenerating them would blank those columns.
+    existing = [OUT / n for n in ("side_no_change.csv", "answer_errors.csv", "side_missed_listed.csv") if (OUT / n).exists()]
+    if existing:
+        sys.exit(f"{', '.join(str(p) for p in existing)} already exist and may hold hand labels. Nothing was written. "
+                 "Move them away first if you really want blank sheets.")
     OUT.mkdir(parents=True, exist_ok=True)
     G = {"dev": graphs("dev"), "test": graphs("test")}
     runs = {"|".join(r["key"]): r for r in read_jsonl(ROOT / "results" / "main" / "runs.jsonl")}

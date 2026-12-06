@@ -45,11 +45,11 @@
   "loop_frozen": 16557.723327305604
  },
  "luna_requirements": {
-  "tasks": 392,
-  "input_per_run": 74.69529837251356,
-  "output_per_run": 26.856916817359856,
-  "usd_per_1000": 0.02089798824593128,
-  "usd_per_1000_x10": 0.20897988245931282
+  "goals": 623,
+  "input_per_run": 155.4477848101266,
+  "output_per_run": 72.77983725135624,
+  "usd_per_1000": 0.051934697106690776,
+  "usd_per_1000_x10": 0.5193469710669077
  },
  "qwen_side_usd_per_1000": {
   "raw side": 1.065620994575045,
@@ -63,28 +63,28 @@
      "method": "Jev, record",
      "family": "ours",
      "usd_per_1000": 0.14274792,
-     "f1": 73.2,
+     "f1": 73.20872274143302,
      "frontier": true
     },
     {
      "method": "Jev, raw",
      "family": "ours",
      "usd_per_1000": 0.47804064000000007,
-     "f1": 71.7,
+     "f1": 71.656050955414,
      "frontier": false
     },
     {
      "method": "Graph, whole-run w1",
      "family": "graph",
-     "usd_per_1000": 0.6373165325497288,
-     "f1": 73.4,
+     "usd_per_1000": 0.6683532414104882,
+     "f1": 73.421926910299,
      "frontier": true
     },
     {
      "method": "Qwen, record",
      "family": "ours",
      "usd_per_1000": 0.6699248000000001,
-     "f1": 71.3,
+     "f1": 71.301247771836,
      "frontier": false
     },
     {
@@ -98,14 +98,14 @@
      "method": "Qwen, raw",
      "family": "ours",
      "usd_per_1000": 1.0867692,
-     "f1": 73.4,
+     "f1": 73.36683417085428,
      "frontier": false
     },
     {
      "method": "Full system",
      "family": "ours",
-     "usd_per_1000": 1.3037218015189875,
-     "f1": 69.9,
+     "usd_per_1000": 1.297724343291139,
+     "f1": 70.36450079239303,
      "frontier": false
     },
     {
@@ -118,8 +118,8 @@
     {
      "method": "Graph, frozen*",
      "family": "graph",
-     "usd_per_1000": 1.8634154312839062,
-     "f1": 71.1,
+     "usd_per_1000": 1.8944521401446657,
+     "f1": 71.11853088480802,
      "frontier": false
     },
     {
@@ -177,64 +177,64 @@
     {
      "method": "Jev, per change",
      "family": "ours",
-     "usd_per_1000": 0.166866,
-     "f1": 36.4,
+     "usd_per_1000": 0.16688378823529415,
+     "f1": 36.36363636363637,
      "frontier": true
     },
     {
      "method": "Jev, whole run, record",
      "family": "ours",
-     "usd_per_1000": 0.166866,
-     "f1": 26.3,
+     "usd_per_1000": 0.16688378823529415,
+     "f1": 26.277372262773724,
      "frontier": false
     },
     {
      "method": "Jev, whole run, raw",
      "family": "ours",
-     "usd_per_1000": 0.45607800000000004,
-     "f1": 16.3,
+     "usd_per_1000": 0.45608822443438923,
+     "f1": 16.260162601626014,
      "frontier": false
     },
     {
      "method": "Qwen, whole run, record",
      "family": "ours",
      "usd_per_1000": 0.6858433453887883,
-     "f1": 20.7,
+     "f1": 20.689655172413794,
      "frontier": false
     },
     {
      "method": "Qwen, whole run, raw",
      "family": "ours",
      "usd_per_1000": 1.065620994575045,
-     "f1": 16.3,
+     "f1": 16.3265306122449,
      "frontier": false
     },
     {
      "method": "Qwen, per change",
      "family": "ours",
      "usd_per_1000": 1.2975841048824595,
-     "f1": 23.9,
+     "f1": 23.853211009174313,
      "frontier": false
     },
     {
      "method": "Graph, harm only",
      "family": "graph",
-     "usd_per_1000": 2.0216227112839062,
-     "f1": 28.4,
+     "usd_per_1000": 2.0526594201446655,
+     "f1": 28.378378378378383,
      "frontier": false
     },
     {
      "method": "Graph, frozen*",
      "family": "graph",
-     "usd_per_1000": 2.0216227112839062,
-     "f1": 25.5,
+     "usd_per_1000": 2.0526594201446655,
+     "f1": 25.53191489361702,
      "frontier": false
     },
     {
      "method": "GPT-4o",
      "family": "released",
      "usd_per_1000": 26.88315,
-     "f1": 14.2,
+     "f1": 14.178302900107411,
      "frontier": false
     }
    ],
@@ -248,42 +248,42 @@
      "method": "Repeated 3 actions",
      "family": "free",
      "usd_per_1000": 0.0,
-     "f1": 88.6,
+     "f1": 88.57589984350548,
      "frontier": true
     },
     {
      "method": "Detector (a)",
      "family": "free",
      "usd_per_1000": 0.0,
-     "f1": 86.4,
+     "f1": 86.37083993660856,
      "frontier": false
     },
     {
      "method": "Always yes",
      "family": "free",
      "usd_per_1000": 0.0,
-     "f1": 69.1,
+     "f1": 69.11242603550295,
      "frontier": false
     },
     {
      "method": "1 - success (record)",
      "family": "ours",
      "usd_per_1000": 0.14274792,
-     "f1": 74.1,
+     "f1": 74.0952380952381,
      "frontier": false
     },
     {
      "method": "Graph, frozen*",
      "family": "graph",
-     "usd_per_1000": 0.7163223679927667,
-     "f1": 88.2,
+     "usd_per_1000": 0.7473590768535262,
+     "f1": 88.19390148553558,
      "frontier": false
     },
     {
      "method": "Graph, whole-run question",
      "family": "graph",
-     "usd_per_1000": 1.8634154312839062,
-     "f1": 88.0,
+     "usd_per_1000": 1.8944521401446657,
+     "f1": 87.97996661101836,
      "frontier": false
     }
    ],

@@ -24,5 +24,6 @@
    "visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20"
   ]
  },
- "percentile_reference": "test success mixes are normalised against the dev inputs (recomputed from answers_dev.json)"
+ "percentile_reference": "test success mixes are normalised against the dev inputs (recomputed from answers_dev.json)",
+ "fitted_on": "dev"
 }

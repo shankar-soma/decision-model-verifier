@@ -27,7 +27,7 @@ first and only call Jev for requests that are missing, so with the committed cac
 | test report (frozen config) | `python -m verifier graph-test --out outputs/graph` | `test_report_graph.json` |
 | render, loop, side, checklist, contract, free-text, domain, embedding, revisits evaluations | `python -m verifier.graph.<name>_eval` (e.g. `side_eval`, `loop_eval`) | `<name>_eval*.json` |
 | FASR reachability | `python -m verifier.graph.fasr_eval` | `fasr_eval.json` |
-| tokens vs AUROC | `python -m verifier.graph.pareto` | `pareto.json` |
+| dollars per 1,000 test runs vs test F1 (Pareto frontier) | `python -m verifier.graph.pareto` | `pareto.json` |
 
 ## v2 render (edge cases from dev errors)
 

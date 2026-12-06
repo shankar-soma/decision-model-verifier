@@ -226,6 +226,8 @@ Then follow [`scripts/graph/README.md`](scripts/graph/README.md), which lists th
  
 - **The cross-validation split matters.** The full system is fit with five folds of the 195 development runs. Our
   split is saved in `data/dev_folds.json`, because newer scikit-learn releases split the same data differently.
+  It is keyed by task, so both ids of a VisualWebArena twin (`N` and `resized.N`) share a fold. The earlier split,
+  which put 8 twin tasks in two folds, is kept in `data/dev_folds_v1.json` as a record only.
   With 50 random splits its test F1 ranges from 68.7 to 74.4. Single-question results use no folds.
 - **Output limit.** Our first run capped LLM answers at 600 tokens and cut some off. Those were asked again with
   2,000. This code uses 2,000 throughout. We have not rerun the whole pipeline from scratch with this code.

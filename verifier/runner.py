@@ -22,6 +22,10 @@ class Runner:
         self.inputs = Inputs(args.cleaned, args.out, args.llm_model)
         self.paths = {"jev": args.out / "jev_responses.jsonl", "llm": args.out / "llm_responses.jsonl"}
         self.cache = {kind: {r["id"]: r for r in read_jsonl(p)} for kind, p in self.paths.items()}
+        # Mock answers share request ids with real ones, so a real run must never read a folder that holds any.
+        mocked = sum(bool(r.get("mock")) or r.get("text") == "mock" for c in self.cache.values() for r in c.values())
+        if mocked and not getattr(args, "mock", False):
+            raise SystemExit(f"{args.out} holds {mocked} mock answers. Use a new --out folder for real model answers.")
 
     # one "job" = (cache id, key, input arm, question set, instructions name, questions, text sent or None)
     def job(self, kind: str, key: tuple, arm: str, qset: str, prompt: str):
@@ -47,6 +51,7 @@ class Runner:
             raise SystemExit("A request is needed but only runs.jsonl is here. Run the prepare stage with --cleaned first.")
         if self.args.mock:
             result = mock_request(text, names if kind == "jev" else ["p"])
+            result["mock"] = True
         elif kind == "jev":
             result = jev_request(text, questions)
         else:

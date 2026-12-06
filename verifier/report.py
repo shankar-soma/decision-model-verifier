@@ -181,6 +181,11 @@ def report(runner: Runner) -> None:
     if args.judge_cache:
         votes = load_votes(args.judge_cache)
         for judge in (config["reference_judge"], "Rule-based (functional)"):
+            have = sum(judge in votes.get(k, {}) for k in keys)
+            result.setdefault("released_coverage", {})[judge] = have
+            if have < 0.95 * len(keys):  # a judge with missing votes would otherwise count as answering "no"
+                print(f"NOTE: released votes for {judge} found for only {have} of {len(keys)} runs; comparison left out")
+                continue
             others[f"released: {judge}"] = np.array([votes.get(k, {}).get(judge, False) for k in keys])
     for name, pred in others.items():
         result["comparisons"][f"Ours minus {name}"] = {m: difference(full, pred, m) for m in ("f1", "precision")}

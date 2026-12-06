@@ -478,6 +478,8 @@ def score_stage(args) -> None:
     import numpy as np
     from verifier.metrics import auroc, best_threshold, select_threshold
     split = args.split
+    if split != "dev":  # thresholds and variants are chosen on dev labels only; test labels must never reach this
+        sys.exit("graph-score fits on dev labels only; use --split dev")
     keys, names, y, labels, base, review = _variants(args, split)
     success, side_v, loop = labels["success"], labels["side"], labels["loop"]
     result, frozen = {}, {}
@@ -514,6 +516,7 @@ def score_stage(args) -> None:
         print(f"frozen: {chosen.strip()}  | cut-off {threshold:.3f} | {frozen[label]['reason']}")
 
     frozen["review"] = {"final_page_cut": review}
+    frozen["fitted_on"] = split
     frozen["percentile_reference"] = "test success mixes are normalised against the dev inputs (recomputed from answers_dev.json)"
     (args.out / f"scores_{split}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     path = args.out / "frozen_config.json"
@@ -556,6 +559,8 @@ def test_stage(args) -> None:
     if not (args.out / "answers_test.json").exists():
         sys.exit("run graph-ask --split test first")
     frozen = json.loads((args.out / "frozen_config.json").read_text(encoding="utf-8"))
+    if frozen.get("fitted_on") != "dev":
+        sys.exit("frozen_config.json does not record that it was fitted on dev (fitted_on); refit it with graph-score --split dev")
     _, _, dev_y, dev_labels, dev_base, _ = _variants(args, "dev")
     keys, names, y, labels, _, review = _variants(args, "test", ref=dev_base)
     samples = task_samples(keys, args.bootstrap)

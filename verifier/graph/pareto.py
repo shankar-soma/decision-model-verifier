@@ -20,13 +20,15 @@ Usage: python -m verifier.graph.pareto   ->  outputs/graph/pareto.json
 from __future__ import annotations
 
 import collections
+import gzip
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 
 from verifier.data import ROOT, official, read_jsonl
-from verifier.graph.requirements import SYSTEM as REQ_SYSTEM
+from verifier.graph.requirements import SYSTEM as REQ_SYSTEM, by_goal, run_goal
 
 OUT = Path("outputs/graph")
 # USD per 1M tokens (input, output), OpenRouter list prices observed 2026-12-05 unless noted
@@ -36,43 +38,63 @@ PRICE = {"jev": (0.042, 0.0), "qwen3.8-27b": (0.06, 1.96), "gpt-4o": (2.50, 10.0
          "gpt-6-luna": (0.10, 0.50)}
 
 
+def gzip_or_plain(path: Path):
+    if path.exists():
+        return path.open(encoding="utf-8")
+    return gzip.open(need(path.with_name(path.name + ".gz")), "rt", encoding="utf-8")
+
+
 def usd_per_1000(model: str, tin: float, tout: float = 0.0) -> float:
     pin, pout = PRICE[model]
     return 1000 * (tin * pin + tout * pout) / 1e6
 
 
+def need(path: Path) -> Path:
+    """Every input must exist: a missing cache would otherwise price a method at zero."""
+    if not path.exists() or path.stat().st_size == 0:
+        sys.exit(f"{path} is missing or empty; pareto needs every saved result. Nothing was written.")
+    return path
+
+
 def graph_tokens() -> dict:
     test = {tuple(k) for k in official("test")}
     last = {}
-    for r in read_jsonl(OUT / "jev_responses.jsonl"):
+    for r in read_jsonl(need(OUT / "jev_responses.jsonl")):
         k = tuple(r["key"])
         if k in test and r["arm"] in ("graph", "segment"):
             last[(k, r["arm"], r["qset"])] = r["usage"]["input_tokens"]  # last = after goal fix
 
-    def per_run(pred):
+    def per_run(pred, name):
         tok = collections.defaultdict(int)
         for (k, arm, q), i in last.items():
             if pred(arm, q):
                 tok[k] += i
-        return float(np.mean([tok.get(k, 0) for k in test]))
+        if len(tok) < len(test):
+            sys.exit(f"graph requests '{name}' are saved for only {len(tok)} of {len(test)} test runs; nothing was written")
+        return float(np.mean([tok[k] for k in test]))
 
     ask_all = lambda a, q: a == "graph" and q.startswith("ask_w")
     ask_w0 = lambda a, q: a == "graph" and q.startswith("ask_w0")
     seg = lambda a, q: a == "segment"
-    return {"ask_all": per_run(ask_all), "ask_w0": per_run(ask_w0), "segments": per_run(seg),
-            "loop_frozen": per_run(lambda a, q: ask_w0(a, q) or seg(a, q))}
+    return {"ask_all": per_run(ask_all, "ask_all"), "ask_w0": per_run(ask_w0, "ask_w0"),
+            "segments": float(np.mean([sum(i for (k2, a, q), i in last.items() if k2 == k and seg(a, q)) for k in test])),
+            "loop_frozen": per_run(lambda a, q: ask_w0(a, q) or seg(a, q), "loop_frozen")}
 
 
 def luna_requirements() -> dict:
     """Estimated GPT-6 Luna tokens per test run for requirement writing (chars / 4 of what was sent and returned)."""
-    keys = list(official("test"))
-    tasks = collections.Counter("|".join(k[:2]) for k in keys)
+    keys = {"|".join(k) for k in official("test")}
+    # One request per distinct goal (task id and text): WorkArena gives many runs of one task id their own goal.
+    goals = {run_goal(g) for g in (json.loads(line) for line in gzip_or_plain(OUT / "graphs_test.jsonl")) if g["key"] in keys}
+    rows = by_goal(read_jsonl(need(OUT / "requirements.jsonl")))
+    missing = goals - set(rows)
+    if missing:
+        sys.exit(f"{len(missing)} test goals have no saved requirements; nothing was written")
     tin = tout = 0.0
     seen = set()
-    for r in read_jsonl(OUT / "requirements.jsonl"):
-        if r["task"] not in tasks or r["task"] in seen:
-            continue
-        seen.add(r["task"])
+    for goal in sorted(goals):
+        r = rows[goal]
+        seen.add(goal)
         history = len(REQ_SYSTEM) + len(r["task_text"]) + 7
         reply = len(json.dumps({"requirements": r.get("requirements", [])}))  # saved count of attempts, final list only
         for _ in range(int(r.get("attempts") or 1)):
@@ -80,11 +102,11 @@ def luna_requirements() -> dict:
             tout += reply / 4
             history += reply + 200  # the reply and the fix message go back in on a retry
     runs = len(keys)
-    return {"tasks": len(seen), "input_per_run": tin / runs, "output_per_run": tout / runs}
+    return {"goals": len(seen), "input_per_run": tin / runs, "output_per_run": tout / runs}
 
 
 def main() -> None:
-    report = json.loads((ROOT / "results" / "main" / "test_report.json").read_text())
+    report = json.loads(need(ROOT / "results" / "main" / "test_report.json").read_text())
     usage, calls = report["released_usage"], report["calls"]
     g, luna = graph_tokens(), luna_requirements()
     luna_usd = usd_per_1000("gpt-6-luna", luna["input_per_run"], luna["output_per_run"])
@@ -109,7 +131,7 @@ def main() -> None:
 
     for source, path in (("main", ROOT / "results/main/llm_responses.jsonl"),
                          ("per_change", ROOT / "results/per_change/llm_responses.jsonl")):
-        for r in read_jsonl(path):
+        for r in read_jsonl(need(path)):
             if "key" not in r or tuple(r["key"]) not in test:
                 continue
             name = side_name(source, r["arm"], r["qset"])
@@ -120,43 +142,55 @@ def main() -> None:
     n = len(test)
     qs = {k: usd_per_1000("qwen3.8-27b", v[0] / n, v[1] / n) for k, v in q_side.items()}
 
+    # Every F1 comes from a saved result file (in points); no value is typed in here.
+    pc = json.loads(need(ROOT / "results" / "per_change" / "qwen_per_change.json").read_text())["detectors"]
+    gr = json.loads(need(OUT / "test_report_graph.json").read_text(encoding="utf-8"))["labels"]
+    loop_rule = json.loads(need(OUT / "midterm_loop.json").read_text(encoding="utf-8"))["rows"]["midterm rule as reported: repeated_ngrams >= 1"]
+    f1 = lambda row: 100 * row["f1"]
+    st = lambda name: f1(report["systems"][name])
+    se = lambda name: f1(report["side_effects"]["systems"][name])
+    gv = lambda label, name: f1(next(v for n, v in gr[label]["variants"].items() if n.strip() == name.strip()))
+    frozen = lambda label: gv(label, gr[label]["frozen"])
+    paper = lambda name: report["paper_reported"][name][2]  # published test F1 (benchmark paper, Table 1)
+    # Jev's side-effect questions ride in one combined request per run (with success and checklist), so the
+    # per-change and whole-run record detectors share its token count; the raw-input detector is its own request.
     pts = [  # (label, method, family, usd per 1000 runs, F1)
-        ("success", "Jev, record", "ours", jev(calls["jev record main"]["input_tokens"]), 73.2),
-        ("success", "Jev, raw", "ours", jev(calls["jev raw main"]["input_tokens"]), 71.7),
-        ("success", "Qwen, raw", "ours", qwen(calls["llm raw main"]), 73.4),
-        ("success", "Qwen, record", "ours", qwen(calls["llm record main"]), 71.3),
-        ("success", "Full system", "ours", full_usd, 69.9),
-        ("success", "Graph, whole-run w1", "graph", jev(g["ask_w0"]) + luna_usd, 73.4),
-        ("success", "Graph, frozen*", "graph", jev(g["ask_all"]) + luna_usd, 71.1),
-        ("success", "GPT-4o", "released", rel("gpt-4o-noscreen", "gpt-4o"), 75.9),
-        ("success", "Qwen2.5-VL", "released", rel("qwen-2.5-vl-noscreen", "qwen2.5-vl-72b"), 75.0),
-        ("success", "Claude 3.7", "released", rel("claude-3.7-sonnet-noscreen", "claude-3.7-sonnet"), 74.7),
-        ("success", "Llama 3.3", "released", rel("llama-3.3-70b-noscreen", "llama-3.3-70b"), 72.9),
-        ("success", "GPT-4o mini", "released", rel("gpt-4o-mini-noscreen", "gpt-4o-mini"), 71.7),
-        ("success", "AER-C", "released", rel("aer", "gpt-4o"), 69.7),
-        ("success", "AER-V", "released", rel("aerv", "gpt-4o"), 69.5),
-        ("success", "NNetNav", "released", rel("nnetnav", "llama-3.1-70b"), 64.1),
-        ("side", "Jev, per change", "ours", jev(3973), 36.4),
-        ("side", "Jev, whole run, record", "ours", jev(3973), 26.3),
-        ("side", "Jev, whole run, raw", "ours", jev(10859), 16.3),
-        ("side", "Qwen, per change", "ours", qs.get("per change", float("nan")), 23.9),
-        ("side", "Qwen, whole run, record", "ours", qs.get("record side", float("nan")), 20.7),
-        ("side", "Qwen, whole run, raw", "ours", qs.get("raw side", float("nan")), 16.3),
-        ("side", "Graph, frozen*", "graph", jev(graph_side_tokens) + luna_usd, 25.5),
-        ("side", "Graph, harm only", "graph", jev(graph_side_tokens) + luna_usd, 28.4),
-        ("side", "GPT-4o", "released", rel("gpt-4o-noscreen", "gpt-4o"), 14.2),
-        ("loop", "Always yes", "free", 0.0, 69.1),
-        ("loop", "Detector (a)", "free", 0.0, 86.4),
-        ("loop", "Repeated 3 actions", "free", 0.0, 88.6),
-        ("loop", "1 - success (record)", "ours", jev(calls["jev record main"]["input_tokens"]), 74.1),
-        ("loop", "Graph, whole-run question", "graph", jev(g["ask_all"]) + luna_usd, 88.0),
-        ("loop", "Graph, frozen*", "graph", jev(g["loop_frozen"]) + luna_usd, 88.2),
+        ("success", "Jev, record", "ours", jev(calls["jev record main"]["input_tokens"]), st("Jev, record")),
+        ("success", "Jev, raw", "ours", jev(calls["jev raw main"]["input_tokens"]), st("Jev, raw")),
+        ("success", "Qwen, raw", "ours", qwen(calls["llm raw main"]), st("LLM judge, raw (baseline)")),
+        ("success", "Qwen, record", "ours", qwen(calls["llm record main"]), st("LLM judge, record")),
+        ("success", "Full system", "ours", full_usd, st("Ours (full)")),
+        ("success", "Graph, whole-run w1", "graph", jev(g["ask_w0"]) + luna_usd, gv("success", "graph, whole-run, wording 1 only")),
+        ("success", "Graph, frozen*", "graph", jev(g["ask_all"]) + luna_usd, frozen("success")),
+        ("success", "GPT-4o", "released", rel("gpt-4o-noscreen", "gpt-4o"), paper("GPT-4o (A)")),
+        ("success", "Qwen2.5-VL", "released", rel("qwen-2.5-vl-noscreen", "qwen2.5-vl-72b"), paper("Qwen2.5-VL (A)")),
+        ("success", "Claude 3.7", "released", rel("claude-3.7-sonnet-noscreen", "claude-3.7-sonnet"), paper("Claude 3.7 Sonnet (A)")),
+        ("success", "Llama 3.3", "released", rel("llama-3.3-70b-noscreen", "llama-3.3-70b"), paper("Llama 3.3 (A)")),
+        ("success", "GPT-4o mini", "released", rel("gpt-4o-mini-noscreen", "gpt-4o-mini"), paper("GPT-4o Mini (A)")),
+        ("success", "AER-C", "released", rel("aer", "gpt-4o"), paper("AER-C")),
+        ("success", "AER-V", "released", rel("aerv", "gpt-4o"), paper("AER-V")),
+        ("success", "NNetNav", "released", rel("nnetnav", "llama-3.1-70b"), paper("NNetNav")),
+        ("side", "Jev, per change", "ours", jev(pc["Jev per change, record"]["tokens"]), f1(pc["Jev per change, record"])),
+        ("side", "Jev, whole run, record", "ours", jev(pc["Jev whole run, record"]["tokens"]), f1(pc["Jev whole run, record"])),
+        ("side", "Jev, whole run, raw", "ours", jev(pc["Jev whole run, raw"]["tokens"]), f1(pc["Jev whole run, raw"])),
+        ("side", "Qwen, per change", "ours", qs["per change"], f1(pc["Qwen per change, record"])),
+        ("side", "Qwen, whole run, record", "ours", qs["record side"], f1(pc["Qwen whole run, record"])),
+        ("side", "Qwen, whole run, raw", "ours", qs["raw side"], f1(pc["Qwen whole run, raw"])),
+        ("side", "Graph, frozen*", "graph", jev(graph_side_tokens) + luna_usd, frozen("side")),
+        ("side", "Graph, harm only", "graph", jev(graph_side_tokens) + luna_usd, gv("side", "  harm only (no need)")),
+        ("side", "GPT-4o", "released", rel("gpt-4o-noscreen", "gpt-4o"), se("released: gpt-4o-noscreen")),
+        ("loop", "Always yes", "free", 0.0, gv("loop", "BASELINE always yes")),
+        ("loop", "Detector (a)", "free", 0.0, gv("loop", "BASELINE detector (a) alone, no Jev")),
+        ("loop", "Repeated 3 actions", "free", 0.0, f1(loop_rule)),
+        ("loop", "1 - success (record)", "ours", jev(calls["jev record main"]["input_tokens"]), gv("loop", "BASELINE 1 - success (record)")),
+        ("loop", "Graph, whole-run question", "graph", jev(g["ask_all"]) + luna_usd, gv("loop", "graph, whole-run loop question")),
+        ("loop", "Graph, frozen*", "graph", jev(g["loop_frozen"]) + luna_usd, frozen("loop")),
     ]
     out = {"note": "exploratory; saved files only; list prices observed 2026-12-05", "prices_usd_per_m": PRICE,
            "graph_tokens": g, "luna_requirements": {**luna, "usd_per_1000": luna_usd, "usd_per_1000_x10": 10 * luna_usd},
            "qwen_side_usd_per_1000": qs, "labels": {}}
     print(f"Luna requirements (estimated): {luna['input_per_run']:.0f} in / {luna['output_per_run']:.0f} out tokens per run "
-          f"over {luna['tasks']} test tasks = ${luna_usd:.4f} per 1,000 runs (x10 bound ${10 * luna_usd:.3f})")
+          f"over {luna['goals']} test goals = ${luna_usd:.4f} per 1,000 runs (x10 bound ${10 * luna_usd:.3f})")
     for label in ("success", "side", "loop"):
         rows = sorted([p for p in pts if p[0] == label], key=lambda p: (p[3], -p[4]))
         best, frontier = -1.0, []

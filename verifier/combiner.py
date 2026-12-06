@@ -17,11 +17,13 @@ N_FOLDS = 5
 
 def dev_folds(keys: list[tuple], seed: int | None = None) -> np.ndarray:
     """Cross-validation fold of each dev run. All runs of one task share a fold."""
-    if seed is None:  # the saved folds (data/dev_folds.json) are frozen and keyed by the raw task id
-        tasks = ["|".join(k[:2]) for k in keys]
-        saved = json.loads((ROOT / "data" / "dev_folds.json").read_text())
-        return np.array([saved[str(t)] for t in tasks])
     tasks = [task_group(k) for k in keys]
+    if seed is None:
+        # The saved folds (data/dev_folds.json) are frozen and keyed by task_group, so the two ids of a
+        # VisualWebArena twin share a fold. data/dev_folds_v1.json is the earlier split by raw task id,
+        # which put 8 twin tasks in two folds; it is kept only as a record.
+        saved = json.loads((ROOT / "data" / "dev_folds.json").read_text())
+        return np.array([saved[t] for t in tasks])
     unique = sorted(set(tasks))
     random.Random(seed).shuffle(unique)
     fold_of = {t: i % N_FOLDS for i, t in enumerate(unique)}
