@@ -1,0 +1,51 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=Stealth,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, line width=0.5pt, fill=white, minimum height=8mm, inner sep=3pt},
+  data/.style={box, fill=black!4},
+  code/.style={box, fill=blue!8},
+  gpt/.style={box, fill=violet!10},
+  model/.style={box, fill=orange!18},
+  outbox/.style={box, fill=green!10},
+  panel/.style={draw=black!35, rounded corners=4pt, line width=0.4pt},
+  lab/.style={font=\sffamily\scriptsize\bfseries, text=black!75},
+  flow/.style={->, line width=0.6pt, draw=black!70},
+  optflow/.style={->, line width=0.6pt, draw=black!55, dashed}]
+
+% input
+\node[data, text width=19mm, minimum height=24mm] (traj) at (0,0) {\textbf{Recorded run}\\[2pt]task\\actions\\page trees\\final answer};
+
+% layer 1
+\node[code, text width=25mm] (states) at (3.2,0.75) {\textbf{States}\\L0 content, L1 page,\\L2 URL template};
+\node[code, text width=25mm] (edges) at (3.2,-0.75) {\textbf{Edges}\\commit, input,\\navigation, response};
+\node[panel, fit=(states)(edges), inner sep=5pt] (l1) {};
+\node[lab, above=1pt of l1] {1. Graph (code)};
+
+% layer 2
+\node[code, text width=27mm] (commit) at (6.75,1.65) {\textbf{Commit edges}\\need? harm? (C$n$)};
+\node[code, text width=27mm] (visits) at (6.75,0.55) {\textbf{Pages across visits}\\what appeared or went (V$m$)};
+\node[gpt, text width=27mm] (reqs) at (6.75,-0.55) {\textbf{Requirements / checklist}\\GPT reads the task only};
+\node[code, text width=27mm] (loops) at (6.75,-1.65) {\textbf{Loop detectors}\\(a) repeat, (b) cycle,\\(c) near-duplicate};
+\node[panel, fit=(commit)(loops), inner sep=5pt] (l2) {};
+\node[lab, above=1pt of l2] {2. Evidence and questions};
+
+% layer 3
+\node[code, text width=22mm, minimum height=24mm] (render) at (10.15,0) {\textbf{Render}\\[2pt]fixed layout\\never-cut set\\token budget\\[2pt](C1: each page once,\\only new lines,\\repeats merged)};
+\node[lab, above=1pt of render] {3. Text for Jev};
+
+% jev
+\node[model, text width=17mm, minimum height=13mm] (jev) at (12.85,0) {\textbf{Jev}\\one text,\\many questions};
+
+% layer 4
+\node[outbox, text width=23mm] (succ) at (15.6,1.3) {\textbf{Success}\\whole-run, per item};
+\node[outbox, text width=23mm] (side) at (15.6,0) {\textbf{Side effect}\\max over events};
+\node[outbox, text width=23mm] (loop) at (15.6,-1.3) {\textbf{Looping}\\confirmed segments};
+\node[lab, above=1pt of succ] {4. Fixed scoring};
+
+\draw[flow] (traj.east) -- (l1.west);
+\draw[flow] (l1.east) -- (l2.west);
+\draw[flow] (l2.east) -- (render.west);
+\draw[flow] (render.east) -- (jev.west);
+\draw[flow] (jev.east) -- ++(0.2,0) |- (succ.west);
+\draw[flow] (jev.east) -- (side.west);
+\draw[flow] (jev.east) -- ++(0.2,0) |- (loop.west);
+\draw[optflow] (loops.south) -- ++(0,-0.55) -| node[pos=0.25, below, font=\sffamily\tiny] {flagged steps only, asked separately} (jev.south);
+\end{tikzpicture}

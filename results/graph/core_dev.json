@@ -1,0 +1,35 @@
+{
+ "runs": 195,
+ "successes": 60,
+ "auroc": {
+  "record": 0.8803086419753087,
+  "graph": 0.8837037037037037
+ },
+ "auroc_difference": {
+  "graph_minus_record": 0.003395061728394988,
+  "interval_95": [
+   -0.028716838446023418,
+   0.04604540667635146
+  ],
+  "share_graph_higher": 0.5285
+ },
+ "cv_f1": {
+  "record": {
+   "median": 0.7220002755200441,
+   "min": 0.6779661016949153,
+   "max": 0.7377049180327869
+  },
+  "graph": {
+   "median": 0.752,
+   "min": 0.7166666666666667,
+   "max": 0.768
+  },
+  "graph_higher_in_splits": 49,
+  "splits": 50
+ },
+ "input_tokens": {
+  "record_median": 2408.0,
+  "graph_median": 8216.0
+ },
+ "jev_spend_graph_total": 0.11033479800000001
+}
