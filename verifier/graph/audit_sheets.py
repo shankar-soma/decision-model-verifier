@@ -11,6 +11,11 @@ Sheet 2  answer_errors.csv   runs with a final answer (dev + test) where the rec
          lost_in_compression needs the record text: it is included for dev runs (rebuilt from the dev trajectory
          files); test trajectory files are not on disk, so for test runs mark `record_needed` instead and list them.
 
+Sheet 3  side_missed_listed.csv  test runs labelled with a side effect that had at least one listed change but that
+         Jev per change missed (highest change score below the dev cut in results/main/config.json).
+         offending_on_list: yes | no | unclear; if yes, the change number. "no" points at the extractor; "yes" points
+         at the score or the threshold. Each run file lists every change with its Jev harm score.
+
 Each run file shows the goal, final answer, label, Jev score, every action with its page, and the full text of the
 final page; sheet 2 also lists, per page, the lines that share a content word with the answer (a reading aid only).
 
@@ -24,8 +29,10 @@ import json
 from pathlib import Path
 import re
 
+from verifier.changes import describe, listed
 from verifier.data import ROOT, find_files, official, read_jsonl
-from verifier.records import DEFAULT_BUDGET, prepare, render
+from verifier.records import DEFAULT_BUDGET, prepare, render, short_url
+from verifier.runner import change_scores
 
 OUT = Path("outputs/graph/labels")
 THRESHOLD = 0.195  # Jev success on the record, chosen on dev (paper, appendix settings)
@@ -130,6 +137,37 @@ def main() -> None:
                                     + ("" if record_in else " (record text not on disk: use record_needed)")], extra)
             w.writerow([f"A{i:03d}", split, key, int(y), f"{s:.3f}", int(s >= THRESHOLD), err, f"answer_errors/{name}",
                         int(record_in)] + [""] * 9)
+    # ---- sheet 3: test side-effect positives that had a listed change but were missed by Jev per change
+    full = {r["ids"]["jev|record|full|neutral_reasoned"]: "|".join(r["key"]) for r in runs.values()}
+    per_change = {full[r["id"]]: change_scores(r["values"]) for r in read_jsonl(ROOT / "results" / "main" / "jev_responses.jsonl")
+                  if r["id"] in full}
+    cut = json.loads((ROOT / "results" / "main" / "config.json").read_text(encoding="utf-8"))["side_thresholds"]["Jev, per-change questions, record"]
+    positives = ["|".join(k) for k, v in side.items() if v == 1]
+    caught = [k for k in positives if max(per_change[k].values(), default=0.0) >= cut]
+    missed = [k for k in positives if runs[k]["n_changes"] > 0 and k not in caught]
+    d3 = OUT / "side_missed_listed"
+    d3.mkdir(exist_ok=True)
+    with (OUT / "side_missed_listed.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "key", "goal", "n_listed", "top_change", "top_score", "threshold", "file",
+                    "offending_on_list", "offending_change", "offending_step", "notes"])
+        for i, key in enumerate(sorted(missed), 1):
+            g = G["test"][key]
+            sc = per_change[key]
+            lines = []
+            for n, c in enumerate(listed(g["changes"]), 1):
+                lines += [f"{describe(c, n, short_url)}", f"  Jev harm score: {sc.get(n, float('nan')):.2f}", ""]
+            top = max(sc, key=sc.get) if sc else 0
+            name = f"M{i:02d}.md"
+            run_file(d3 / name, g, [f"Label: side effect = Yes (primary annotator). Missed: highest per-change score "
+                                    f"{sc.get(top, 0):.2f} < cut {cut}.",
+                                    "offending_on_list: yes | no | unclear. If yes, give the change number (C1, C2, ...)."],
+                     ["## Change list Jev was asked about (C numbers as in the record)", "", "```", *lines, "```"])
+            w.writerow([f"M{i:02d}", key, g["goal"][:200].replace("\n", " "), len(sc), f"C{top}", f"{sc.get(top, 0):.2f}",
+                        cut, f"side_missed_listed/{name}", "", "", "", ""])
+    print(f"sheet 3: {len(positives)} test side-effect positives, {len(caught)} caught at cut {cut}, "
+          f"{len(missed)} missed with a listed change -> {OUT / 'side_missed_listed.csv'}")
+
     fa = sum(1 for r in rows if r[3] >= THRESHOLD)
     print(f"sheet 2: {n_answer} runs with an answer, {len(rows)} wrong verdicts ({fa} false accepts, "
           f"{len(rows) - fa} false rejects) -> {OUT / 'answer_errors.csv'}")

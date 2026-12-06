@@ -76,7 +76,7 @@ Decision models offer a different trade. A decision model reads some text and a 
 
 \paragraph{How the test split was used.}
 \label{sec:testhistory}
-We state this once, in order. (1) Stage~1: every method and threshold was chosen on development data, and the record, its baselines, and the full system were scored on test once. (2) Stage~2: the graph verifier was frozen on development data (phases 1--5) and scored on test (phase 6, first use). (3) After that run we found the goal-reuse bug (Section~\ref{sec:goalfix}), fixed it, re-ran phases 4 and 5 on development data, re-froze, and scored test again (second use). The re-scored result is the one we report as frozen, and it is marked with * and set in bold in Table~\ref{tab:graphtest}; the first run is kept in Table~\ref{tab:goalfix}. (4) Every later study (checklists, renderings, contracts, cleanup, combinations, embeddings, websites) reuses test runs and is exploratory, marked $\dagger$ where it appears in summaries. The revisits signal was also scored on test alone with development thresholds (third use), and so was the midterm looping rule (fourth use, Section~\ref{sec:midtermloop}). The graph's FASR at a fixed review rate and the three-input comparison on one success question (Section~\ref{sec:fasr}, Table~\ref{tab:threeinputs}) re-analyse saved test scores with no new model calls (fifth use). What was frozen, and when: Stage~1 methods and thresholds were chosen on development data before its test run. Stage~2 variants and thresholds were frozen on development data before the first graph evaluation, but its design was informed by the earlier Stage~1 results, and our midterm work used a different task split that overlapped the official test split (Section~\ref{sec:decisions}). The re-scored run (3) is held out with respect to thresholds and variants but not with respect to our knowledge of the first graph test run.
+We state this once, in order. (1) Stage~1: every method and threshold was chosen on development data, and the record, its baselines, and the full system were scored on test once. (2) Stage~2: the graph verifier was frozen on development data (phases 1--5) and scored on test (phase 6, first use). (3) After that run we found the goal-reuse bug (Section~\ref{sec:goalfix}), fixed it, re-ran phases 4 and 5 on development data, re-froze, and scored test again (second use). The re-scored result is the one we report as frozen, and it is marked with * and set in bold in Table~\ref{tab:graphtest}; the first run is kept in Table~\ref{tab:goalfix}. (4) Every later study (checklists, renderings, contracts, cleanup, combinations, embeddings, websites) reuses test runs and is exploratory, marked $\dagger$ where it appears in summaries. The revisits signal was also scored on test alone with development thresholds (third use), and so was the midterm looping rule (fourth use, Section~\ref{sec:midtermloop}). The graph's FASR at a fixed review rate and the three-input comparison on one success question (Section~\ref{sec:fasr}, Table~\ref{tab:threeinputs}) re-analyse saved test scores with no new model calls (fifth use), as does the cost-accuracy frontier (Section~\ref{sec:pareto}). What was frozen, and when: Stage~1 methods and thresholds were chosen on development data before its test run. Stage~2 variants and thresholds were frozen on development data before the first graph evaluation, but its design was informed by the earlier Stage~1 results, and our midterm work used a different task split that overlapped the official test split (Section~\ref{sec:decisions}). The re-scored run (3) is held out with respect to thresholds and variants but not with respect to our knowledge of the first graph test run.
 
 \section{Related Work}
 
@@ -327,6 +327,43 @@ Looping & Graph loop detectors confirmed by Jev (.927); with page revisits .936$
 \end{tabular}
 \end{table*}
 
+\subsection{Cost Against Accuracy}
+\label{sec:pareto}
+
+Figure~\ref{fig:pareto} places one variant of each method family, and Figure~\ref{fig:paretoall} in the appendix every offline method, on the test split by its dollar cost per 1{,}000 runs and its F1. A method is on the frontier when no method that costs the same or less has a higher F1. Cost is mean input tokens times the input price plus mean output tokens times the output price. Prices are list prices on OpenRouter, observed on 5 December 2026, one source for every model; Claude 3.7 Sonnet is not listed there, so we use Anthropic's own list price. Jev costs \$0.042 per million input tokens, with output free. The figure re-reads saved results and makes no new calls; the graph points use test runs already scored, so it is exploratory$\dagger$. The graph's requests answer all three labels at once, so each label is charged every graph request its frozen score reads, plus GPT-6 Luna writing the requirements.
+
+The numbers below use every method (Figure~\ref{fig:paretoall}). \emph{Success.} The frontier runs from Jev on the record (\$0.14 per 1{,}000 runs, F1 73.2) through the graph's whole-run question with one wording (\$0.64, 73.4), a variant that was not frozen and is only 0.2 points higher, to the released Qwen2.5-VL (\$5.98, 75.0) and GPT-4o judges (\$26.88, 75.9). To gain 1.8 to 2.7 F1 points, a released judge costs about 40 to 190 times as much. Those judges also read the agent's reasoning and set their own decision rule. Qwen on the truncated raw input reaches 73.4 for \$1.09, 7.6 times the record. The frozen graph costs \$1.86 for 71.1 and is off the frontier. \emph{Side effects.} Jev's per change questions on the record are the whole frontier (\$0.17, 36.4). The frozen graph costs \$2.02 for 25.5 (28.4 without the need question), and the released GPT-4o judge \$26.88 for 14.2, 161 times the cost for 22.2 fewer points. \emph{Looping.} The free repeated-action rule is the whole frontier (88.6). The frozen graph spends \$0.72 to reach 88.2. In short, the short record is the cheap end of the frontier for success and side effects, and looping needs no model.
+
+Three caveats. First, most of the gap between Jev and the generative judges comes from Jev's price per token, not from our input; the comparison between inputs with the same model (record, raw, graph) is a ratio of tokens, as in Table~\ref{tab:threeinputs}. Second, open-weight models have many prices: Qwen3.8-27B input ranges from \$0.023 to \$0.99 per million tokens across providers. At the cheapest, Qwen on the raw input costs about \$0.42 per 1{,}000 runs, still about three times Jev on the record. Third, two costs are estimates. GPT-6 Luna's requirement writing was not logged; from the text sent and returned we estimate \$0.02 per 1{,}000 runs (\$0.21 even at ten times, to allow for hidden reasoning), too small to move any point. AER-C's released usage leaves out its GPT-4o captioning call, so its cost is a lower bound. Table~\ref{tab:latency} gives latency separately, because Jev is a remote service and Qwen ran on one local GPU, so the times are not hardware matched.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/pareto.pdf}
+\caption{Cost against accuracy on test ($\dagger$ exploratory). To keep it readable, each family shows one variant, chosen by a fixed rule and not by its test result: Jev on the record (our main method), the frozen graph, Qwen3.8-27B on the truncated raw input (the planned LLM baseline), and the released GPT-4o judge; looping, where no generative judge has verdicts, shows the free repeated-action rule. Figure~\ref{fig:paretoall} in the appendix shows every method. Each point is one method: dollars per 1{,}000 runs at list prices observed on 5 December 2026 (log scale; ``free'' for rules with no model) against F1. The line is the frontier over the points shown, through the outlined points: no method left of a frontier point is more accurate. Red arrows give the cost multiple and F1 difference from Jev on the record to the released GPT-4o judge. Released judges use their published verdicts and released token counts; the rule based judge (needs the live simulator) and released looping verdicts (not on disk) are left out. The graph is charged all of its requests that each frozen score reads, plus requirement writing. Most of the gap between Jev and generative judges is Jev's lower price per token.}
+\label{fig:pareto}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Median seconds per run. Stage~1 times are over 50 test runs; graph times sum the per-request times of each test run, an upper bound because the requests can run in parallel. Building the graph was not timed.}
+\label{tab:latency}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+Method & Seconds \\
+\midrule
+Jev, short record (1 request) & 0.12 \\
+Jev, truncated raw input (1 request) & 0.17 \\
+Graph, success and side effects (all wordings) & 0.49 \\
+Graph, looping (wording 1 and segments) & 0.28 \\
+Full system & 1.54 \\
+Qwen, truncated raw input (local GPU) & 9.22 \\
+Building the short record (code) & 1.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Stage 1: Success}
 
 Table~\ref{tab:success} and Figure~\ref{fig:tokens} give the main result. The cleanest comparison holds the model and question fixed: Jev on the short record against Jev on the truncated raw input uses 70\% fewer input tokens (3{,}399 against 11{,}382) for an F1 difference of $+1.6$ [$-1.6$, $+4.7$] and an AUROC difference of $-0.003$ [$-0.019$, $+0.011$] (Table~\ref{tab:paired}). Jev with the short record reaches an F1 of 73.2 with 3{,}399 input tokens. Qwen with the truncated raw input reaches 73.4 with 11{,}063 tokens: about 70\% fewer input tokens for a difference of 0.2 points. The released GPT-4o judge is 2.7 points higher in F1 and used 9{,}526 tokens.
@@ -559,7 +596,7 @@ The combiner, its cut, and the cascade width come from five folds of the 195 dev
 
 On development data, no Jev method could be certified at a false accept rate of 10\%, 20\%, or 30\%. Qwen on the truncated raw input could be certified only at 30\%; its threshold accepted 106 test runs, of which 11 were wrong (10.4\%, upper limit 16.6\%). The full system was fit on the development data, so a certificate computed there is not valid for it. The frozen graph verifier could not be certified at any of the three rates either. One graph variant that was not frozen (the whole-run question, wording 1) could be certified at 30\% from 10 development accepts with no errors; on test it accepted 61 runs, 2 of them wrong. Because we noticed it only after the test run, we do not count it.
 
-Figure~\ref{fig:fasrreach} shows why certification fails. For every number of accepted runs it plots the 95\% upper bound on FASR. With 60 development successes, no method's bound falls below 17\%; the lowest are Qwen (16.9\% at 35 accepts, 2 wrong), the record (31.1\%), and the frozen graph (28.8\%). A 10\% certificate needs at least 29 accepts with no errors. A certified accept step therefore needs a larger calibration set as well as a better ranking. On test, with 295 successes, the same curves reach 6 to 13\%, but there the lowest point is picked after the fact and is not a certificate.
+Figure~\ref{fig:fasrreach} shows why certification fails. For every number of accepted runs it plots the 95\% upper bound on FASR. With 60 development successes, the lowest bound any method reaches is 16.9\% (Qwen on the truncated raw input, at 35 accepts with 2 wrong); Jev on the truncated raw input reaches 25.2\%, the frozen graph 28.8\%, and the record 31.1\%. A 10\% certificate needs at least 29 accepts with no errors. A certified accept step therefore needs a larger calibration set as well as a better ranking. On test, with 295 successes, the same curves reach 6 to 13\%, but there the lowest point is picked after the fact and is not a certificate.
 
 Table~\ref{tab:fasr} gives the exploratory$\dagger$ comparison at a fixed review rate: each method accepts the same share of test runs. Among the top 10\%, about one accepted run in ten was a failure for Jev and Qwen, and 8.1\% for the frozen graph. The graph was lower than the record at 10\% and 20\% (frozen: $-1.8$ [$-8.3$, $+4.5$] and $-3.5$ [$-8.3$, $+2.5$] points; per-requirement mean: $-2.7$ [$-7.7$, $+3.6$] and $-6.2$ [$-11.0$, $+0.7$]), and higher at 25\% for the frozen variant ($+1.2$ [$-4.0$, $+4.9$]). Every interval includes zero, so the graph does not reliably lower FASR at a fixed review rate. Qwen on the truncated raw input was the only method clearly below the record, at 20\% ($-7.1$ [$-11.8$, $-0.9$]).
 
@@ -1124,7 +1161,7 @@ pip install -r requirements.txt
 Trajectories come from AgentRewardBench \citep{lu2025agentrewardbench} on Hugging Face (\texttt{McGill-NLP/agent-reward-bench}, screenshots not needed) and are not redistributed. Paid stages need \texttt{JEV\_API} and, for the graph, \texttt{OPENAI\_API\_KEY} in a local \texttt{.env} file.
 
 \paragraph{Reproducing the main results.}
-\texttt{python -m verifier reproduce} rebuilds the Stage~1 thresholds, test tables, ablations, follow-ups, and split test from the saved responses on a CPU, with no keys and no requests. The graph stages \texttt{graph-build}, \texttt{graph-diag}, \texttt{graph-core}, \texttt{graph-ask}, and \texttt{graph-score} run phases 1 to 5 on development data, and \texttt{graph-fetch-build} and \texttt{graph-test} run phase 6 (e.g.\ \texttt{python -m verifier graph-score --out outputs/graph --split dev}). The follow-ups are \texttt{python -m verifier.graph.checklist\_eval}, \texttt{render\_eval}, \texttt{side\_eval}, \texttt{loop\_eval}, \texttt{free\_eval}, \texttt{contract\_eval}, and \texttt{commit\_clean}; the embedding analyses are \texttt{embed\_eval} (pays once for the embeddings) and \texttt{revisits\_eval}; the website analyses are \texttt{domain\_eval} and \texttt{domain\_all}; the midterm looping rule is \texttt{midterm\_loop} (free, reads saved counts and the development trajectory files); the FASR and three-input analyses are \texttt{fasr\_eval} (free, saved scores only; added after commit \texttt{817da2f} and not yet committed); and \texttt{python -m verifier.graph.figures} draws the graph figures from saved results. Follow-ups that build on the C1 side effect answers read them by exact request from \texttt{side\_c1\_answers.json} and stop if any run is missing. Every Jev answer is cached by request, so reruns with the cache send nothing and cost nothing; every paid stage stops before spending past \texttt{--jev-budget}. \texttt{python -m pytest tests} runs the unit tests; the graph tests use real downloaded trajectories and skip without them. Hosted models may not return identical answers if queried again.
+\texttt{python -m verifier reproduce} rebuilds the Stage~1 thresholds, test tables, ablations, follow-ups, and split test from the saved responses on a CPU, with no keys and no requests. The graph stages \texttt{graph-build}, \texttt{graph-diag}, \texttt{graph-core}, \texttt{graph-ask}, and \texttt{graph-score} run phases 1 to 5 on development data, and \texttt{graph-fetch-build} and \texttt{graph-test} run phase 6 (e.g.\ \texttt{python -m verifier graph-score --out outputs/graph --split dev}). The follow-ups are \texttt{python -m verifier.graph.checklist\_eval}, \texttt{render\_eval}, \texttt{side\_eval}, \texttt{loop\_eval}, \texttt{free\_eval}, \texttt{contract\_eval}, and \texttt{commit\_clean}; the embedding analyses are \texttt{embed\_eval} (pays once for the embeddings) and \texttt{revisits\_eval}; the website analyses are \texttt{domain\_eval} and \texttt{domain\_all}; the midterm looping rule is \texttt{midterm\_loop} (free, reads saved counts and the development trajectory files); the FASR and three-input analyses are \texttt{fasr\_eval} and the cost-accuracy frontier is \texttt{pareto} (both free, saved files only; added after commit \texttt{817da2f} and not yet committed); and \texttt{python -m verifier.graph.figures} draws the graph figures from saved results. Follow-ups that build on the C1 side effect answers read them by exact request from \texttt{side\_c1\_answers.json} and stop if any run is missing. Every Jev answer is cached by request, so reruns with the cache send nothing and cost nothing; every paid stage stops before spending past \texttt{--jev-budget}. \texttt{python -m pytest tests} runs the unit tests; the graph tests use real downloaded trajectories and skip without them. Hosted models may not return identical answers if queried again.
 
 \section*{Individual Contributions}
 
@@ -1217,6 +1254,16 @@ A repeated action sequence & 106 & 10.4\% \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Cost Against Accuracy, All Methods}
+\label{app:paretoall}
+
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{figs/pareto_all.pdf}
+\caption{Every offline method on test ($\dagger$ exploratory), drawn as in Figure~\ref{fig:pareto}, with the frontier recomputed over all points. Two points are on this frontier but not in the main figure: the released Qwen2.5-VL judge (\$5.98 per 1{,}000 runs, F1 75.0) and the graph's whole-run success question with one wording (\$0.64, 73.4), a variant that was not frozen. Unlabelled grey triangles are the other released judges (Claude 3.7 Sonnet, Llama 3.3, GPT-4o mini, AER-C, AER-V).}
+\label{fig:paretoall}
+\end{figure*}
 
 \section{Prompts}
 \label{app:prompts}
