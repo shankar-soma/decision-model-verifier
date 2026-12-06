@@ -2,7 +2,13 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
-outputs/
+outputs/*
+# graph work is committed so it can be reproduced; the three large files are committed gzipped
+!outputs/graph/
+outputs/graph/graphs_test.jsonl
+outputs/graph/page_embeddings.jsonl
+outputs/graph/embeddings.jsonl
+!outputs/EVAT-reliability-audit.md
 # AgentRewardBench trajectories (large; the dev copy lives on the D: drive)
 trajectories/
 # prepared inputs hold benchmark page content

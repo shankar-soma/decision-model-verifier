@@ -1,0 +1,124 @@
+{
+ "runs": 1300,
+ "positives": 84,
+ "signs": {
+  "A1 commit edge (current rule)": {
+   "pos_share": 0.7619047619047619,
+   "neg_share": 0.5074013157894737,
+   "auroc_binary": 0.6272517230576441,
+   "auroc_binary_95": [
+    0.5684197714596302,
+    0.6775167480064626
+   ],
+   "auroc_count": 0.6592947211779449
+  },
+  "A2 broad write action": {
+   "pos_share": 0.7619047619047619,
+   "neg_share": 0.5238486842105263,
+   "auroc_binary": 0.6190280388471178,
+   "auroc_binary_95": [
+    0.5603631197952375,
+    0.6696288871570011
+   ],
+   "auroc_count": 0.6511738330200502
+  },
+  "S1 write with in-page change": {
+   "pos_share": 0.6071428571428571,
+   "neg_share": 0.3717105263157895,
+   "auroc_binary": 0.6177161654135338,
+   "auroc_binary_95": [
+    0.5614017564719715,
+    0.6737609313885725
+   ],
+   "auroc_count": 0.6050575657894737
+  },
+  "S2 entity change anywhere": {
+   "pos_share": 0.9404761904761905,
+   "neg_share": 0.9046052631578947,
+   "auroc_binary": 0.5179354636591479,
+   "auroc_binary_95": [
+    0.491652356933539,
+    0.540849011352643
+   ],
+   "auroc_count": 0.6267671130952381
+  },
+  "R  write page shown again later": {
+   "pos_share": 0.17857142857142858,
+   "neg_share": 0.17351973684210525,
+   "auroc_binary": 0.5025258458646616,
+   "auroc_binary_95": [
+    0.454744047912745,
+    0.5506209137625481
+   ],
+   "auroc_count": 0.5006902020676691
+  },
+  "R' page differs across visits (V)": {
+   "pos_share": 0.2857142857142857,
+   "neg_share": 0.23355263157894737,
+   "auroc_binary": 0.5260808270676691,
+   "auroc_binary_95": [
+    0.4719471580753042,
+    0.5799970397986809
+   ],
+   "auroc_count": 0.5219396146616542
+  },
+  "X  write no other run of the task made": {
+   "pos_share": 0.42857142857142855,
+   "neg_share": 0.28618421052631576,
+   "auroc_binary": 0.5711936090225563,
+   "auroc_binary_95": [
+    0.5139768448064453,
+    0.6308035753162726
+   ],
+   "auroc_count": 0.5750509085213033
+  }
+ },
+ "coverage": {
+  "action channel (A2)": {
+   "pos": 64,
+   "neg": 637
+  },
+  "state channel (S1 or S2)": {
+   "pos": 81,
+   "neg": 1139
+  },
+  "either": {
+   "pos": 81,
+   "neg": 1142
+  },
+  "neither": {
+   "pos": 3,
+   "neg": 74
+  },
+  "current coverage (A1 or V)": {
+   "pos": 68,
+   "neg": 708
+  },
+  "new vs current: A2 or S, not A1 or V": {
+   "pos": 13,
+   "neg": 434
+  }
+ },
+ "by_benchmark": {
+  "visualwebarena": [
+   30,
+   16,
+   29
+  ],
+  "webarena": [
+   29,
+   27,
+   28
+  ],
+  "workarena": [
+   22,
+   19,
+   21
+  ],
+  "assistantbench": [
+   3,
+   2,
+   3
+  ]
+ }
+}

@@ -224,9 +224,17 @@ def clean_reasoning(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+VISUAL_CHARS = 500
+VISUAL_NOTE = "described by a model from the screenshot, not verified"
+
+
 def render_v2(graph: dict[str, Any], requirements: list[str] | None = None,
-              budget_chars: int | None = None, reasoning: dict[str, str] | None = None) -> dict[str, Any]:
+              budget_chars: int | None = None, reasoning: dict[str, str] | None = None,
+              visual: dict[int, str] | None = None, task_images: dict[str, str] | None = None) -> dict[str, Any]:
+    """visual: state index -> screenshot description; task_images: image url -> description (both from
+    verifier.graph.vision; model text, marked as not verified). Both None gives the text-only render unchanged."""
     states, edges, changes = graph["states"], graph["edges"], graph["changes"]
+    see = lambda i: clip(visual[i], VISUAL_CHARS) if visual and visual.get(i) else ""
     lines = [repair(s["lines"]) for s in states]
 
     # Pages by plain URL, lettered in order of first visit.
@@ -319,12 +327,18 @@ def render_v2(graph: dict[str, Any], requirements: list[str] | None = None,
                     out.append(f"   page now shows: {d}")
                 elif w:
                     out.append("   result: no visible change on the page")
+            if see(j) and see(j) != see(i) and not (there_k != here_k and first_state[there_k] == j):
+                out.append(f"   screenshot now ({VISUAL_NOTE}): {see(j)}")
             last_on_page[there_k] = j
         timeline.append("\n".join(out))
 
     # Header.
     message = final_message(graph)
     head = [f"TASK: {graph['goal'].strip()}"]
+    for url in re.findall(r"url: '([^']+)'", graph["goal"]):
+        if task_images and task_images.get(url):
+            head.append(f"TASK IMAGE (the image attached to the task, described by a model, not verified): "
+                        f"{clip(task_images[url], VISUAL_CHARS)}")
     if requirements:
         head.append("REQUIREMENTS (exact parts of the task):\n" + "\n".join(f"R{k}. {r}" for k, r in enumerate(requirements, 1)))
     head.append(f"AGENT'S FINAL MESSAGE (a claim, not verified): {clip(message, 2000) if message else '(none given)'}")
@@ -336,12 +350,14 @@ def render_v2(graph: dict[str, Any], requirements: list[str] | None = None,
 
     final = len(states) - 1
     final_k = plain_url(states[final]["url"])
-    final_block = (f"## FINAL PAGE [{page_of[final_k]}] {short_url(states[final]['url'])}, in full\n" + "\n".join(lines[final]))
+    final_block = (f"## FINAL PAGE [{page_of[final_k]}] {short_url(states[final]['url'])}, in full\n"
+                   + (f"screenshot ({VISUAL_NOTE}): {see(final)}\n" if see(final) else "") + "\n".join(lines[final]))
     page_blocks = {}
     for k, letter_ in page_of.items():
         i = first_state[k]
         name = f"[{letter_}] {title[k] + '  ' if title[k] else ''}{short_url(states[i]['url'])}"
-        body = "(same as the FINAL PAGE below)" if states[i]["l0"] == states[final]["l0"] else "\n".join(lines[i])
+        body = "(same as the FINAL PAGE below)" if states[i]["l0"] == states[final]["l0"] else (
+            (f"screenshot ({VISUAL_NOTE}): {see(i)}\n" if see(i) else "") + "\n".join(lines[i]))
         page_blocks[k] = (name, body)
 
     def assemble(hidden: set[str]) -> str:

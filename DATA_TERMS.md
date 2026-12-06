@@ -12,3 +12,11 @@ What we changed or left out before submitting:
 - The prepared model inputs (`inputs.jsonl`) are not included, because they are copies of page content.
   `python -m verifier prepare` rebuilds them from the trajectories.
 - Email addresses in model answers and review files are replaced by `[email]`. No score or label was changed.
+
+## Graph verifier files (added later, on the `surendra` branch)
+
+`outputs/graph/` is committed so the graph results can be reproduced without downloading the 26.7 GB of trajectories.
+Unlike the files above, it contains derived benchmark content: the graphs keep page text from each step, and
+`reasoning_dev.jsonl` keeps the agents' reasoning. Email addresses in these files are not redacted (they come from the
+benchmark's test websites), because changing the text would change the saved Jev requests. The same dataset terms
+apply. This is a temporary choice to make the work reproducible; we plan to move these files to a dataset host later.

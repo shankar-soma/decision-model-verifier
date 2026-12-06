@@ -1,0 +1,28 @@
+{
+ "success": {
+  "variant": "graph, per-requirement min",
+  "threshold": 0.22833333333333333,
+  "reason": "won in 50 of 50 splits against the main version",
+  "fasr": {
+   "0.1": null,
+   "0.2": null,
+   "0.3": null
+  }
+ },
+ "side": {
+  "variant": "MAIN harm x (1-need), visits, events max, + whole-run max",
+  "threshold": 0.8466666666666667,
+  "reason": "design's main version (no variant won in >= 45 of 50 splits)"
+ },
+ "loop": {
+  "variant": "wording 1 only",
+  "threshold": 0.885,
+  "reason": "won in 49 of 50 splits against the main version"
+ },
+ "review": {
+  "final_page_cut": [
+   "visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20"
+  ]
+ },
+ "percentile_reference": "test success mixes are normalised against the dev inputs (recomputed from answers_dev.json)"
+}

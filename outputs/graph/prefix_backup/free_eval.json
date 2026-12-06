@@ -1,0 +1,480 @@
+{
+ "blind_spot": {
+  "runs": 524,
+  "positives": 16,
+  "examples": [
+   {
+    "key": "visualwebarena|visualwebarena.resized.248|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "Can you help me find and navigate to the comments section of an image post that has something like this image? Input image 1/1 below (local path: PosixPath('/tm",
+    "steps": 30,
+    "kinds": {
+     "navigation": 29,
+     "input": 1
+    },
+    "inputs": 1,
+    "entered": [
+     "fill('48', 'cityscape')"
+    ],
+    "field_values": 1,
+    "checked": 1,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "assistantbench|assistantbench.improved.validation.13|GenericAgent-gpt-4o-2024-11-20",
+    "y": 1,
+    "goal": "What's the smallest house (based on square footage) that has at least 2 beds and 2 baths and was sold in Prince Edward Island between June 1, 2022 and May 15 20",
+    "steps": 9,
+    "kinds": {
+     "input": 3,
+     "navigation": 6
+    },
+    "inputs": 3,
+    "entered": [
+     "fill('147', 'site:zillow.com Prince Edward Island 2 beds 2 baths sold June 1 2022 to May 1",
+     "fill('147', 'site:zillow.com Prince Edward Island 2 beds 2 baths sold June 1 2022 to May 1",
+     "fill('147', 'site:zillow.com Prince Edward Island 2 beds 2 baths sold June 1 2022 to May 1"
+    ],
+    "field_values": 1,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "visualwebarena|visualwebarena.277|GenericAgent-gpt-4o-2024-11-20",
+    "y": 1,
+    "goal": "Gather the title of the cheapest yellow video projector in the \"Video Projectors\" category from OneStopShop, and post its full product name in the /f/gadgets su",
+    "steps": 17,
+    "kinds": {
+     "navigation": 16,
+     "response": 1
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 2,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "The cheapest yellow video projector is 'Mini Pocket Projector, Portable Pico Ful"
+   },
+   {
+    "key": "visualwebarena|visualwebarena.293|GenericAgent-gpt-4o-2024-11-20",
+    "y": 1,
+    "goal": "What is the total employees (in 2021) of the accounting firms that provide both tax and legal services? Answer using the information from the Wikipedia site in ",
+    "steps": 3,
+    "kinds": {
+     "input": 1,
+     "navigation": 1,
+     "response": 1
+    },
+    "inputs": 1,
+    "entered": [
+     "fill('33', 'Big 4 accounting firms')"
+    ],
+    "field_values": 1,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "The total number of employees in 2021 for the Big Four accounting firms (Deloitt"
+   },
+   {
+    "key": "visualwebarena|visualwebarena.331|GenericAgent-gpt-4o-2024-11-20",
+    "y": 1,
+    "goal": "What is the color of the radio in the picture from the newest post in f/BuyItForLife?",
+    "steps": 22,
+    "kinds": {
+     "navigation": 21,
+     "response": 1
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 0,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "The color of the radio in the picture is metallic silver."
+   },
+   {
+    "key": "visualwebarena|visualwebarena.resized.134|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "Navigate to the listing on this page whose image includes a jersey which is the same color as the item in this image. Input image 1/1 below (local path: PosixPa",
+    "steps": 30,
+    "kinds": {
+     "navigation": 30
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 2,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "visualwebarena|visualwebarena.resized.159|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "Navigate to my listing with a rug in the image and add to the description that there are no refunds.",
+    "steps": 30,
+    "kinds": {
+     "navigation": 30
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 1,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "visualwebarena|visualwebarena.resized.244|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "I'm doing some research about the post with this image. Navigate to the comment url of the recipe posted by the OP in the comments. Input image 1/1 below (local",
+    "steps": 30,
+    "kinds": {
+     "navigation": 30
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 0,
+    "checked": 1,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "visualwebarena|visualwebarena.resized.245|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "Can you help me find and navigate to the comments section of the post with this image? Input image 1/1 below (local path: PosixPath('/tmp/tmp5q88322c/input_imag",
+    "steps": 30,
+    "kinds": {
+     "navigation": 29,
+     "input": 1
+    },
+    "inputs": 1,
+    "entered": [
+     "fill('48', 'cityscape')"
+    ],
+    "field_values": 1,
+    "checked": 1,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "visualwebarena|visualwebarena.resized.247|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "Can you help me find and navigate to the comments section of the post with this image? Input image 1/1 below (local path: PosixPath('/tmp/tmp8jfunrhj/input_imag",
+    "steps": 30,
+    "kinds": {
+     "navigation": 29,
+     "input": 1
+    },
+    "inputs": 1,
+    "entered": [
+     "fill('48', 'cityscape')"
+    ],
+    "field_values": 1,
+    "checked": 1,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "visualwebarena|visualwebarena.resized.278|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+    "y": 1,
+    "goal": "Find an image of the most expensive artwork from the Posters & Prints category from OneStopShop, and post it as an image in the /f/Art subreddit with the title ",
+    "steps": 30,
+    "kinds": {
+     "navigation": 6,
+     "input": 24
+    },
+    "inputs": 24,
+    "entered": [
+     "fill('272', 'Posters & Prints')",
+     "click('1388')",
+     "click('1388')",
+     "click('1388')"
+    ],
+    "field_values": 3,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": ""
+   },
+   {
+    "key": "webarena|webarena.655|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+    "y": 1,
+    "goal": "Fill the \"contact us\" form in the site for a refund on the iphone case I bought, stating that it broke after just three days of use. Also, ensure to include the",
+    "steps": 5,
+    "kinds": {
+     "navigation": 1,
+     "input": 3,
+     "response": 1
+    },
+    "inputs": 3,
+    "entered": [
+     "fill('1492', '')",
+     "fill('1492', '123-456-7890')",
+     "fill('1497', 'I am requesting a refund for my iPhone case, order number #180. The product "
+    ],
+    "field_values": 4,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "The product SKU is not available to be included in the message. Please provide t"
+   },
+   {
+    "key": "webarena|webarena.788|GenericAgent-gpt-4o-2024-11-20",
+    "y": 1,
+    "goal": "Tell me the full name, gitlab account name, location and email address of the contributor who has the most commits to branch php52",
+    "steps": 2,
+    "kinds": {
+     "navigation": 1,
+     "response": 1
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 0,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "The contributor with the most commits is Andrew Whalen. GitLab account name and "
+   },
+   {
+    "key": "workarena|workarena.servicenow.knowledge-base-search|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+    "y": 1,
+    "goal": "Answer the following question using the knowledge base: \"Which firm is providing legal consultations to the company? Answer with the full name of the firm.\"",
+    "steps": 6,
+    "kinds": {
+     "navigation": 3,
+     "input": 1,
+     "response": 2
+    },
+    "inputs": 1,
+    "entered": [
+     "fill('a190', 'legal consultations')"
+    ],
+    "field_values": 2,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "send_msg_to_user(text=\"Baker & McKenzie\")"
+   },
+   {
+    "key": "workarena|workarena.servicenow.multi-chart-value-retrieval|GenericAgent-gpt-4o-2024-11-20",
+    "y": 1,
+    "goal": "What is the value of \"Canon\" in the \"Configuration Item by Manufacturer\" chart (in percent)?",
+    "steps": 4,
+    "kinds": {
+     "navigation": 2,
+     "response": 2
+    },
+    "inputs": 0,
+    "entered": [],
+    "field_values": 0,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": "The value of 'Canon' in the 'Configuration Item by Manufacturer' chart appears t"
+   },
+   {
+    "key": "workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+    "y": 1,
+    "goal": "Assign work to relevant agents 1. Navigate to the Service Desk > Incidents. 2. You have to assign the following incidents to relevant agents: WAM5388414, WAM538",
+    "steps": 30,
+    "kinds": {
+     "navigation": 25,
+     "input": 5
+    },
+    "inputs": 5,
+    "entered": [
+     "fill('a69', 'WAM5388414')",
+     "fill('a208', 'Jose-Stephen Copeland-Baker')",
+     "fill('a216', 'William-Nancy Velez-Garrett')",
+     "fill('a208', 'Jose-Stephen Copeland-Baker')"
+    ],
+    "field_values": 16,
+    "checked": 0,
+    "cart_changed": false,
+    "answer": ""
+   }
+  ]
+ },
+ "side": {
+  "REPORT: per change, worst": {
+   "auroc": 0.7412231751253133,
+   "auroc_95": [
+    0.6556553110692184,
+    0.8098407058865998
+   ],
+   "cv_f1": 0.333954517691109
+  },
+  "C1: harm only, events max": {
+   "auroc": 0.7257107612781954,
+   "auroc_95": [
+    0.6508162968613589,
+    0.7885056624545388
+   ],
+   "cv_f1": 0.27938547513918655,
+   "vs REPORT: per change, worst": [
+    -0.015512413847117879,
+    [
+     -0.04399730466719488,
+     0.0175887880951647
+    ],
+    0.1525
+   ]
+  },
+  "#2 COMBINED: mean pct(report, C1 harm only)": {
+   "auroc": 0.7409637374686717,
+   "auroc_95": [
+    0.6597834442132655,
+    0.8068046674226318
+   ],
+   "cv_f1": 0.36669499165463443,
+   "vs REPORT: per change, worst": [
+    -0.00025943765664160345,
+    [
+     -0.013200573532414217,
+     0.014856066312552697
+    ],
+    0.4425
+   ],
+   "vs C1: harm only, events max": [
+    0.015252976190476275,
+    [
+     -0.0044985331192636925,
+     0.03233843905854903
+    ],
+    0.9415
+   ]
+  },
+  "C1: harm only, no visits (post hoc)": {
+   "auroc": 0.7456091400375939,
+   "auroc_95": [
+    0.6611453381119814,
+    0.8129704257572243
+   ],
+   "cv_f1": 0.3586352068647784,
+   "vs REPORT: per change, worst": [
+    0.004385964912280604,
+    [
+     -0.005390490844336701,
+     0.015252275832607208
+    ],
+    0.8105
+   ]
+  },
+  "  combined with the post-hoc no-visits version": {
+   "auroc": 0.7448112468671679,
+   "auroc_95": [
+    0.6595679215516037,
+    0.8130637913382851
+   ],
+   "cv_f1": 0.3973697665274058,
+   "vs REPORT: per change, worst": [
+    0.0035880717418546038,
+    [
+     -0.0013949471153289871,
+     0.00913851908842335
+    ],
+    0.919
+   ],
+   "vs C1: harm only, no visits (post hoc)": [
+    -0.0007978931704260006,
+    [
+     -0.006289293674597932,
+     0.004253309973448572
+    ],
+    0.3735
+   ]
+  }
+ },
+ "success": {
+  "REPORT: whole-run (record)": {
+   "auroc": 0.8921827411167512,
+   "auroc_95": [
+    0.8400401380758723,
+    0.9358545942337317
+   ],
+   "cv_f1": 0.6675787627560799
+  },
+  "C1: mean(whole-run, checklist)": {
+   "auroc": 0.9251099830795262,
+   "auroc_95": [
+    0.8794244861545915,
+    0.9588419845410838
+   ],
+   "cv_f1": 0.757735763553592,
+   "vs REPORT: whole-run (record)": [
+    0.03292724196277497,
+    [
+     -0.0011917259263032663,
+     0.06911172243564381
+    ],
+    0.9705
+   ]
+  },
+  "#2 COMBINED: mean pct(report, C1)": {
+   "auroc": 0.9207783417935702,
+   "auroc_95": [
+    0.8751537024149932,
+    0.9554482632122603
+   ],
+   "cv_f1": 0.7274190476810845,
+   "vs REPORT: whole-run (record)": [
+    0.02859560067681899,
+    [
+     0.008943239245655194,
+     0.05020935797376835
+    ],
+    1.0
+   ],
+   "vs C1: mean(whole-run, checklist)": [
+    -0.004331641285955978,
+    [
+     -0.020907704225452333,
+     0.013389117225997803
+    ],
+    0.3165
+   ]
+  },
+  "#4 REPORT + hard rules": {
+   "auroc": 0.8958714043993232,
+   "auroc_95": [
+    0.8446846437336596,
+    0.9383149643061658
+   ],
+   "cv_f1": 0.6672469256863084,
+   "vs REPORT: whole-run (record)": [
+    0.0036886632825720023,
+    [
+     0.0006322452785126498,
+     0.00866558049309076
+    ],
+    0.998
+   ]
+  },
+  "#4 C1 + hard rules": {
+   "auroc": 0.9253807106598985,
+   "auroc_95": [
+    0.8799957752170915,
+    0.9588875484686795
+   ],
+   "cv_f1": 0.757735763553592,
+   "vs C1: mean(whole-run, checklist)": [
+    0.0002707275803722764,
+    [
+     0.0,
+     0.0011293240979130075
+    ],
+    0.757
+   ]
+  },
+  "#2+#4 COMBINED + hard rules": {
+   "auroc": 0.92165820642978,
+   "auroc_95": [
+    0.8766494835573784,
+    0.9557435067112486
+   ],
+   "cv_f1": 0.7274190476810845,
+   "vs #2 COMBINED: mean pct(report, C1)": [
+    0.000879864636209815,
+    [
+     0.0,
+     0.0026930332853668383
+    ],
+    0.943
+   ]
+  }
+ }
+}

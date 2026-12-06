@@ -211,6 +211,17 @@ later analyses and figures.
 **If a runtime disconnects**, rerun the same cells. Saved answers are not requested again.
  
  
+## D. Graph verifier results
+
+The graph verifier (states and actions built by code, read by Jev) has its saved inputs and every Jev and GPT answer in
+`outputs/graph/`. No keys are needed to rebuild its results:
+
+```bash
+python -m verifier.graph.unpack      # unzips the three large files
+```
+
+Then follow [`scripts/graph/README.md`](scripts/graph/README.md), which lists the command behind each result.
+
 # Notes 
  
 - **The cross-validation split matters.** The full system is fit with five folds of the 195 development runs. Our

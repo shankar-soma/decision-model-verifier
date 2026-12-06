@@ -8,6 +8,8 @@
    a repeated action sequence           fires on 106 dev runs,  10.4% of them succeeded  drop
    dev F1: Jev record 74.8, with rules 74.8  ->  dev picks "Jev, record"
    rules reject 0 test runs, 0 of which were successes
+   NOTE: released votes for gpt-4o-noscreen found for only 0 runs; comparison left out
+   NOTE: released votes for Rule-based (functional) found for only 0 runs; comparison left out
 
    Test (1106 runs)               P     R    F1
    Jev, record                       67.7  79.7  73.2
@@ -15,34 +17,24 @@
    LLM judge, raw (baseline)         72.5  74.2  73.4
    Ours (full)                       64.2  76.6  69.9
    Rules, then Jev record            67.7  79.7  73.2
-   released: gpt-4o-noscreen         69.8  83.1  75.9
-   released: Rule-based (functional)  85.0  55.6  67.2
 
 2. Paired differences in points [95% CI]  (margin check: F1 lower bound at or above -5)
    Jev, record minus Jev, raw
-        F1  +1.6 [-1.6, +4.7]   P  +0.2 [-2.8, +2.9]
+        F1  +1.6 [-1.5, +4.6]   P  +0.2 [-2.7, +2.8]
    Jev, record minus LLM judge, raw (baseline)
-        F1  -0.2 [-5.0, +4.6]   P  -4.8 [-9.8, -0.2]
+        F1  -0.2 [-4.6, +4.6]   P  -4.8 [-9.6, -0.2]
    Jev, record minus Ours (full)
-        F1  +3.3 [-0.8, +7.4]   P  +3.5 [-0.9, +8.0]
-   Jev, record minus released: gpt-4o-noscreen
-        F1  -2.6 [-7.0, +1.6]   P  -2.1 [-6.3, +2.0]  margin: NOT met
-   Jev, record minus released: Rule-based (functional)
-        F1  +6.0 [-1.5, +13.7]   P -17.3 [-23.6, -11.0]
+        F1  +3.3 [-0.6, +7.5]   P  +3.5 [-0.9, +8.0]
    Rules, then Jev record minus Jev, record
         F1  +0.0 [+0.0, +0.0]   P  +0.0 [+0.0, +0.0]
    Rules, then Jev record minus Jev, raw
-        F1  +1.6 [-1.6, +4.7]   P  +0.2 [-2.8, +2.9]
+        F1  +1.6 [-1.5, +4.6]   P  +0.2 [-2.7, +2.8]
    Rules, then Jev record minus LLM judge, raw (baseline)
-        F1  -0.2 [-5.0, +4.6]   P  -4.8 [-9.8, -0.2]
+        F1  -0.2 [-4.6, +4.6]   P  -4.8 [-9.6, -0.2]
    Rules, then Jev record minus Ours (full)
-        F1  +3.3 [-0.8, +7.4]   P  +3.5 [-0.9, +8.0]
-   Rules, then Jev record minus released: gpt-4o-noscreen
-        F1  -2.6 [-7.0, +1.6]   P  -2.1 [-6.3, +2.0]  margin: NOT met
-   Rules, then Jev record minus released: Rule-based (functional)
-        F1  +6.0 [-1.5, +13.7]   P -17.3 [-23.6, -11.0]
-   AUROC, Jev record minus Jev, raw: -0.003 [-0.019, +0.011]
-   AUROC, Jev record minus LLM judge, raw (baseline): +0.035 [+0.011, +0.062]
+        F1  +3.3 [-0.6, +7.5]   P  +3.5 [-0.9, +8.0]
+   AUROC, Jev record minus Jev, raw: -0.003 [-0.019, +0.010]
+   AUROC, Jev record minus LLM judge, raw (baseline): +0.035 [+0.010, +0.062]
 
 3. FASR = wrong accepts / accepts. Threshold certified on dev (one-sided 95%), then applied to test.
    "Ours (full)" was fitted on dev, so its dev certificate is not valid; shown for reference only.
@@ -72,13 +64,11 @@
 
 4. Side effects (72 positives): per-change minus each other detector, points [95% CI]
    vs Jev, whole-run question, raw input
-        F1 +20.1 [+11.7, +28.3]   recall +25.0 [+15.9, +34.1]   AUROC +0.053 [-0.026, +0.118]
+        F1 +20.1 [+11.9, +28.9]   recall +25.0 [+16.0, +34.9]   AUROC +0.053 [-0.023, +0.124]
    vs Jev, whole-run question, record
-        F1 +10.1 [+3.0, +17.3]   recall +13.9 [+6.0, +22.5]   AUROC +0.036 [-0.033, +0.096]
+        F1 +10.1 [+3.4, +18.0]   recall +13.9 [+6.4, +23.1]   AUROC +0.036 [-0.034, +0.103]
    vs LLM judge, whole-run question, raw (baseline)
-        F1 +20.0 [+7.5, +32.1]   recall +27.8 [+15.5, +39.3]   AUROC +0.053 [-0.030, +0.131]
-   vs released: gpt-4o-noscreen
-        F1 +22.2 [+12.1, +31.8]   recall -52.8 [-65.2, -41.7]
+        F1 +20.0 [+8.0, +32.1]   recall +27.8 [+15.7, +40.0]   AUROC +0.053 [-0.029, +0.132]
 
 5. Unreadable LLM verdicts (counted as "no")
    dev / raw / main               0 of   388 unreadable (0 hit the 600-token limit)
@@ -91,3 +81,12 @@
    test / record / review         0 of   351 unreadable (0 hit the 600-token limit)
    LLM judge, raw: 0 test runs unreadable (0 of them successes). F1 73.4 as reported; 73.4 if every one had been judged correctly
    LLM judge, record: 1 test runs unreadable (0 of them successes). F1 71.3 as reported; 71.3 if every one had been judged correctly
+
+Not rebuilt (needs the released judge files; values from the earlier run, task grouping before task_group()):
+   released: gpt-4o-noscreen         69.8  83.1  75.9
+   released: Rule-based (functional)  85.0  55.6  67.2
+   Jev, record minus released: gpt-4o-noscreen
+   Jev, record minus released: Rule-based (functional)
+   Rules, then Jev record minus released: gpt-4o-noscreen
+   Rules, then Jev record minus released: Rule-based (functional)
+   vs released: gpt-4o-noscreen
