@@ -1,0 +1,63 @@
+{
+ "runs": {
+  "dev": 195,
+  "test": 1106
+ },
+ "bugs": {
+  "M7 shared path": {
+   "dev": 11,
+   "test": 55,
+   "positives_among_affected": {
+    "success": 2,
+    "side": 0,
+    "loop": 20
+   }
+  },
+  "M7 earlier page dropped": {
+   "dev": 3,
+   "test": 13,
+   "positives_among_affected": {
+    "success": 0,
+    "side": 0,
+    "loop": 6
+   }
+  },
+  "M8 value cut": {
+   "dev": 24,
+   "test": 149,
+   "positives_among_affected": {
+    "success": 76,
+    "side": 23,
+    "loop": 81
+   }
+  },
+  "M9 wrong reference": {
+   "dev": 2,
+   "test": 1,
+   "positives_among_affected": {
+    "success": 1,
+    "side": 0,
+    "loop": 2
+   }
+  },
+  "M10 span drops a negation or number": {
+   "dev": 0,
+   "test": 0,
+   "positives_among_affected": {
+    "success": 0,
+    "side": 0,
+    "loop": 0
+   }
+  }
+ },
+ "M9 wrong references": 12,
+ "M10 words left out": 0,
+ "M10 examples": [],
+ "dev_exact": {
+  "M7_earlier_pages_change": 11,
+  "M8_record_text_changes": 22,
+  "M8_change_list_changes": 0,
+  "M8_quoted_change_evidence_changes": 6,
+  "M8_side_positives_among_text_changes": 5
+ }
+}

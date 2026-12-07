@@ -138,11 +138,14 @@ def run(args) -> None:
                 note = '  margin: ' + ('met' if row['f1']['ci95'][0] >= -config['f1_margin'] else 'NOT met')
             say(f'   {a} minus {b}\n        F1 {pct_diff(row["f1"]["estimate"], row["f1"]["ci95"])}   '
                 f'P {pct_diff(row["precision"]["estimate"], row["precision"]["ci95"])}{note}')
+    saved['auroc_paired'] = {}
     for b in ('Jev, raw', 'LLM judge, raw (baseline)'):
         area = lambda s, i: auroc(list(zip(s[i].tolist(), y[i].tolist())))
         every = np.arange(len(y))
-        say(f'   AUROC, Jev record minus {b}: {area(score["Jev, record"], every) - area(score[b], every):+.3f} '
-            '[{:+.3f}, {:+.3f}]'.format(*interval([area(score["Jev, record"], i) - area(score[b], i) for i in samples[:1000]])))
+        estimate = area(score["Jev, record"], every) - area(score[b], every)
+        ci = interval([area(score["Jev, record"], i) - area(score[b], i) for i in samples[:1000]])
+        saved['auroc_paired'][f'Jev, record minus {b}'] = {'estimate': estimate, 'ci95': ci}
+        say(f'   AUROC, Jev record minus {b}: {estimate:+.3f} ' '[{:+.3f}, {:+.3f}]'.format(*ci))
 
     # ---- 3. Accepting successes with a bounded false-success rate (thresholds chosen on dev only)
     dev_score = {name: scores(dev, dev_keys, source) for name, source in SOURCES.items()}
@@ -178,6 +181,7 @@ def run(args) -> None:
         good = y[above].sum() + (want - above.sum()) * y[tied].mean()
         return 1 - good / want
 
+    saved['top_share_fasr'] = {name: {str(s): float(fasr_at(score[name], s)) for s in shares} for name in dev_score}
     for name in dev_score:
         say(f'   {name:28s}' + ''.join(f'{fasr_at(score[name], s):10.1%}' for s in shares))
 

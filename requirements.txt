@@ -1,5 +1,7 @@
-numpy>=1.26
-scipy>=1.11
-scikit-learn>=1.3
-matplotlib>=3.8
-vllm==0.34.0
+# CPU: everything except the Qwen judge (Path A rebuild, Jev calls, graph analyses, tests).
+# Versions are the ones the saved results were rebuilt with; newer scikit-learn releases split folds differently.
+numpy>=1.26,<3
+scipy>=1.11,<2
+scikit-learn>=1.3,<1.8
+matplotlib>=3.8,<4
+pytest>=8

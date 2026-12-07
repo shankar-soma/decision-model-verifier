@@ -65,6 +65,24 @@ class ScoringTest(unittest.TestCase):
         chosen = select_threshold([(0.9, 1)] * 40 + [(0.5, 0)] * 40, 0.10)
         self.assertEqual((chosen["threshold"], chosen["accepted"]), (0.9, 40))
 
+    def test_upper_bound_large_samples(self):  # reliability audit M15: the old binomial sum overflowed here
+        self.assertAlmostEqual(upper_bound(811, 1106), 0.7551, places=4)
+        self.assertEqual(upper_bound(5, 5), 1.0)
+        self.assertLess(upper_bound(0, 100000), 0.0001)
+
+    def test_logistic_scaling_ignores_the_held_out_fold(self):  # reliability audit M2
+        from verifier.combiner import fit_logistic
+        rng = np.random.default_rng(0)
+        x, y = rng.normal(size=(60, 3)), np.array([0, 1] * 30)
+        x[:12] += 50  # fold 0 sits far from the others, so scaling with it would change its scores
+        folds = np.repeat(np.arange(5), 12)
+        weights, oof = fit_logistic(x, y, folds)
+        from sklearn.linear_model import LogisticRegression
+        train, held = np.arange(12, 60), np.arange(12)
+        m, s = x[train].mean(0), x[train].std(0) + 1e-9
+        expected = LogisticRegression(C=weights["C"], max_iter=5000).fit((x[train] - m) / s, y[train]).predict_proba((x[held] - m) / s)[:, 1]
+        np.testing.assert_allclose(oof[held], expected, rtol=1e-6)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -99,28 +99,28 @@
        "cv_f1": 0.6736387126896377
       },
       "Full system": {
-       "auroc": 0.9064318256260608,
-       "cv_f1": 0.7384435061851043
+       "auroc": 0.9112616502397046,
+       "cv_f1": 0.7474307524712861
       },
       "Full system - record (raw input)": {
-       "auroc": 0.9002888366137629,
-       "cv_f1": 0.7322470806115098
+       "auroc": 0.8991156239764166,
+       "cv_f1": 0.7294872908969622
       },
       "Full system - change list": {
-       "auroc": 0.9070005657624394,
-       "cv_f1": 0.7286510614085612
+       "auroc": 0.9035077271238424,
+       "cv_f1": 0.7359191008129229
       },
       "Full system - page content": {
-       "auroc": 0.9043444599946402,
-       "cv_f1": 0.7430288848266026
+       "auroc": 0.8950689336866867,
+       "cv_f1": 0.7311530835660169
       },
       "Full system - checklist questions": {
        "auroc": 0.8999612899383617,
        "cv_f1": 0.7316278858340468
       },
       "Full system - side-effect questions": {
-       "auroc": 0.8993032188905101,
-       "cv_f1": 0.7272275102352579
+       "auroc": 0.9033856415448293,
+       "cv_f1": 0.7435143132012787
       },
       "Full system - rule features": {
        "auroc": 0.9130869785308042,
@@ -152,7 +152,7 @@
       }
      },
      "best_auroc": "Graph per-requirement mean",
-     "best_f1": "Full system - second judge"
+     "best_f1": "Full system"
     },
     "ServiceNow (WorkArena)": {
      "runs": 472,
@@ -231,28 +231,28 @@
        "cv_f1": 0.7255788157780192
       },
       "Full system": {
-       "auroc": 0.9195919820919821,
-       "cv_f1": 0.6850103571652753
+       "auroc": 0.926510989010989,
+       "cv_f1": 0.7306174854500839
       },
       "Full system - record (raw input)": {
-       "auroc": 0.8949684574684574,
+       "auroc": 0.8948667073667074,
        "cv_f1": 0.65359033585866
       },
       "Full system - change list": {
-       "auroc": 0.9302248677248677,
-       "cv_f1": 0.7235989159430921
+       "auroc": 0.9092134717134717,
+       "cv_f1": 0.7209459530546842
       },
       "Full system - page content": {
-       "auroc": 0.91745522995523,
-       "cv_f1": 0.7149077369714549
+       "auroc": 0.910587098087098,
+       "cv_f1": 0.7071823204419889
       },
       "Full system - checklist questions": {
        "auroc": 0.9136650386650387,
        "cv_f1": 0.7439317894322094
       },
       "Full system - side-effect questions": {
-       "auroc": 0.9024725274725275,
-       "cv_f1": 0.677603141917902
+       "auroc": 0.9059065934065934,
+       "cv_f1": 0.6996665083641244
       },
       "Full system - rule features": {
        "auroc": 0.9518213268213268,
@@ -363,28 +363,28 @@
        "cv_f1": 0.6903538623546737
       },
       "Full system": {
-       "auroc": 0.8291954745443118,
-       "cv_f1": 0.7368421052631579
+       "auroc": 0.8386235072281584,
+       "cv_f1": 0.7288488516775342
       },
       "Full system - record (raw input)": {
-       "auroc": 0.8687932118164676,
+       "auroc": 0.8705216844751729,
        "cv_f1": 0.7579679483789072
       },
       "Full system - change list": {
-       "auroc": 0.8354808296668762,
-       "cv_f1": 0.7285528447317596
+       "auroc": 0.8317096165933375,
+       "cv_f1": 0.7632600979482606
       },
       "Full system - page content": {
-       "auroc": 0.8244814582023884,
-       "cv_f1": 0.754206238627491
+       "auroc": 0.8354808296668762,
+       "cv_f1": 0.7242701936702881
       },
       "Full system - checklist questions": {
        "auroc": 0.8458516656191075,
        "cv_f1": 0.7403276253029947
       },
       "Full system - side-effect questions": {
-       "auroc": 0.8334380892520428,
-       "cv_f1": 0.6958737074474264
+       "auroc": 0.8362664990571967,
+       "cv_f1": 0.7259578791327519
       },
       "Full system - rule features": {
        "auroc": 0.8027969830295412,
@@ -495,28 +495,28 @@
        "cv_f1": 0.6719488884992317
       },
       "Full system": {
-       "auroc": 0.9381595609962009,
-       "cv_f1": 0.8041237113402062
+       "auroc": 0.932460953989025,
+       "cv_f1": 0.8267124402952671
       },
       "Full system - record (raw input)": {
-       "auroc": 0.8951034191642043,
+       "auroc": 0.9020683832840861,
        "cv_f1": 0.7874106230847804
       },
       "Full system - change list": {
-       "auroc": 0.9010130856901646,
-       "cv_f1": 0.7280328441007365
+       "auroc": 0.8974250738708316,
+       "cv_f1": 0.6997802197802198
       },
       "Full system - page content": {
-       "auroc": 0.9394259181089067,
-       "cv_f1": 0.7628865979381443
+       "auroc": 0.9010130856901646,
+       "cv_f1": 0.782608695652174
       },
       "Full system - checklist questions": {
        "auroc": 0.9266568172224567,
        "cv_f1": 0.7603906673901248
       },
       "Full system - side-effect questions": {
-       "auroc": 0.9170536091177712,
-       "cv_f1": 0.8131868131868132
+       "auroc": 0.9244406922752216,
+       "cv_f1": 0.8298060181338727
       },
       "Full system - rule features": {
        "auroc": 0.9170536091177712,
@@ -547,8 +547,8 @@
        "cv_f1": 0.6022012382039605
       }
      },
-     "best_auroc": "Full system - page content",
-     "best_f1": "Full system - second judge"
+     "best_auroc": "Full system",
+     "best_f1": "Full system - side-effect questions"
     },
     "open web (AssistantBench)": {
      "runs": 132,
@@ -627,28 +627,28 @@
        "cv_f1": 0.5488350297045949
       },
       "Full system": {
-       "auroc": 0.8762295081967213,
-       "cv_f1": 0.6666666666666664
+       "auroc": 0.9286885245901639,
+       "cv_f1": 0.6463157894736842
       },
       "Full system - record (raw input)": {
-       "auroc": 0.8950819672131147,
+       "auroc": 0.8942622950819672,
        "cv_f1": 0.599673202614379
       },
       "Full system - change list": {
-       "auroc": 0.9467213114754098,
-       "cv_f1": 0.6893939393939394
+       "auroc": 0.9672131147540983,
+       "cv_f1": 0.6606060606060608
       },
       "Full system - page content": {
-       "auroc": 0.8975409836065574,
-       "cv_f1": 0.663157894736842
+       "auroc": 0.8696721311475409,
+       "cv_f1": 0.6666666666666664
       },
       "Full system - checklist questions": {
        "auroc": 0.9237704918032786,
        "cv_f1": 0.6350877192982456
       },
       "Full system - side-effect questions": {
-       "auroc": 0.8704918032786885,
-       "cv_f1": 0.6143790849673202
+       "auroc": 0.9270491803278689,
+       "cv_f1": 0.7019607843137254
       },
       "Full system - rule features": {
        "auroc": 0.978688524590164,
@@ -759,28 +759,28 @@
        "cv_f1": 0.6937837090276301
       },
       "Full system": {
-       "auroc": 0.9292534722222222,
-       "cv_f1": 0.8474576271186439
+       "auroc": 0.9188368055555556,
+       "cv_f1": 0.7721672257969898
       },
       "Full system - record (raw input)": {
-       "auroc": 0.9388020833333334,
-       "cv_f1": 0.7795522219715768
+       "auroc": 0.9144965277777778,
+       "cv_f1": 0.7548003072196621
       },
       "Full system - change list": {
-       "auroc": 0.9340277777777778,
-       "cv_f1": 0.7483373039728164
+       "auroc": 0.9401041666666666,
+       "cv_f1": 0.7444571453540452
       },
       "Full system - page content": {
-       "auroc": 0.9127604166666666,
-       "cv_f1": 0.8037602406554019
+       "auroc": 0.8784722222222222,
+       "cv_f1": 0.7368421052631579
       },
       "Full system - checklist questions": {
        "auroc": 0.8721788194444444,
        "cv_f1": 0.6667037139946281
       },
       "Full system - side-effect questions": {
-       "auroc": 0.9344618055555556,
-       "cv_f1": 0.8247013647502743
+       "auroc": 0.9188368055555556,
+       "cv_f1": 0.8280285386171448
       },
       "Full system - rule features": {
        "auroc": 0.9283854166666666,
@@ -812,7 +812,7 @@
       }
      },
      "best_auroc": "Graph per-requirement mean",
-     "best_f1": "Full system"
+     "best_f1": "Full system - side-effect questions"
     },
     "classifieds": {
      "runs": 84,
@@ -891,28 +891,28 @@
        "cv_f1": 0.49519648881387895
       },
       "Full system": {
-       "auroc": 0.884357881923311,
-       "cv_f1": 0.75
+       "auroc": 0.8861838101034692,
+       "cv_f1": 0.7374670486373929
       },
       "Full system - record (raw input)": {
-       "auroc": 0.9105295191722459,
+       "auroc": 0.9044430919050518,
        "cv_f1": 0.7272727272727273
       },
       "Full system - change list": {
-       "auroc": 0.8867924528301887,
-       "cv_f1": 0.7420752477808931
+       "auroc": 0.9020085209981741,
+       "cv_f1": 0.759150401836969
       },
       "Full system - page content": {
-       "auroc": 0.8758368837492392,
-       "cv_f1": 0.7496201052016366
+       "auroc": 0.8837492391965917,
+       "cv_f1": 0.7368421052631577
       },
       "Full system - checklist questions": {
        "auroc": 0.8673158855751674,
        "cv_f1": 0.7383050847457626
       },
       "Full system - side-effect questions": {
-       "auroc": 0.8940961655508217,
-       "cv_f1": 0.7587719298245614
+       "auroc": 0.891661594643944,
+       "cv_f1": 0.7541389035783534
       },
       "Full system - rule features": {
        "auroc": 0.8642726719415703,
@@ -944,7 +944,7 @@
       }
      },
      "best_auroc": "Full system - record (raw input)",
-     "best_f1": "Qwen, record"
+     "best_f1": "Full system - change list"
     },
     "GitLab": {
      "runs": 75,
@@ -1023,28 +1023,28 @@
        "cv_f1": 0.7424692046044095
       },
       "Full system": {
-       "auroc": 0.9296,
-       "cv_f1": 0.8235294117647058
+       "auroc": 0.936,
+       "cv_f1": 0.7851686678101772
       },
       "Full system - record (raw input)": {
        "auroc": 0.9568,
        "cv_f1": 0.8459574468085108
       },
       "Full system - change list": {
-       "auroc": 0.9208,
-       "cv_f1": 0.7888190076869322
+       "auroc": 0.944,
+       "cv_f1": 0.8148148148148147
       },
       "Full system - page content": {
-       "auroc": 0.9352,
-       "cv_f1": 0.7971428571428572
+       "auroc": 0.9552,
+       "cv_f1": 0.8076923076923077
       },
       "Full system - checklist questions": {
        "auroc": 0.92,
        "cv_f1": 0.7909853249475891
       },
       "Full system - side-effect questions": {
-       "auroc": 0.9424,
-       "cv_f1": 0.8312509003601439
+       "auroc": 0.9416,
+       "cv_f1": 0.7971428571428572
       },
       "Full system - rule features": {
        "auroc": 0.912,
@@ -1155,28 +1155,28 @@
        "cv_f1": 0.6241814775717021
       },
       "Full system": {
-       "auroc": 0.8904761904761904,
-       "cv_f1": 0.6923076923076923
+       "auroc": 0.9047619047619048,
+       "cv_f1": 0.7520708298155578
       },
       "Full system - record (raw input)": {
-       "auroc": 0.8914285714285715,
-       "cv_f1": 0.7525592222704686
+       "auroc": 0.8971428571428571,
+       "cv_f1": 0.7509634775896175
       },
       "Full system - change list": {
        "auroc": 0.8895238095238095,
-       "cv_f1": 0.6988907563025212
+       "cv_f1": 0.7058823529411764
       },
       "Full system - page content": {
-       "auroc": 0.8771428571428571,
-       "cv_f1": 0.6798051948051947
+       "auroc": 0.8866666666666667,
+       "cv_f1": 0.7331640058055152
       },
       "Full system - checklist questions": {
        "auroc": 0.8961904761904762,
        "cv_f1": 0.6972863978127136
       },
       "Full system - side-effect questions": {
-       "auroc": 0.8752380952380953,
-       "cv_f1": 0.7058823529411764
+       "auroc": 0.8876190476190476,
+       "cv_f1": 0.6966715220488806
       },
       "Full system - rule features": {
        "auroc": 0.8723809523809524,
@@ -1207,8 +1207,8 @@
        "cv_f1": 0.6060419045659033
       }
      },
-     "best_auroc": "Full system - second judge",
-     "best_f1": "Full system - record (raw input)"
+     "best_auroc": "Full system",
+     "best_f1": "Full system"
     },
     "Wikipedia": {
      "runs": 54,
@@ -1287,28 +1287,28 @@
        "cv_f1": 0.5033333333333333
       },
       "Full system": {
-       "auroc": 0.8260869565217391,
-       "cv_f1": 0.42857142857142855
+       "auroc": 0.845108695652174,
+       "cv_f1": 0.5599999999999999
       },
       "Full system - record (raw input)": {
        "auroc": 0.8885869565217391,
-       "cv_f1": 0.5676190476190476
+       "cv_f1": 0.5638095238095238
       },
       "Full system - change list": {
-       "auroc": 0.8913043478260869,
-       "cv_f1": 0.5927287581699346
+       "auroc": 0.8804347826086957,
+       "cv_f1": 0.6526315789473683
       },
       "Full system - page content": {
-       "auroc": 0.8369565217391305,
-       "cv_f1": 0.7058823529411765
+       "auroc": 0.8152173913043478,
+       "cv_f1": 0.5333333333333333
       },
       "Full system - checklist questions": {
        "auroc": 0.8342391304347826,
        "cv_f1": 0.5714285714285714
       },
       "Full system - side-effect questions": {
-       "auroc": 0.8777173913043478,
-       "cv_f1": 0.42857142857142855
+       "auroc": 0.8913043478260869,
+       "cv_f1": 0.580952380952381
       },
       "Full system - rule features": {
        "auroc": 0.842391304347826,

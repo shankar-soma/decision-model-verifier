@@ -67,6 +67,13 @@
      "frontier": true
     },
     {
+     "method": "Full system",
+     "family": "ours",
+     "usd_per_1000": 0.15820728000000003,
+     "f1": 72.38421955403086,
+     "frontier": false
+    },
+    {
      "method": "Jev, raw",
      "family": "ours",
      "usd_per_1000": 0.47804064000000007,
@@ -99,13 +106,6 @@
      "family": "ours",
      "usd_per_1000": 1.0867692,
      "f1": 73.36683417085428,
-     "frontier": false
-    },
-    {
-     "method": "Full system",
-     "family": "ours",
-     "usd_per_1000": 1.297724343291139,
-     "f1": 70.36450079239303,
      "frontier": false
     },
     {

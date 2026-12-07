@@ -1,0 +1,2 @@
+# GPU (Linux only): the open-weights LLM judge served with vLLM. Install on top of requirements.txt.
+vllm==0.34.0

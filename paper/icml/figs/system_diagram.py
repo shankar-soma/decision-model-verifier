@@ -3,6 +3,8 @@ system_preview.png (for checking). Drawn at final size, so font sizes are the si
 
 Usage (from paper/icml/figs): python system_diagram.py
 """
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -149,6 +151,6 @@ ax.text(lx + 0.05, ly, "† exploratory", va="center", fontsize=6)
 
 ax.set_ylim(0.45, H)
 fig.set_size_inches(W, H - 0.45)
-fig.savefig("system.pdf")
-fig.savefig("system_preview.png", dpi=220)
+fig.savefig(Path(__file__).resolve().parent / "system.pdf")
+fig.savefig(Path(__file__).resolve().parent / "system_preview.png", dpi=220)
 print("wrote system.pdf, system_preview.png")

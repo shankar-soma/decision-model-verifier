@@ -1,0 +1,13 @@
+label   method                                                          dev F1  reported  low end  high end  in gap  gap
+success Jev, record                                                       74.8      73.2     73.2      73.2       0  [0.19, 0.2]
+success Jev, truncated raw                                                76.7      71.7     71.7      71.7       0  [0.26, 0.27]
+success Qwen, truncated raw                                               76.9      73.4     73.1      73.3       4  [8.481e-05, 9.61e-05]
+success Qwen, record                                                      75.2      71.3     71.6      71.6       8  [6.605e-05, 0.0001398]
+side    Jev, per-change questions, record                                 41.4      36.4     35.7      36.2       8  [0.66, 0.69]
+side    Jev, whole run, benchmark wording, record                         33.3      26.3     26.3      26.3       0  [0.84, 0.85]
+side    Jev, whole run, per-change definition, record (control)           41.4      38.3     38.3      38.3       0  [0.71, 0.72]
+loop    Jev, looping question, record (control)                           88.7      86.3     86.3      86.3       0  [0.83, 0.84]
+success Graph, graph, per-requirement min (frozen)                        80.3      71.1     71.5      71.1       5  [0.22, 0.2367]
+success Graph, graph, whole-run, wording 1 only                           78.3      73.4     73.1      71.1      28  [0.23, 0.3]
+side    Graph, MAIN harm x (1-need), visits, events max, + whole-run      33.3      25.5     25.5      25.7       1  [0.8433, 0.85]
+loop    Graph, wording 1 only (frozen)                                    89.8      88.2     88.2      88.2       0  [0.88, 0.89]

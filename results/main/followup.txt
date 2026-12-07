@@ -13,7 +13,7 @@
    Jev, record                       67.7  79.7  73.2
    Jev, raw                          67.6  76.3  71.7
    LLM judge, raw (baseline)         72.5  74.2  73.4
-   Ours (full)                       66.1  75.3  70.4
+   Ours (full)                       73.3  71.5  72.4
    Rules, then Jev record            67.7  79.7  73.2
    released: gpt-4o-noscreen         69.8  83.1  75.9
    released: Rule-based (functional)  85.0  55.6  67.2
@@ -24,7 +24,7 @@
    Jev, record minus LLM judge, raw (baseline)
         F1  -0.2 [-4.6, +4.6]   P  -4.8 [-9.6, -0.2]
    Jev, record minus Ours (full)
-        F1  +2.8 [-1.2, +6.9]   P  +1.7 [-2.6, +6.0]
+        F1  +0.8 [-3.8, +5.4]   P  -5.5 [-9.8, -1.1]
    Jev, record minus released: gpt-4o-noscreen
         F1  -2.6 [-7.0, +1.4]   P  -2.1 [-6.3, +2.1]  margin: NOT met
    Jev, record minus released: Rule-based (functional)
@@ -36,7 +36,7 @@
    Rules, then Jev record minus LLM judge, raw (baseline)
         F1  -0.2 [-4.6, +4.6]   P  -4.8 [-9.6, -0.2]
    Rules, then Jev record minus Ours (full)
-        F1  +2.8 [-1.2, +6.9]   P  +1.7 [-2.6, +6.0]
+        F1  +0.8 [-3.8, +5.4]   P  -5.5 [-9.8, -1.1]
    Rules, then Jev record minus released: gpt-4o-noscreen
         F1  -2.6 [-7.0, +1.4]   P  -2.1 [-6.3, +2.1]  margin: NOT met
    Rules, then Jev record minus released: Rule-based (functional)
@@ -60,7 +60,7 @@
    Rules, then Jev record       target 30%: nothing can be certified on dev
    Ours (full)                  target 10%: nothing can be certified on dev
    Ours (full)                  target 20%: dev  14 accepts, 0 wrong | test   60 accepts (5% of runs), 1 wrong, FASR 1.7% (upper 7.7%)
-   Ours (full)                  target 30%: dev  63 accepts, 12 wrong | test  322 accepts (29% of runs), 103 wrong, FASR 32.0% (upper 36.5%)
+   Ours (full)                  target 30%: dev  66 accepts, 13 wrong | test  310 accepts (28% of runs), 90 wrong, FASR 29.0% (upper 33.6%)
 
    Same share accepted for every method (rank only, no threshold): test FASR
                                   top 10%   top 20%   top 25%
@@ -68,7 +68,7 @@
    Jev, raw                         10.8%     25.2%     29.9%
    LLM judge, raw (baseline)         9.9%     18.1%     25.4%
    Rules, then Jev record            9.9%     25.2%     27.1%
-   Ours (full)                       4.5%     21.3%     25.7%
+   Ours (full)                       4.5%     18.1%     24.6%
 
 4. Side effects (72 positives): per-change minus each other detector, points [95% CI]
    vs Jev, whole-run question, raw input

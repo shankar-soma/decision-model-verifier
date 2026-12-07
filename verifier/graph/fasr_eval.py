@@ -12,7 +12,7 @@ Test was already used, so the test numbers here are exploratory (a further use o
       AUROC with paired task-bootstrap 95% intervals (VisualWebArena twins grouped), F1 at the dev F1 cut.
 
 Usage: python -m verifier.graph.fasr_eval [--bootstrap 2000]
-Writes outputs/graph/fasr_eval.json and paper/icml/figs/fasr_reach.pdf (+ preview png).
+Writes outputs/graph/fasr_eval.json. The figure is drawn by paper/icml/figs/fasr_reach.py.
 """
 from __future__ import annotations
 

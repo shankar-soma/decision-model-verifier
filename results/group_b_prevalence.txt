@@ -1,0 +1,9 @@
+M7 shared path                               dev   11/195  test   55/1106  positives among them: success 2, side 0, loop 20
+M7 earlier page dropped                      dev    3/195  test   13/1106  positives among them: success 0, side 0, loop 6
+M8 value cut                                 dev   24/195  test  149/1106  positives among them: success 76, side 23, loop 81
+M9 wrong reference                           dev    2/195  test    1/1106  positives among them: success 1, side 0, loop 2
+M10 span drops a negation or number          dev    0/195  test    0/1106  positives among them: success 0, side 0, loop 0
+Dev, exact (from the trajectories): with host-aware page keys the record's earlier pages change in 11 of 195 runs
+Dev, exact: with M8 fixed the record text changes in 22 runs (5 side-effect positives); the list of changes changes in 0, the page text quoted under a change in 6
+M9: 12 wrong references in total
+M10: 0 spans drop an adjacent negation or number (the check flags the audit's 'Do not delete the draft' -> 'delete the draft')

@@ -79,22 +79,26 @@ def average_score(spec: dict, keys: list[tuple], data: dict) -> np.ndarray:
 
 
 def fit_logistic(x: np.ndarray, y: np.ndarray, folds: np.ndarray) -> tuple[dict, np.ndarray]:
-    """L2 logistic regression. Returns the weights and out-of-fold dev scores."""
+    """L2 logistic regression. Returns the weights and out-of-fold dev scores.
+
+    Features are standardized with the training rows of each fold only, so a held-out fold never shapes its own
+    scaling (reliability audit M2); the final model is scaled and fitted on all dev rows after C is chosen."""
     from sklearn.linear_model import LogisticRegression
 
-    mean, std = x.mean(0), x.std(0) + 1e-9
-    z = (x - mean) / std
+    scale = lambda rows: (x[rows].mean(0), x[rows].std(0) + 1e-9)
     best = None
     for c in (0.01, 0.1, 1.0):
         oof = np.zeros(len(y))
         for fold in np.unique(folds):
             train, held = np.where(folds != fold)[0], np.where(folds == fold)[0]
-            oof[held] = LogisticRegression(C=c, max_iter=5000).fit(z[train], y[train]).predict_proba(z[held])[:, 1]
+            m, s = scale(train)
+            oof[held] = LogisticRegression(C=c, max_iter=5000).fit((x[train] - m) / s, y[train]).predict_proba((x[held] - m) / s)[:, 1]
         clipped = np.clip(oof, 1e-6, 1 - 1e-6)
         loss = -np.mean(y * np.log(clipped) + (1 - y) * np.log(1 - clipped))
         if best is None or loss < best[0]:
             best = (loss, c, oof)
-    model = LogisticRegression(C=best[1], max_iter=5000).fit(z, y)
+    mean, std = scale(np.arange(len(y)))
+    model = LogisticRegression(C=best[1], max_iter=5000).fit((x - mean) / std, y)
     weights = {"mean": mean.tolist(), "std": std.tolist(), "coef": model.coef_[0].tolist(),
                "intercept": float(model.intercept_[0]), "C": best[1]}
     return weights, best[2]
@@ -112,6 +116,8 @@ def cascade(s1: np.ndarray, llm: np.ndarray, centre: float, width: float) -> tup
 
 
 def second_scores(spec: dict, keys: list[tuple], data: dict) -> np.ndarray:
+    # Qwen was only run on the raw input and the full record, so the "- change list" and "- page content" variants
+    # remove the part from Jev's input only; escalated runs still give Qwen the full record (reliability audit H2).
     return np.array([data["llm"]["raw" if spec["arm"] == "raw" else "record"][k] for k in keys])
 
 

@@ -1,22 +1,22 @@
 Test results over 50 random dev splits. Jev on the record alone: F1 73.2, precision 67.7.
 
 variant                        reported  median    min    max   change vs full, median [min, max]
-Ours (full)                        70.4    72.6   66.7   73.9
-- record (raw input)               70.8    72.1   66.1   74.1   F1 -0.3 [-7.1, +4.9]
-- change list                      73.4    70.3   63.8   73.4   F1 -2.1 [-7.9, +3.8]
-- page content                     73.0    71.9   67.7   73.7   F1 -0.4 [-4.8, +6.3]
-- checklist questions              66.8    71.2   64.9   73.8   F1 -1.3 [-8.8, +5.8]
-- side-effect questions            73.0    71.7   67.1   73.3   F1 -1.1 [-5.8, +6.6]
-- rule features                    72.9    72.2   70.4   74.1   F1 -0.2 [-2.2, +6.2]
-- second judge                     72.8    72.5   67.7   73.3   F1 +0.0 [-1.1, +3.7]
-- fitted combiner (average)        74.1    74.1   74.1   74.1   F1 +1.5 [+0.2, +7.4]
+Ours (full)                        72.4    72.7   68.5   74.4
+- record (raw input)               66.4    72.0   66.1   74.0   F1 -0.2 [-6.7, +3.4]
+- change list                      72.7    70.2   63.7   73.2   F1 -2.6 [-8.9, +3.4]
+- page content                     69.0    72.1   68.3   73.8   F1 -0.5 [-6.0, +3.3]
+- checklist questions              68.6    70.6   66.8   73.4   F1 -2.1 [-6.5, +1.1]
+- side-effect questions            73.0    71.7   66.9   73.4   F1 -0.9 [-6.4, +1.5]
+- rule features                    73.8    72.3   70.2   75.0   F1 -0.3 [-3.4, +3.8]
+- second judge                     72.4    72.5   67.7   73.5   F1 +0.0 [-2.3, +3.9]
+- fitted combiner (average)        74.1    74.1   74.1   74.1   F1 +1.4 [-0.3, +5.6]
 
-Full system F1 above Jev alone in 14% of splits.
-- record (raw input)           F1 above full in  46% of splits, precision above full in  56%
-- change list                  F1 above full in  16% of splits, precision above full in  62%
-- page content                 F1 above full in  34% of splits, precision above full in  46%
-- checklist questions          F1 above full in  26% of splits, precision above full in  70%
-- side-effect questions        F1 above full in  24% of splits, precision above full in  56%
-- rule features                F1 above full in  42% of splits, precision above full in   2%
-- second judge                 F1 above full in  16% of splits, precision above full in  42%
-- fitted combiner (average)    F1 above full in 100% of splits, precision above full in  16%
+Full system F1 above Jev alone in 24% of splits.
+- record (raw input)           F1 above full in  48% of splits, precision above full in  38%
+- change list                  F1 above full in  14% of splits, precision above full in  62%
+- page content                 F1 above full in  36% of splits, precision above full in  36%
+- checklist questions          F1 above full in  18% of splits, precision above full in  54%
+- side-effect questions        F1 above full in  28% of splits, precision above full in  38%
+- rule features                F1 above full in  42% of splits, precision above full in   4%
+- second judge                 F1 above full in   8% of splits, precision above full in  22%
+- fitted combiner (average)    F1 above full in  96% of splits, precision above full in  10%

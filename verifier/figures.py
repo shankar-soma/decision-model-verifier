@@ -136,7 +136,7 @@ def draw(results: Path, out: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Judge recorded web agent runs for success and side effects.", formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--out", type=Path, default=ROOT / "paper" / "figs")
+    parser.add_argument("--out", type=Path, default=ROOT / "paper" / "icml" / "figs")
     args = parser.parse_args()
     draw(args.results, args.out)
 

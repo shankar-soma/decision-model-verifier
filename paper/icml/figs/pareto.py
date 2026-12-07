@@ -118,5 +118,5 @@ def draw(selection: dict, main: bool, out: str) -> None:
     print(f"wrote {out}.pdf")
 
 
-draw(MAIN, True, "pareto")
-draw(ALL, False, "pareto_all")
+draw(MAIN, True, str(Path(__file__).resolve().parent / "pareto"))
+draw(ALL, False, str(Path(__file__).resolve().parent / "pareto_all"))

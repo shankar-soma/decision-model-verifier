@@ -17,13 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    rows = []
+    rows, skipped = [], 0
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
             try:
                 rows.append(json.loads(line))
             except json.JSONDecodeError:  # half-written line after a disconnect
-                continue
+                skipped += 1
+    if skipped:
+        print(f"WARNING: {path} has {skipped} unreadable line(s); they were skipped")
     return rows
 
 
