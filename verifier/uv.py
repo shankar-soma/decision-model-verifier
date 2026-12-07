@@ -80,8 +80,11 @@ def write_run(key: tuple, data: dict, folder: Path, screenshots: Path) -> tuple[
         name, arguments = to_fara(step["action"])
         kinds[step["action"]["type"]] += 1
         events.append({"action": name, "arguments": arguments, "url": step["url_before"]})
-        if step["action"]["type"] == "send_msg_to_user" and step["action"]["args"]:
-            answer = str(step["action"]["args"][0])
+        said = {"send_msg_to_user": "text", "report_infeasible": "reason"}.get(step["action"]["type"])
+        if said:  # the agent's message to the user, passed by position or by name
+            text = (step["action"]["args"] or [None])[0] or step["action"]["kwargs"].get(said)
+            if text:
+                answer = str(text)
         after = step["observation_after"]  # the page after action i is raw step i (0-based)
         if after is None:
             if i < len(steps):
