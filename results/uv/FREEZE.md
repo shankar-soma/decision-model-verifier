@@ -40,10 +40,11 @@ re-picked.
 ## Results reported
 
 - Coverage: completed / abstention / failure / not run, out of 1,106.
-- On completed runs: UV outcome verdict (precision, recall, F1, AUROC) and UV rubric score (AUROC), next to Jev on
-  the short record and Qwen on the truncated raw input, on the same runs; task-bootstrap 95% CIs (`uv collect`).
+- On completed runs: UV outcome verdict (precision, recall, F1) and UV rubric score (AUROC), next to Jev on
+  the short record and Qwen on the truncated raw input and on the record, on the same runs; task-bootstrap 95% CIs (`uv collect`).
 - The same, without the 5 tasks seen in the midterm UV runs (`results/uv/runs/midterm_seen.json`).
-- Cost: tokens and GPU time per run (`uv meter`), next to the GPT-5.2 reference (`results/uv/reference/`).
+- Cost: tokens and GPU time per run (`uv meter`), next to the GPT-5.2 reference (`results/uv/reference/`). The meter
+  counts every request to the server; nothing but UV uses it during the test shards.
 
 ## Changes after freezing
 
@@ -56,3 +57,6 @@ re-picked.
   the start; finished runs were kept.
 - 2026-12-07: the repo notebook still had `--processes 4` from before the pilot (the session that ran shard 00 had
   16); set to 24 to match the line above.
+- 2026-12-07, during shard 02, before any test score was viewed (only coverage counts had been printed): reporting
+  only, no UV setting changed. `uv collect` adds Qwen on the record as a comparison row, and no longer prints an AUROC
+  for UV's yes/no verdict (on 0/1 values it equals balanced accuracy; P/R/F1 are kept). Sampling defaults recorded above.

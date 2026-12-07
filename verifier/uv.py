@@ -218,12 +218,13 @@ def read_run(folder: Path) -> dict:
 
 
 def saved_scores(keys: list[tuple]) -> dict[str, tuple[np.ndarray, float]]:
-    """Saved success scores and frozen thresholds of the Jev-record and Qwen-raw judges (no requests are sent)."""
+    """Saved success scores and frozen thresholds of the Jev-record, Qwen-raw and Qwen-record judges (no requests are sent)."""
     out = ROOT / "results" / "main"
     config = json.loads((out / "config.json").read_text())
     runner = Runner(SimpleNamespace(out=out, cleaned=None, llm_model=config["llm_model"], offline=True, mock=False))
     result = {}
-    for name, kind, arm in (("Jev, record", "jev", "record"), ("LLM judge, raw (baseline)", "llm", "raw")):
+    for name, kind, arm in (("Jev, record", "jev", "record"), ("LLM judge, raw (baseline)", "llm", "raw"),
+                             ("LLM judge, record", "llm", "record")):
         got = runner.collect(kind, keys, arm, "main", config["prompts"][kind])
         result[name] = (np.array([got[k]["values"]["success"] for k in keys]), config["baselines"][name]["threshold"])
     return result
@@ -246,17 +247,19 @@ def score_systems(done: list[dict]) -> dict:
     keys = [tuple(r["key"]) for r in done]
     y = np.array([r["label"] for r in done])
     verdict = np.array([r["verdict"] for r in done], dtype=float)
-    systems = {"UV outcome verdict (binary)": (verdict, verdict >= 0.5),
+    systems = {"UV outcome verdict (binary)": (None, verdict >= 0.5),  # yes/no only: an AUROC would just be balanced accuracy
                "UV rubric score (process)": (np.array([r["rubric_score"] for r in done]), None)}
     for name, (score, threshold) in saved_scores(keys).items():
         systems[name] = (score, score >= threshold)
     samples = task_samples(keys, 2000)
     out = {"runs": len(done), "successes": int(y.sum()), "systems": {}}
     for name, (score, pred) in systems.items():
-        row = {"auroc": auroc(list(zip(score.tolist(), y.tolist())))}
-        boot = [auroc(list(zip(score[i].tolist(), y[i].tolist()))) for i in samples]
-        boot = [v for v in boot if v is not None]  # a resample with one class has no AUROC
-        row["auroc_ci95"] = interval(boot) if boot else None
+        row = {"auroc": None, "auroc_ci95": None}
+        if score is not None:
+            row["auroc"] = auroc(list(zip(score.tolist(), y.tolist())))
+            boot = [auroc(list(zip(score[i].tolist(), y[i].tolist()))) for i in samples]
+            boot = [v for v in boot if v is not None]  # a resample with one class has no AUROC
+            row["auroc_ci95"] = interval(boot) if boot else None
         if pred is not None:  # the rubric score has no frozen threshold; it is ranked only
             row.update(prf(pred, y))
             for m in ("precision", "recall", "f1"):
