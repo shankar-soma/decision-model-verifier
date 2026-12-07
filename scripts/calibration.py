@@ -6,7 +6,7 @@ better; always saying the success rate scores the "base rate" line). ECE splits 
 bins and averages |mean probability - success rate| over the bins, weighted by their size. 95% intervals resample whole
 tasks (`verifier.metrics.task_samples`), as everywhere else.
 
-Usage (from the repository root):
+Usage (from the repository root; needs outputs/graph unpacked: python -m verifier.graph.unpack):
   python scripts/calibration.py [--qwen-graph DIR]   # DIR: the qwen_graph --out folder, for Qwen on the graph text
 Writes results/calibration.json and .txt.
 """
@@ -69,15 +69,14 @@ def main() -> None:
     result = {"note": "test split; Brier and ECE (10 equal-width bins) with task-bootstrap 95% intervals; saved answers only",
               "runs": len(y), "success_rate": float(y.mean()), "base_rate_brier": brier(base, y), "systems": {}}
     lines = [f"test: {len(y)} runs, success rate {y.mean():.3f}; always answering the rate gives Brier {brier(base, y):.3f}",
-             f"{'judge':38s}{'AUROC':>7s}{'Brier':>8s}{'95% CI':>17s}{'ECE':>8s}{'95% CI':>17s}{'mean p':>8s}"]
+             f"{'judge':38s}{'AUROC':>7s}{'Brier':>8s}{'95% CI':>17s}{'ECE':>8s}{'95% CI':>17s}"]
     for name, p in systems.items():
         assert p.min() >= 0 and p.max() <= 1, name
         row = {"auroc": auroc(list(zip(p.tolist(), y.tolist()))), "brier": brier(p, y), "ece": ece(p, y),
-               "brier_95": interval([brier(p[i], y[i]) for i in samples]), "ece_95": interval([ece(p[i], y[i]) for i in samples]),
-               "mean_p": float(p.mean())}
+               "brier_95": interval([brier(p[i], y[i]) for i in samples]), "ece_95": interval([ece(p[i], y[i]) for i in samples])}
         result["systems"][name] = row
         lines.append(f"{name:38s}{row['auroc']:7.3f}{row['brier']:8.3f}  [{row['brier_95'][0]:.3f}, {row['brier_95'][1]:.3f}]"
-                     f"{row['ece']:8.3f}  [{row['ece_95'][0]:.3f}, {row['ece_95'][1]:.3f}]{row['mean_p']:8.3f}")
+                     f"{row['ece']:8.3f}  [{row['ece_95'][0]:.3f}, {row['ece_95'][1]:.3f}]")
     print("\n".join(lines))
     (ROOT / "results" / "calibration.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     (ROOT / "results" / "calibration.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
