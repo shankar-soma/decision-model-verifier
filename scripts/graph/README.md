@@ -1,20 +1,24 @@
 # Graph verifier: working scripts
 
 These are the scripts used during the graph-verifier work, committed as they were run so every result can be traced.
-Some are one-off helpers (paper editing, size checks, download sizing); the ones that produce reported numbers are listed below.
-Run everything from the repository root.
+Each one is listed below with the result it produces. Run everything from the repository root.
 
 ## Setup (no keys needed for anything that reads saved answers)
 
 ```bash
 pip install -r requirements.txt
-python -m verifier.graph.unpack          # unzips graphs_test, embeddings and page_embeddings in outputs/graph/
+python -m verifier.graph.unpack                                         # unzips embeddings and page_embeddings
+python -m verifier graph-build --split dev --cleaned <cleaned folder> --out outputs/graph   # the graphs are not committed (page text)
+python -m verifier graph-fetch-build --split test --out outputs/graph                       # streams the test trajectories
+python -m verifier.graph.check_hashes                                   # rebuilt graphs must match graph_hashes.json
 ```
 
-All saved inputs are in `outputs/graph/`: the built graphs (`graphs_dev.jsonl`, `graphs_test.jsonl`), every Jev answer
-(`jev_responses.jsonl` for v1, `jev_responses_v2.jsonl`, `jev_responses_v2r.jsonl` for v2 and v2 with agent reasoning),
-GPT outputs (`requirements.jsonl`, `checklists_v7.jsonl`, `contracts_v1.jsonl`, `relevance_v1.jsonl`), embeddings,
-agent reasoning for dev (`reasoning_dev.jsonl`) and hand labels (`labels/`).
+Committed in `outputs/graph/`: every Jev answer (`jev_responses.jsonl` for v1, `jev_responses_v2.jsonl`,
+`jev_responses_v2r.jsonl` for v2 and v2 with agent reasoning), GPT outputs (`requirements.jsonl`, `checklists_v7.jsonl`,
+`contracts_v1.jsonl`, `relevance_v1.jsonl`), embeddings and the hand-label CSVs (`labels/`). Not committed, because
+they copy page content (see `DATA_TERMS.md`): the graphs, agent reasoning (`reasoning_dev.jsonl`, rebuilt with
+`python -m verifier.graph.fetch_reasoning dev`), screenshot descriptions (`vision_*.jsonl`) and the review sheets
+(`labels/**/*.md`, rebuilt with `python -m verifier.graph.audit_sheets`). Results that read them need them rebuilt first.
 
 Jev is not deterministic, so re-asking it gives slightly different numbers. The Jev scripts below read their cache
 first and only call Jev for requests that are missing, so with the committed caches they cost nothing.
@@ -47,8 +51,8 @@ first and only call Jev for requests that are missing, so with the committed cac
 
 `by_annotator.py`, `annot_bench.py`, `annot_assign.py`, `annot_E.py` (results by annotator), `task_types.py`
 (image-input tasks), `vs_report.py` (comparison with the report), `route_fasr.py` (same-model raw vs graph, routing,
-FASR), `verify_graph.py` (audit), `confounds.py`, `schema_scan.py`, `provenance.py`, `comma_check.py`,
-`rebuild_dev.py` (needs the raw dev trajectories). Results are summarised in the experiment log.
+FASR), `verify_graph.py` (audit), `confounds.py`, `schema_scan.py`, `provenance.py`, `comma_check.py <cleaned folder>`,
+`rebuild_dev.py <cleaned folder>` (both need the raw dev trajectories). Results are summarised in the experiment log.
 
 ## Later v2 experiments (dev only unless noted)
 
@@ -62,6 +66,7 @@ All results and readings are in [`docs/experiment_log.md`](../../docs/experiment
 | Vision as text (gpt-6-luna describes screenshots and task images) | `python -m verifier.graph.vision pages dev`, `python -m verifier.graph.vision task-images dev`, `v2vis_run.py dev 10.02`, `v2vis_compare.py dev`; `v2vis_test_report.py` (test, not run: the test pass was stopped) | `vision_dev.jsonl`, `vision_task_images.jsonl`, `vision_test.jsonl` (1,673 of 9,961 test pages), `jev_responses_v2vis.jsonl` |
 | WebRewardBench step choice (outside AgentRewardBench) | `wrb_run.py` (`--checklist`, `--graph`, `--reqs`), `wrb_eval.py`, `wrb_compare.py` | `jev_responses_wrb*.jsonl`, `requirements_wrb.jsonl` |
 
-The WebRewardBench input (`scripts/graph/webshepherd/wrb_text.json`, 13.6 MB) is not committed: it is the text of a
-third-party dataset (WebShepherd/WebRewardBench on Hugging Face, fetched through the dataset viewer API) whose terms
-we have not checked. The saved Jev answers are committed, so the reported numbers can be checked against them.
+WebRewardBench (WebShepherd/WebRewardBench on Hugging Face) has no stated license, so neither its text
+(`scripts/graph/webshepherd/wrb_text.json`) nor our answers on it (`jev_responses_wrb*.jsonl`, `requirements_wrb.jsonl`)
+are committed. The scripts are, so anyone with the dataset can rerun the experiment.
+The vision rows above need `vision_*.jsonl`, which are not committed either (they describe page screenshots).

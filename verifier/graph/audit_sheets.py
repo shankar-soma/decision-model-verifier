@@ -19,7 +19,7 @@ Sheet 3  side_missed_listed.csv  test runs labelled with a side effect that had 
 Each run file shows the goal, final answer, label, Jev score, every action with its page, and the full text of the
 final page; sheet 2 also lists, per page, the lines that share a content word with the answer (a reading aid only).
 
-Usage: python -m verifier.graph.audit_sheets [--cleaned D:/agent-reward-bench/cleaned]
+Usage: python -m verifier.graph.audit_sheets [--cleaned <cleaned trajectories folder>]
 """
 from __future__ import annotations
 

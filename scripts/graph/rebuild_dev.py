@@ -1,4 +1,6 @@
-"""Rebuild every dev graph from the raw trajectory files and compare with outputs/graph/graphs_dev.jsonl."""
+"""Usage: python scripts/graph/rebuild_dev.py <cleaned trajectories folder>
+
+Rebuild every dev graph from the raw trajectory files and compare with outputs/graph/graphs_dev.jsonl."""
 import json
 import sys
 from pathlib import Path
@@ -11,7 +13,9 @@ saved = {}
 for line in open("outputs/graph/graphs_dev.jsonl", encoding="utf-8"):
     g = json.loads(line)
     saved[tuple(g["key"].split("|"))] = g["hash"]
-files = find_files(Path("D:/agent-reward-bench/cleaned"))
+if len(sys.argv) != 2:
+    sys.exit("usage: python scripts/graph/rebuild_dev.py <cleaned trajectories folder>")
+files = find_files(Path(sys.argv[1]))
 same = diff = missing = 0
 for n, (key, h) in enumerate(saved.items(), 1):
     if key not in files:

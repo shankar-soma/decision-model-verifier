@@ -22,7 +22,7 @@ import sys
 
 import numpy as np
 
-from verifier.data import official, read_jsonl
+from verifier.data import official, read_jsonl, open_append
 from verifier.graph.checklist_eval import TITLE, cv_f1
 from verifier.graph.evidence import across_visits, run_facts
 from verifier.graph.jev import GraphJev
@@ -92,7 +92,7 @@ def relevance_all(runs: list[dict], cl: dict, model: str) -> dict[str, list[int]
                 todo[ident] = (task, items, page)
     print(f"  relevance: {len(todo)} pages to score with {model} ({len(cache)} cached)")
     if todo:
-        with ThreadPoolExecutor(max_workers=8) as pool, RELEVANCE_PATH.open("a", encoding="utf-8") as f:
+        with ThreadPoolExecutor(max_workers=8) as pool, open_append(RELEVANCE_PATH) as f:
             futures = {pool.submit(score_relevance, model, *args): ident for ident, args in todo.items()}
             for n, fut in enumerate(futures, 1):
                 ident = futures[fut]

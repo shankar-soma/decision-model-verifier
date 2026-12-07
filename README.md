@@ -220,14 +220,30 @@ later analyses and figures.
  
 ## D. Graph verifier results
 
-The graph verifier (states and actions built by code, read by Jev) has its saved inputs and every Jev and GPT answer in
-`outputs/graph/`. No keys are needed to rebuild its results:
+The graph verifier (states and actions built by code, read by Jev) has every Jev and GPT answer and every score in
+`outputs/graph/`. The graphs themselves are not committed, because they keep page text from each step (see
+[`DATA_TERMS.md`](DATA_TERMS.md)). Rebuild them from the trajectories; the build is deterministic and is checked
+against the hashes our results used. No keys are needed:
 
 ```bash
-python -m verifier.graph.unpack      # unzips the three large files
+python -m verifier.graph.unpack                                            # unzips the two embedding files
+python -m verifier graph-build --split dev --cleaned <cleaned folder> --out outputs/graph      # 195 dev graphs from local trajectories
+python -m verifier graph-fetch-build --split test --out outputs/graph                          # 1,106 test graphs, streamed (26.7 GB, one file at a time)
+python -m verifier.graph.check_hashes                                      # every graph must match outputs/graph/graph_hashes.json
 ```
 
 Then follow [`scripts/graph/README.md`](scripts/graph/README.md), which lists the command behind each result.
+
+## Other folders
+
+- `quality_reports/methods_review/`: the two rounds of the independent methods review (findings, what was fixed,
+  what was left as a limitation). `outputs/EVAT-reliability-audit.md` is the separate code audit, with a status
+  table at the top.
+- `code/replication/`: the reviewer's independent re-implementation of the headline numbers. It reads only
+  `results/` and `data/`, never imports `verifier/`, and uses different libraries, so it checks our metric code:
+  `python code/replication/replicate_headline.py`.
+- `scripts/`: analyses added after the main pipeline (record controls, threshold gap, text-bug prevalence); each
+  file says what it reads and writes, and `docs/experiment_log.md` has its results.
 
 # Notes 
  

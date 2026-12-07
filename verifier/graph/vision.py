@@ -29,6 +29,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+from verifier.data import open_append
 from verifier.graph.requirements import OPENAI_URL
 from verifier.models import load_env
 
@@ -195,7 +196,7 @@ def run(kind: str, split: str, usd_cap: float, dry: bool, workers: int = 4) -> N
         with _lock:
             state["used"] += cost(usage)
             state["n"] += 1
-            with out.open("a", encoding="utf-8") as f:
+            with open_append(out) as f:
                 f.write(json.dumps(row) + "\n")
             if state["used"] > usd_cap:
                 state["stop"] = True

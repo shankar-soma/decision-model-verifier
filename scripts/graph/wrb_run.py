@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 CAP = float(sys.argv[1]); DRY, ONE = "--dry" in sys.argv, "--one" in sys.argv
 GRAPH, CHECK, REQS = "--graph" in sys.argv, "--checklist" in sys.argv, "--reqs" in sys.argv
 TAG = "wrb" + ("_graph" if GRAPH else "") + ("_check" if CHECK else "") + ("_reqs" if REQS else "")
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.requirements import by_goal, task_text
 RQ = by_goal(read_jsonl(Path("outputs/graph/requirements_wrb.jsonl"))) if REQS else {}
 OUT = Path("outputs/graph"); CACHE = OUT / f"jev_responses_{TAG}.jsonl"
@@ -94,7 +94,7 @@ fails = 0
 def send(j):
     try: return j, jev_request(j["text"], j["questions"])
     except Exception as e: return j, e
-with ThreadPoolExecutor(6) as pool, CACHE.open("a", encoding="utf-8") as f:
+with ThreadPoolExecutor(6) as pool, open_append(CACHE) as f:
     for b in range(0, len(todo), 6):
         batch = todo[b:b + 6]
         if (used + 1.15 * sum(j["est"] for j in batch)) * JEV_USD_PER_M / 1e6 > CAP:

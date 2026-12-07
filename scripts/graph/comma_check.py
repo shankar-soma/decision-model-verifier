@@ -1,4 +1,6 @@
-"""M8: how often does cutting field values at the first comma hide a real change or merge two content states?
+"""Usage: python scripts/graph/comma_check.py <cleaned trajectories folder>
+
+M8: how often does cutting field values at the first comma hide a real change or merge two content states?
 Free, read-only: parses the real trajectories, compares the current cut value with the full quoted value."""
 import json
 import re
@@ -29,7 +31,9 @@ def fields(tree: str):
     return cut, full, comma
 
 
-files = find_files(Path("D:/agent-reward-bench/cleaned"))
+if len(sys.argv) != 2:
+    sys.exit("usage: python scripts/graph/comma_check.py <cleaned trajectories folder>")
+files = find_files(Path(sys.argv[1]))
 stats = {}
 for split in ("dev", "test"):
     labels = official(split, "trajectory_side_effect")

@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, ".")
 from verifier.models import JEV_USD_PER_M, digest, jev_request, load_env
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.render_v2 import render_v2, questions_v2, V2_WORDINGS
 from verifier.graph.requirements import by_goal, run_goal
 from verifier.graph.stage import GRAPH_BUDGET_CHARS, SHRINK
@@ -60,7 +60,7 @@ print(f"sending {len(todo)} requests", flush=True)
 def send(j):
     return j, jev_request(j["text"], j["questions"])
 used = tokens(V1_CACHE) + tokens(V2_CACHE)
-with ThreadPoolExecutor(6) as pool, V2_CACHE.open("a", encoding="utf-8") as f:
+with ThreadPoolExecutor(6) as pool, open_append(V2_CACHE) as f:
     for b in range(0, len(todo), 6):
         batch = todo[b:b + 6]
         if (used + sum(j["est"] * 1.15 for j in batch)) * JEV_USD_PER_M / 1e6 > CAP:

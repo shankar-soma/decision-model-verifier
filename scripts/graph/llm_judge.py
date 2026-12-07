@@ -7,7 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 sys.path.insert(0, ".")
 from verifier.models import load_env
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.render_v2 import render_v2
 from verifier.graph.requirements import by_goal, run_goal, OPENAI_URL, CHAT_MODEL_DEFAULT
 from verifier.graph.stage import GRAPH_BUDGET_CHARS, SHRINK
@@ -62,7 +62,7 @@ def judge(item):
     except Exception as e:
         return {"key": key, "error": repr(e)[:200]}
 fails = 0; tin = tout = 0
-with ThreadPoolExecutor(6) as pool, CACHE.open("a", encoding="utf-8") as f:
+with ThreadPoolExecutor(6) as pool, open_append(CACHE) as f:
     for i, row in enumerate(pool.map(judge, todo), 1):
         if "error" in row: fails += 1; print("fail", row["key"], row["error"]); continue
         tin += row["usage"].get("prompt_tokens", 0); tout += row["usage"].get("completion_tokens", 0)

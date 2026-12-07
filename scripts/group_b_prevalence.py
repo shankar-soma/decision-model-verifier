@@ -14,7 +14,7 @@ Dev is measured exactly: the dev trajectories are local, so the record is rebuil
 compared with the text Stage 1 sent. Test trajectories are not kept, so test is measured from the saved graphs, which
 keep every page's lines and the full change list built by the same code.
 
-Usage: python scripts/group_b_prevalence.py [--cleaned D:/agent-reward-bench/cleaned]
+Usage: python scripts/group_b_prevalence.py --cleaned <cleaned trajectories folder>
 Writes results/group_b_prevalence.json and .txt.
 """
 from __future__ import annotations
@@ -168,7 +168,7 @@ def record_pages(steps: list[dict], page_key) -> list[int]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cleaned", type=Path, default=Path("D:/agent-reward-bench/cleaned"))
+    parser.add_argument("--cleaned", type=Path, required=True, help="the downloaded AgentRewardBench cleaned/ folder")
     args = parser.parse_args()
     labels = {name: {**official("dev", col), **official("test", col)} for name, col in LABELS.items()}
 

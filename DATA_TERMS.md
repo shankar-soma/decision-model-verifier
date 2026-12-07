@@ -15,8 +15,17 @@ What we changed or left out before submitting:
 
 ## Graph verifier files (added later, on the `surendra` branch)
 
-`outputs/graph/` is committed so the graph results can be reproduced without downloading the 26.7 GB of trajectories.
-Unlike the files above, it contains derived benchmark content: the graphs keep page text from each step, and
-`reasoning_dev.jsonl` keeps the agents' reasoning. Email addresses in these files are not redacted (they come from the
-benchmark's test websites), because changing the text would change the saved Jev requests. The same dataset terms
-apply. This is a temporary choice to make the work reproducible; we plan to move these files to a dataset host later.
+`outputs/graph/` holds the graph verifier's model answers, scores and evaluations. Files that copy page content are
+not committed, for the same reason as `inputs.jsonl`:
+
+- the graphs (`graphs_dev.jsonl`, `graphs_test.jsonl`), which keep page text from each step. Rebuild them from the
+  trajectories; `outputs/graph/graph_hashes.json` checks that a rebuilt graph is the one our results used.
+- the agents' reasoning (`reasoning_dev.jsonl`), screenshot descriptions (`vision_*.jsonl`), rendered example inputs
+  (`examples/`, `render_examples/`) and the hand-review sheets (`labels/**/*.md`). The review sheets' label CSVs are
+  committed.
+
+What remains committed holds task text, model answers and scores. The only email addresses in it are the synthetic
+`@workarena.com` addresses from WorkArena's task text. The same dataset terms apply to everything in `outputs/graph/`.
+
+WebRewardBench (used for one side experiment) has no license on its Hugging Face page, so its text and our answers on
+it are not committed; the scripts that produced them are, under `scripts/graph/wrb_*.py`.

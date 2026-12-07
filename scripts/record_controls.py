@@ -10,7 +10,7 @@ Each is one Jev request per run on the record ("record" arm, the same text Stage
 file before any answer was seen; cut-offs are fixed on dev (`freeze`) before any test request is allowed.
 
 Usage, from the repository root:
-  python scripts/record_controls.py ask --split dev --cleaned D:/agent-reward-bench/cleaned
+  python scripts/record_controls.py ask --split dev --cleaned <cleaned trajectories folder>
   python scripts/record_controls.py freeze
   python scripts/record_controls.py ask --split test --stream      # fetches each test trajectory from Hugging Face,
                                                                     # keeps only the record text, deletes the raw file
@@ -32,7 +32,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from verifier.data import find_files, official, read_jsonl  # noqa: E402
+from verifier.data import find_files, official, open_append, read_jsonl  # noqa: E402
 from verifier.graph.questions import LOOP_RUN  # noqa: E402
 from verifier.metrics import auroc, best_threshold, interval, prf, task_samples  # noqa: E402
 from verifier.models import JEV_MODEL, JEV_USD_PER_M, jev_request, load_env  # noqa: E402
@@ -93,7 +93,7 @@ def record_texts(split: str, cleaned: Path | None, stream: bool) -> dict[tuple, 
                 data = json.loads(_download(files[k]["path"], files[k]["size"], OUT / f"_download_{n}.part"))
                 return render_record(prepare(data), ARM)
 
-            with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool, path.open("a", encoding="utf-8") as out:
+            with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool, open_append(path) as out:
                 futures = {pool.submit(fetch, k): k for k in todo}
                 for n, future in enumerate(as_completed(futures), 1):
                     k = futures[future]
@@ -111,7 +111,7 @@ def record_texts(split: str, cleaned: Path | None, stream: bool) -> dict[tuple, 
             if missing:
                 raise SystemExit(f"{len(missing)} {split} trajectories are not in {cleaned}; use --stream. e.g. {missing[:2]}")
             load = lambda k: json.loads(files[k].read_text(encoding="utf-8"))
-        with path.open("a", encoding="utf-8") as out:
+        with open_append(path) as out:
             for n, k in enumerate(todo, 1):
                 data = load(k)
                 texts[k] = render_record(prepare(data), ARM)
@@ -150,7 +150,7 @@ def ask(args) -> None:
             load_env(env)
             break
     failures = 0
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool, CACHE.open("a", encoding="utf-8") as stream:
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool, open_append(CACHE) as stream:
         futures = {pool.submit(jev_request, texts[k], q): (i, k, qset) for i, k, qset, q in todo}
         for n, future in enumerate(as_completed(futures), 1):
             ident, key, qset = futures[future]

@@ -333,14 +333,14 @@ def ask_stage(args) -> None:
 
     print("1. requirements")
     goals = sorted({run_goal(g) for g in graphs})
-    reqs = extract_all(goals, args.out / "requirements.jsonl", args.chat_model)
+    reqs = extract_all(goals, args.out / "requirements.jsonl", args.chat_model, args.offline)
     bad = [t for t in goals if not reqs[t]["ok"]]
     print(f"  {len(goals)} goals ({len({t for t, _ in goals})} tasks); passed both code checks: {len(goals) - len(bad)}; "
           f"flagged: {len(bad)}" + (f" e.g. {bad[:3]}" if bad else ""))
     _write_audit(args.out / "labels" / "requirements_audit.csv", reqs, goals)
 
     print("2. embeddings for loop detector (c)")
-    embedder = Embedder(args.out / "embeddings.jsonl")
+    embedder = Embedder(args.out / "embeddings.jsonl", args.offline)
     vectors = embedder.vectors(sorted({t for g in graphs for t in all_action_texts(g)}))
 
     print("3. Jev questions on the graph text")
@@ -530,7 +530,7 @@ def score_stage(args) -> None:
 def fetch_build_stage(args) -> None:
     """Phase 6 step 1: fetch, build and check one run at a time, keeping only the graph."""
     from verifier.graph.fetch import fetch_build
-    fetch_build(args.split, args.out, args.scratch)
+    fetch_build(args.split, args.out, args.scratch, args.offline)
 
 
 PRIMARY_BASELINE = {"success": "BASELINE record, whole-run (report)",

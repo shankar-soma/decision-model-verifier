@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v2_json import to_json
 from v2_edges import add_edges, questions_choice, positive_prob
 from verifier.models import JEV_MODEL, JEV_USD_PER_M, digest, load_env, post_json
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.render_v2 import render_v2, questions_v2, V2_WORDINGS
 from verifier.graph.requirements import by_goal, run_goal
 from verifier.graph.stage import GRAPH_BUDGET_CHARS, SHRINK
@@ -65,7 +65,7 @@ by_id = {r["id"]: r for r in rows}; have = {(r["id"], r["key"]) for r in rows}
 copies = [{**by_id[j["id"]], "key": j["key"], "w": j["w"], "usage": {}, "copied": True}
           for j in plan if j["id"] in by_id and (j["id"], j["key"]) not in have]
 if copies and not DRY:
-    with CACHE.open("a", encoding="utf-8") as f:
+    with open_append(CACHE) as f:
         for c in copies: f.write(json.dumps(c) + chr(10))
 todo = [j for j in plan if j["id"] not in by_id]
 used = sum(map(tok, ALL)); est = sum(j["est"] for j in todo)
@@ -78,14 +78,14 @@ if ONE:
     res = ask(j["state"], j["questions"])
     print(j["key"], "| input tokens", res["usage"].get("input_tokens"), "| est", round(j["est"]))
     print(json.dumps(res["values"], indent=1)[:800])
-    with CACHE.open("a", encoding="utf-8") as f:
+    with open_append(CACHE) as f:
         f.write(json.dumps({"id": j["id"], "key": j["key"], "w": j["w"], **res}) + chr(10))
     sys.exit()
 fails = 0
 def send(j):
     try: return j, ask(j["state"], j["questions"])
     except Exception as e: return j, e
-with ThreadPoolExecutor(6) as pool, CACHE.open("a", encoding="utf-8") as f:
+with ThreadPoolExecutor(6) as pool, open_append(CACHE) as f:
     for b in range(0, len(todo), 6):
         batch = todo[b:b + 6]
         if (used + 1.15 * sum(j["est"] for j in batch)) * JEV_USD_PER_M / 1e6 > CAP:

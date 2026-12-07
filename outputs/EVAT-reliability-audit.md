@@ -6,6 +6,44 @@
 
 **Verification.** I traced trajectory parsing, record and graph construction, model dispatch, restart caches, development calibration, held-out scoring, released-judge ingestion and report generation. I ran the offline reproduction against the bundled results on Windows with Python 3.13.7, NumPy 2.2.6, SciPy 1.16.2 and scikit-learn 1.7.2. The first pytest run had 32 passes and one fixture failure under a long Windows temporary path. The failing integration test passed with a shorter temporary root. HTTP calls in the offline-control probe were intercepted locally. Counts below come from the supplied files or the explicit fixture described.
 
+## Status (updated 2026-12-07)
+
+The findings below are kept as written. This table says what has happened to each since.
+
+| Finding | Status | Where |
+|---|---|---|
+| H1 released-judge comparison with no reference verdicts | Fixed: needs at least 95% coverage per judge | 7152742 |
+| H2 page-content ablation gives Qwen the full record | Labelled, not re-run: the change-list and page-content ablations are marked "Jev only" in both paper drafts (re-running needs Qwen on the GPU) | 061c002 |
+| H3 `--offline` graph commands can send requests | Fixed: missing requirements, embeddings or graphs stop the command before any request; `domain_all` reads saved vectors only | this change, tests/test_offline.py |
+| H4 live collection can reuse mock answers | Fixed: mock answers are tagged and real runs refuse them | 7152742 |
+| H5 regenerating audit sheets erases labels | Fixed: label CSVs are never overwritten | 7152742 |
+| H6 rebuild compares different resampling | Resolved by the rebuild with the released judge files | 7152742 |
+| H7 dev folds split equivalent tasks | Fixed: folds keyed by task group (`data/dev_folds.json`) | 7152742 |
+| H8 graph calibration accepts test labels | Fixed: graph-score fits on dev only; the frozen config records `fitted_on` | 7152742 |
+| H9 reproduce returns success on failure | Fixed: exits 1 on a difference, a missing entry or nothing compared | 7152742 |
+| M1 timing calls bypass the dollar limit | Open | |
+| M2 scaling uses held-out folds | Fixed: scaler fitted on each fold's training rows (full system 70.4 -> 72.4) | 061c002 |
+| M3 response ids omit part of the request | Open | |
+| M4 preparing from a summary cache | Open | |
+| M5 interrupted JSONL write loses the next answer | Fixed: every appender repairs a cut-off last line first (`verifier.data.open_append`); reading survives invalid UTF-8 | this change, tests/test_jsonl_append.py |
+| M6 failed graph rebuild replaces a good split | Open | |
+| M7 page keys without the host | Measured, not fixed: 11/195 dev runs (exact), about 55 test; reported as a limitation | 061c002, results/group_b_prevalence.txt |
+| M8 field values cut at a comma | Measured, not fixed: record text changes in 22/195 dev runs, no change list changes | same |
+| M9 capped change list keeps old references | Measured, not fixed: 3 runs, 12 references | same |
+| M10 requirement drops a negation | Measured: 0 runs in the saved requirements (the check catches the audit's example) | same |
+| M11 re-display diagnostic skips a state | Open | |
+| M12 released-judge schema from one file | Open | |
+| M13 Pareto pricing omits test goals | Fixed: prices all 623 test goals | 7152742 |
+| M14 missing caches look free on the Pareto plot | Fixed: pareto stops on a missing cache | 7152742 |
+| M15 binomial bound overflows | Fixed: beta quantile | 061c002 |
+| M16 fetch resume loses the record check | Open | |
+| M17 side-effect labels reread per candidate | Open (speed only) | |
+| L1 follow-up ignores `--bootstrap` | Fixed: both follow-ups use it; AUROC differences use at most 1,000 of them (`AUROC_RESAMPLES`) | this change |
+| L2 bad timing sample sizes fail late | Open | |
+| L3 timing completeness by call type | Open | |
+
+Fixing M7-M9 would change the record text, so the saved answers for 233 runs and the dev cut-offs would all have to be redone; see `docs/experiment_log.md` (2026-12-07, group B).
+
 ## Critical / High
 
 ### H1. Released-judge comparisons can pass with zero reference verdicts · High

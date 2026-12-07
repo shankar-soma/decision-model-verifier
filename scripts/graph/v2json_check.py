@@ -1,6 +1,6 @@
-import json, sys, re
+import json, os, sys, re
 from collections import Counter
-sys.path.insert(0, "."); sys.path.insert(0, "scripts/graph")
+sys.path.insert(0, "."); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 from v2_json import to_json
 from verifier.data import read_jsonl

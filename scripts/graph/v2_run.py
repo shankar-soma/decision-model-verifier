@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, ".")
 from verifier.models import JEV_USD_PER_M, digest, jev_request, load_env
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.render_v2 import render_v2, questions_v2, V2_WORDINGS
 from verifier.graph.requirements import by_goal, run_goal
 from verifier.graph.stage import GRAPH_BUDGET_CHARS, SHRINK
@@ -36,7 +36,7 @@ by_id = {r["id"]: r for r in rows}; have = {(r["id"], r["key"]) for r in rows}
 copies = [{**by_id[j["id"]], "key": j["key"], "w": j["w"], "usage": {}, "copied": True}
           for j in plan if j["id"] in by_id and (j["id"], j["key"]) not in have]
 if copies and not DRY:
-    with V2.open("a", encoding="utf-8") as f:
+    with open_append(V2) as f:
         for c in copies: f.write(json.dumps(c) + chr(10))
 print(f"identical renders reused (no cost): {len(copies)}")
 todo = [j for j in plan if j["id"] not in done]
@@ -50,7 +50,7 @@ fails = 0
 def send(j):
     try: return j, jev_request(j["text"], j["questions"])
     except Exception as e: return j, e
-with ThreadPoolExecutor(6) as pool, V2.open("a", encoding="utf-8") as f:
+with ThreadPoolExecutor(6) as pool, open_append(V2) as f:
     for b in range(0, len(todo), 6):
         batch = todo[b:b + 6]
         if (used + 1.15 * sum(j["est"] for j in batch)) * JEV_USD_PER_M / 1e6 > CAP:

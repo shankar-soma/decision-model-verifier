@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, ".")
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.render_v2 import V2_WORDINGS, questions_v2, render_v2
 from verifier.graph.requirements import by_goal, run_goal
 from verifier.graph.stage import GRAPH_BUDGET_CHARS, SHRINK
@@ -55,7 +55,7 @@ have = {(r["id"], r["key"]) for r in rows}
 copies = [{**by_id[j["id"]], "key": j["key"], "w": j["w"], "usage": {}, "copied": True}
           for j in plan if j["id"] in by_id and (j["id"], j["key"]) not in have]
 if copies and not DRY:
-    with CACHE.open("a", encoding="utf-8") as f:
+    with open_append(CACHE) as f:
         for c in copies:
             f.write(json.dumps(c) + "\n")
 todo = [j for j in plan if j["id"] not in by_id]
@@ -76,7 +76,7 @@ def send(j):
         return j, e
 
 
-with ThreadPoolExecutor(6) as pool, CACHE.open("a", encoding="utf-8") as f:
+with ThreadPoolExecutor(6) as pool, open_append(CACHE) as f:
     for b in range(0, len(todo), 6):
         batch = todo[b:b + 6]
         if (used + 1.15 * sum(j["est"] for j in batch)) * JEV_USD_PER_M / 1e6 > CAP:

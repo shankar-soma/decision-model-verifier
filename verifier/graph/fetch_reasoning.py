@@ -3,14 +3,17 @@
 Writes outputs/graph/reasoning_<split>.jsonl: {"key", "reasoning": {"<raw step position>": text}}.
 Positions match graph edge "step" (verifier/trajectory.py keeps the raw position). The graphs themselves
 are not rebuilt. Raw files are parsed as JSON only and deleted right away. Resumable.
+
+    python -m verifier.graph.fetch_reasoning <split> [scratch folder, default: the system temp folder]
 """
 from __future__ import annotations
 
 import json
 import sys
+import tempfile
 from pathlib import Path
 
-from verifier.data import official, read_jsonl
+from verifier.data import official, read_jsonl, open_append
 from verifier.graph.fetch import _download, listing
 
 
@@ -28,7 +31,7 @@ def fetch_reasoning(split: str, out: Path, scratch: Path) -> None:
     todo = [k for k in sorted(files) if "|".join(k) not in done]
     print(f"{split}: {len(todo)} files to fetch ({sum(files[k]['size'] for k in todo) / 1e9:.2f} GB, one at a time)", flush=True)
     scratch.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as w:
+    with open_append(path) as w:
         for n, key in enumerate(todo, 1):
             data = json.loads(_download(files[key]["path"], files[key]["size"], scratch / "_download.part"))
             reasoning = {str(i): str(s.get("reasoning") or "") for i, s in enumerate(data["steps"]) if s.get("action") is not None}
@@ -41,4 +44,7 @@ def fetch_reasoning(split: str, out: Path, scratch: Path) -> None:
 
 
 if __name__ == "__main__":
-    fetch_reasoning(sys.argv[1], Path("outputs/graph"), Path("D:/arb_tmp"))
+    if len(sys.argv) not in (2, 3):
+        sys.exit("usage: python -m verifier.graph.fetch_reasoning <split> [scratch folder]")
+    scratch = Path(sys.argv[2]) if len(sys.argv) == 3 else Path(tempfile.gettempdir()) / "arb_tmp"
+    fetch_reasoning(sys.argv[1], Path("outputs/graph"), scratch)

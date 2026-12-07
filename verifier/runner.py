@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import time
 
-from verifier.data import Inputs, read_jsonl
+from verifier.data import Inputs, read_jsonl, open_append
 from verifier.models import JEV_MODEL, JEV_USD_PER_M, jev_request, llm_request, mock_request
 from verifier.records import INPUT_ARMS, MAIN_ARMS
 from verifier.requests import questions_for, request_content, request_id, request_name, system_prompt
@@ -76,7 +76,7 @@ class Runner:
             print(f"{kind} {arm:15s} {qset:9s} {len(todo)} requests ({len(jobs) - len(todo)} cached)")
             failures, start = 0, time.perf_counter()
             workers = self.args.llm_workers if kind == "llm" else 6
-            with ThreadPoolExecutor(max_workers=workers) as pool, self.paths[kind].open("a", encoding="utf-8") as stream:
+            with ThreadPoolExecutor(max_workers=workers) as pool, open_append(self.paths[kind]) as stream:
                 futures = {pool.submit(self.send, kind, j): j for j in todo}
                 for i, future in enumerate(as_completed(futures), 1):
                     ident, key = futures[future][:2]
@@ -96,7 +96,7 @@ class Runner:
                     if i % 200 == 0:
                         print(f"  {i}/{len(todo)}")
             if kind == "llm":
-                with (self.args.out / "llm_throughput.jsonl").open("a") as stream:
+                with open_append(self.args.out / "llm_throughput.jsonl") as stream:
                     stream.write(json.dumps({"arm": arm, "requests": len(todo) - failures, "workers": workers,
                                              "wall_seconds": time.perf_counter() - start}) + "\n")
             if failures:
