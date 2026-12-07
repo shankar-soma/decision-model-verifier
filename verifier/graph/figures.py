@@ -1,6 +1,6 @@
 """Figures for the graph-verifier sections of the report. Reads saved results only (no model calls).
 
-Usage: python -m verifier.graph.figures [--out paper/figs]
+Usage: python -m verifier.graph.figures [--out paper/icml/figs]
 """
 from __future__ import annotations
 
@@ -162,7 +162,7 @@ def loop_detectors(out: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=Path("paper/figs"))
+    ap.add_argument("--out", type=Path, default=Path("paper/icml/figs"))
     args = ap.parse_args()
     plt.rcParams.update(STYLE)
     args.out.mkdir(parents=True, exist_ok=True)

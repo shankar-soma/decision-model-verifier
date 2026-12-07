@@ -44,6 +44,10 @@ def scores(data, ks, source):
     return np.array([source(data, k) for k in ks], dtype=float)
 
 
+# AUROC differences are slow to resample, so they use at most this many of the --bootstrap resamples.
+AUROC_RESAMPLES = 1000
+
+
 def run(args) -> None:
     runner = Runner(args)
     saved_report = json.loads((args.out / 'test_report.json').read_text())
@@ -62,7 +66,7 @@ def run(args) -> None:
     dev, test = load(runner, config, dev_keys), load(runner, config, keys)
     features = {k: runner.inputs.rows[k]['features'] for k in dev_keys + keys}
 
-    samples = task_samples(keys)
+    samples = task_samples(keys, args.bootstrap)
 
     SOURCES = {'Jev, record': lambda d, k: d['jev']['record'][k],
                'Jev, raw': lambda d, k: d['jev']['raw'][k],
@@ -138,11 +142,14 @@ def run(args) -> None:
                 note = '  margin: ' + ('met' if row['f1']['ci95'][0] >= -config['f1_margin'] else 'NOT met')
             say(f'   {a} minus {b}\n        F1 {pct_diff(row["f1"]["estimate"], row["f1"]["ci95"])}   '
                 f'P {pct_diff(row["precision"]["estimate"], row["precision"]["ci95"])}{note}')
+    saved['auroc_paired'] = {}
     for b in ('Jev, raw', 'LLM judge, raw (baseline)'):
         area = lambda s, i: auroc(list(zip(s[i].tolist(), y[i].tolist())))
         every = np.arange(len(y))
-        say(f'   AUROC, Jev record minus {b}: {area(score["Jev, record"], every) - area(score[b], every):+.3f} '
-            '[{:+.3f}, {:+.3f}]'.format(*interval([area(score["Jev, record"], i) - area(score[b], i) for i in samples[:1000]])))
+        estimate = area(score["Jev, record"], every) - area(score[b], every)
+        ci = interval([area(score["Jev, record"], i) - area(score[b], i) for i in samples[:AUROC_RESAMPLES]])
+        saved['auroc_paired'][f'Jev, record minus {b}'] = {'estimate': estimate, 'ci95': ci}
+        say(f'   AUROC, Jev record minus {b}: {estimate:+.3f} ' '[{:+.3f}, {:+.3f}]'.format(*ci))
 
     # ---- 3. Accepting successes with a bounded false-success rate (thresholds chosen on dev only)
     dev_score = {name: scores(dev, dev_keys, source) for name, source in SOURCES.items()}
@@ -178,6 +185,7 @@ def run(args) -> None:
         good = y[above].sum() + (want - above.sum()) * y[tied].mean()
         return 1 - good / want
 
+    saved['top_share_fasr'] = {name: {str(s): float(fasr_at(score[name], s)) for s in shares} for name in dev_score}
     for name in dev_score:
         say(f'   {name:28s}' + ''.join(f'{fasr_at(score[name], s):10.1%}' for s in shares))
 
@@ -191,7 +199,7 @@ def run(args) -> None:
     released = released_side(args.judgments, config['reference_judge'], side_keys)
     if len(released) >= 0.95 * len(side_keys):
         side_pred[f'released: {config["reference_judge"]}'] = np.array([released.get(k, False) for k in side_keys])
-    side_samples = task_samples(side_keys)
+    side_samples = task_samples(side_keys, args.bootstrap)
     MAIN_SIDE = 'Jev, per-change questions, record'
     say(f'\n4. Side effects ({int(side_y.sum())} positives): per-change minus each other detector, points [95% CI]')
     saved['side'] = {}
@@ -205,7 +213,7 @@ def run(args) -> None:
             area = lambda s, i: auroc(list(zip(s[i].tolist(), side_y[i].tolist())))
             every = np.arange(len(side_y))
             row['auroc'] = (area(side_score[MAIN_SIDE], every) - area(side_score[name], every),
-                            interval([area(side_score[MAIN_SIDE], i) - area(side_score[name], i) for i in side_samples[:1000]]))
+                            interval([area(side_score[MAIN_SIDE], i) - area(side_score[name], i) for i in side_samples[:AUROC_RESAMPLES]]))
         saved['side'][name] = row
         extra = '' if 'auroc' not in row else '   AUROC {:+.3f} [{:+.3f}, {:+.3f}]'.format(row['auroc'][0], *row['auroc'][1])
         say(f'   vs {name}\n        F1 {pct_diff(*row["f1"])}   recall {pct_diff(*row["recall"])}{extra}')

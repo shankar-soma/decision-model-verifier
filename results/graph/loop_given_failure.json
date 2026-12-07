@@ -1,0 +1,25 @@
+{
+ "note": "exploratory: test already used; saved scores only",
+ "runs": 1106,
+ "looping": 584,
+ "failed_runs": 811,
+ "looping_among_failed": 546,
+ "auroc": {
+  "frozen graph, wording 1": {
+   "all": 0.9272260273972602,
+   "failed_only": 0.8967240306862948
+  },
+  "midterm rule: repeated three-action sequences (count)": {
+   "all": 0.9179148296856138,
+   "failed_only": 0.8977088948787062
+  },
+  "detector (a), no model (0/1)": {
+   "all": 0.8392149530257702,
+   "failed_only": 0.7895638952242726
+  },
+  "1 - success (record)": {
+   "all": 0.832336115047499,
+   "failed_only": 0.7691201879881125
+  }
+ }
+}

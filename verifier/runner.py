@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import time
 
-from verifier.data import Inputs, read_jsonl
+from verifier.data import Inputs, read_jsonl, open_append
 from verifier.models import JEV_MODEL, JEV_USD_PER_M, jev_request, llm_request, mock_request
 from verifier.records import INPUT_ARMS, MAIN_ARMS
 from verifier.requests import questions_for, request_content, request_id, request_name, system_prompt
@@ -22,6 +22,10 @@ class Runner:
         self.inputs = Inputs(args.cleaned, args.out, args.llm_model)
         self.paths = {"jev": args.out / "jev_responses.jsonl", "llm": args.out / "llm_responses.jsonl"}
         self.cache = {kind: {r["id"]: r for r in read_jsonl(p)} for kind, p in self.paths.items()}
+        # Mock answers share request ids with real ones, so a real run must never read a folder that holds any.
+        mocked = sum(bool(r.get("mock")) or r.get("text") == "mock" for c in self.cache.values() for r in c.values())
+        if mocked and not getattr(args, "mock", False):
+            raise SystemExit(f"{args.out} holds {mocked} mock answers. Use a new --out folder for real model answers.")
 
     # one "job" = (cache id, key, input arm, question set, instructions name, questions, text sent or None)
     def job(self, kind: str, key: tuple, arm: str, qset: str, prompt: str):
@@ -47,6 +51,7 @@ class Runner:
             raise SystemExit("A request is needed but only runs.jsonl is here. Run the prepare stage with --cleaned first.")
         if self.args.mock:
             result = mock_request(text, names if kind == "jev" else ["p"])
+            result["mock"] = True
         elif kind == "jev":
             result = jev_request(text, questions)
         else:
@@ -71,7 +76,7 @@ class Runner:
             print(f"{kind} {arm:15s} {qset:9s} {len(todo)} requests ({len(jobs) - len(todo)} cached)")
             failures, start = 0, time.perf_counter()
             workers = self.args.llm_workers if kind == "llm" else 6
-            with ThreadPoolExecutor(max_workers=workers) as pool, self.paths[kind].open("a", encoding="utf-8") as stream:
+            with ThreadPoolExecutor(max_workers=workers) as pool, open_append(self.paths[kind]) as stream:
                 futures = {pool.submit(self.send, kind, j): j for j in todo}
                 for i, future in enumerate(as_completed(futures), 1):
                     ident, key = futures[future][:2]
@@ -91,7 +96,7 @@ class Runner:
                     if i % 200 == 0:
                         print(f"  {i}/{len(todo)}")
             if kind == "llm":
-                with (self.args.out / "llm_throughput.jsonl").open("a") as stream:
+                with open_append(self.args.out / "llm_throughput.jsonl") as stream:
                     stream.write(json.dumps({"arm": arm, "requests": len(todo) - failures, "workers": workers,
                                              "wall_seconds": time.perf_counter() - start}) + "\n")
             if failures:

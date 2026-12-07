@@ -17,14 +17,57 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    rows = []
+    rows, bad = [], []
     if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
+        # A write cut off mid-character leaves invalid UTF-8 at the end; replace it so the good lines still load.
+        for number, line in enumerate(path.read_bytes().decode("utf-8", errors="replace").splitlines(), 1):
+            if not line.strip():
+                continue
             try:
                 rows.append(json.loads(line))
             except json.JSONDecodeError:  # half-written line after a disconnect
-                continue
+                bad.append(number)
+    if bad:
+        print(f"WARNING: {path} has {len(bad)} unreadable line(s) (line {', '.join(map(str, bad[:5]))}); they were skipped")
     return rows
+
+
+def repair_tail(path: Path) -> None:
+    """Make a JSONL file safe to append to. A writer stopped before its newline leaves a last line that the next
+    append would join into one unreadable line, losing that answer too. A complete last record only gets its newline;
+    a cut-off one is removed (it was never saved, so it is asked again)."""
+    path = Path(path)
+    if not path.exists() or path.stat().st_size == 0:
+        return
+    with path.open("rb+") as stream:
+        size = stream.seek(0, 2)
+        stream.seek(size - 1)
+        if stream.read(1) == b"\n":
+            return
+        start = size
+        while start > 0:  # find where the last line starts, reading backwards
+            step = min(1 << 16, start)
+            stream.seek(start - step)
+            cut = stream.read(step).rfind(b"\n")
+            if cut >= 0:
+                start = start - step + cut + 1
+                break
+            start -= step
+        stream.seek(start)
+        tail = stream.read()
+        try:
+            json.loads(tail.decode("utf-8"))
+            stream.seek(0, 2)
+            stream.write(b"\n")
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            stream.truncate(start)
+            print(f"WARNING: {path}: removed a cut-off last line ({len(tail)} bytes at byte {start}); it will be asked again")
+
+
+def open_append(path: Path):
+    """Open a JSONL file for appending, after repairing a cut-off last line (see repair_tail)."""
+    repair_tail(path)
+    return Path(path).open("a", encoding="utf-8")
 
 
 def official(split: str, column: str = "trajectory_success") -> dict[tuple, int]:
@@ -129,7 +172,7 @@ class Inputs:
         missing = [k for k in todo if k not in files]
         if missing:
             raise SystemExit(f"{len(missing)} trajectory files not found, e.g. {missing[:2]}")
-        with self.path.open("a", encoding="utf-8") as stream, self.summary.open("a", encoding="utf-8") as summary:
+        with open_append(self.path) as stream, open_append(self.summary) as summary:
             for i, key in enumerate(todo, 1):
                 start = time.perf_counter()
                 row = build_row(key, json.loads(files[key].read_text(encoding="utf-8")))

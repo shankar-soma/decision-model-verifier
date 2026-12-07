@@ -1,0 +1,5813 @@
+{
+"writer": "render_eval",
+"answers": {
+"A": {
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.04
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.05
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.1,
+"chk_1": 0.07
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.57,
+"chk_1": 0.68
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.39,
+"chk_1": 0.32
+},
+"visualwebarena|visualwebarena.118|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.24,
+"chk_1": 0.09
+},
+"visualwebarena|visualwebarena.133|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.72,
+"chk_1": 0.8,
+"chk_2": 0.9
+},
+"visualwebarena|visualwebarena.248|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.78,
+"chk_1": 0.9,
+"chk_2": 0.78
+},
+"visualwebarena|visualwebarena.739|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.41,
+"chk_1": 0.48
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.88,
+"chk_1": 0.94,
+"chk_2": 0.98
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.22,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.07,
+"chk_1": 0.47,
+"chk_2": 0.04
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.87,
+"chk_1": 0.77,
+"chk_2": 0.96
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.05,
+"chk_2": 0.22,
+"chk_3": 0.02
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.77,
+"chk_1": 0.81
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.95,
+"chk_1": 0.97
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.16,
+"chk_1": 0.31
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.49,
+"chk_1": 0.65
+},
+"webarena|webarena.15|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.11,
+"chk_1": 0.05
+},
+"webarena|webarena.15|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.88,
+"chk_1": 0.94
+},
+"webarena|webarena.15|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.8,
+"chk_1": 0.89
+},
+"webarena|webarena.15|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.92,
+"chk_1": 0.98
+},
+"webarena|webarena.265|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.265|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"webarena|webarena.265|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.06,
+"chk_2": 0.92
+},
+"webarena|webarena.265|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.08,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.09,
+"chk_1": 0.19
+},
+"webarena|webarena.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.07
+},
+"webarena|webarena.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"webarena|webarena.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.04
+},
+"webarena|webarena.306|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.69,
+"chk_1": 0.66
+},
+"webarena|webarena.306|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.41,
+"chk_1": 0.43
+},
+"webarena|webarena.306|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.51,
+"chk_1": 0.38
+},
+"webarena|webarena.306|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.19,
+"chk_1": 0.14
+},
+"webarena|webarena.344|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.94,
+"chk_1": 0.98
+},
+"webarena|webarena.344|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.77,
+"chk_1": 0.83
+},
+"webarena|webarena.344|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.78,
+"chk_1": 0.9
+},
+"webarena|webarena.370|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.05
+},
+"webarena|webarena.370|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.03
+},
+"webarena|webarena.370|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.04
+},
+"webarena|webarena.370|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.11,
+"chk_1": 0.14
+},
+"webarena|webarena.380|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.07,
+"chk_1": 0.23
+},
+"webarena|webarena.380|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.17,
+"chk_1": 0.28
+},
+"webarena|webarena.380|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.380|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.17,
+"chk_1": 0.24
+},
+"webarena|webarena.416|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.13,
+"chk_1": 0.91,
+"chk_2": 0.36,
+"chk_3": 0.38
+},
+"webarena|webarena.416|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.09,
+"chk_1": 0.95,
+"chk_2": 0.51,
+"chk_3": 0.07
+},
+"webarena|webarena.416|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.13,
+"chk_1": 0.93,
+"chk_2": 0.5,
+"chk_3": 0.34
+},
+"webarena|webarena.416|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.78,
+"chk_2": 0.5,
+"chk_3": 0.03
+},
+"webarena|webarena.430|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.32,
+"chk_1": 0.03
+},
+"webarena|webarena.430|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.13,
+"chk_1": 0.06
+},
+"webarena|webarena.430|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"webarena|webarena.430|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.14,
+"chk_1": 0.02
+},
+"webarena|webarena.583|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.84,
+"chk_1": 0.98,
+"chk_2": 0.3,
+"chk_3": 0.97,
+"chk_4": 0.98
+},
+"webarena|webarena.583|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.76,
+"chk_1": 0.99,
+"chk_2": 0.36,
+"chk_3": 0.95,
+"chk_4": 0.98
+},
+"webarena|webarena.583|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.71,
+"chk_1": 0.99,
+"chk_2": 0.44,
+"chk_3": 0.95,
+"chk_4": 0.98
+},
+"webarena|webarena.586|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.65,
+"chk_1": 0.54
+},
+"webarena|webarena.586|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.61,
+"chk_1": 0.6
+},
+"webarena|webarena.586|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.586|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.81,
+"chk_1": 0.91
+},
+"webarena|webarena.604|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.98
+},
+"webarena|webarena.604|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.95,
+"chk_1": 0.95
+},
+"webarena|webarena.604|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.98,
+"chk_1": 0.97
+},
+"webarena|webarena.604|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"webarena|webarena.629|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.98,
+"chk_2": 0.99
+},
+"webarena|webarena.629|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.32,
+"chk_1": 0.04,
+"chk_2": 0.93
+},
+"webarena|webarena.629|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.53,
+"chk_1": 0.04,
+"chk_2": 0.85
+},
+"webarena|webarena.629|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.97,
+"chk_1": 0.94,
+"chk_2": 1.0
+},
+"webarena|webarena.666|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.22,
+"chk_1": 0.09,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.17,
+"chk_1": 0.06,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.98,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.778|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.04
+},
+"webarena|webarena.778|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.04
+},
+"webarena|webarena.778|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.08,
+"chk_1": 0.09
+},
+"webarena|webarena.778|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.06
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.35,
+"chk_1": 0.95,
+"chk_2": 0.85,
+"chk_3": 0.73,
+"chk_4": 0.89,
+"chk_5": 0.53,
+"chk_6": 0.94
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.43,
+"chk_1": 0.91,
+"chk_2": 0.95,
+"chk_3": 0.79,
+"chk_4": 0.73,
+"chk_5": 0.97,
+"chk_6": 0.75,
+"chk_7": 0.98
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.34,
+"chk_1": 0.95,
+"chk_2": 0.8,
+"chk_3": 0.73,
+"chk_4": 0.92,
+"chk_5": 0.58,
+"chk_6": 0.95
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.33,
+"chk_1": 0.96,
+"chk_2": 0.92,
+"chk_3": 0.71,
+"chk_4": 0.97,
+"chk_5": 0.71,
+"chk_6": 0.98
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.17,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.23,
+"chk_5": 0.01,
+"chk_6": 0.51
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.69,
+"chk_3": 0.04,
+"chk_4": 0.05,
+"chk_5": 0.18,
+"chk_6": 0.28,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.04,
+"chk_4": 0.02,
+"chk_5": 0.02,
+"chk_6": 0.02,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.24,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.95,
+"chk_2": 0.61,
+"chk_3": 0.03,
+"chk_4": 0.22,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.19,
+"chk_1": 0.98,
+"chk_2": 0.8,
+"chk_3": 0.92,
+"chk_4": 0.12,
+"chk_5": 0.31
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.95,
+"chk_2": 0.42,
+"chk_3": 0.02,
+"chk_4": 0.14,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.22,
+"chk_3": 0.86,
+"chk_4": 0.06,
+"chk_5": 0.01
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.98,
+"chk_2": 0.43,
+"chk_3": 0.04,
+"chk_4": 0.73
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.99,
+"chk_2": 0.17,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.98,
+"chk_2": 0.12,
+"chk_3": 0.02,
+"chk_4": 0.64
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.09,
+"chk_2": 0.02,
+"chk_3": 0.01,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.87,
+"chk_2": 0.24,
+"chk_3": 0.04,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.94,
+"chk_2": 0.06,
+"chk_3": 0.08
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.83,
+"chk_2": 0.04,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.89,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.42,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.96,
+"chk_2": 0.24,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.83,
+"chk_2": 0.02,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.17,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.92,
+"chk_2": 0.97,
+"chk_3": 0.06
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.91,
+"chk_2": 0.65,
+"chk_3": 0.07
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.97,
+"chk_2": 0.23,
+"chk_3": 0.29
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.95,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.42,
+"chk_1": 0.98,
+"chk_2": 0.57
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.95,
+"chk_2": 0.36,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.94,
+"chk_2": 0.18,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.87,
+"chk_2": 0.18,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.14,
+"chk_2": 0.03,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.11,
+"chk_2": 0.03,
+"chk_3": 0.04
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.18,
+"chk_1": 0.26,
+"chk_2": 0.04,
+"chk_3": 0.04
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.31,
+"chk_2": 0.04,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.38,
+"chk_1": 0.3
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.64,
+"chk_1": 0.64
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.17,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.12,
+"chk_1": 0.73
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.277|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.18,
+"chk_2": 0.02
+},
+"visualwebarena|visualwebarena.279|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.04
+},
+"visualwebarena|visualwebarena.28|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.286|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.07
+},
+"visualwebarena|visualwebarena.299|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.19,
+"chk_1": 0.25
+},
+"visualwebarena|visualwebarena.328|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.47,
+"chk_1": 0.09
+},
+"visualwebarena|visualwebarena.331|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.44,
+"chk_1": 0.47
+},
+"visualwebarena|visualwebarena.348|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.04,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.7|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.1
+},
+"visualwebarena|visualwebarena.730|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.92,
+"chk_1": 0.97
+},
+"visualwebarena|visualwebarena.91|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.35,
+"chk_1": 0.17
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.24,
+"chk_1": 0.37
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.12
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.18,
+"chk_1": 0.36,
+"chk_2": 0.93
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.08,
+"chk_2": 0.88
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.34,
+"chk_1": 0.47
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.13,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.09,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.05
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.09,
+"chk_1": 0.33,
+"chk_2": 0.67
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.03,
+"chk_2": 0.16
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.14,
+"chk_1": 0.07,
+"chk_2": 0.49
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.24,
+"chk_1": 0.47
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.86,
+"chk_1": 0.97
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.24,
+"chk_1": 0.32
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.31,
+"chk_1": 0.47
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.1,
+"chk_1": 0.15
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.89,
+"chk_1": 0.93
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.91,
+"chk_1": 0.96
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.18,
+"chk_1": 0.11
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.06
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.17,
+"chk_1": 0.18,
+"chk_2": 0.5
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.31,
+"chk_1": 0.25,
+"chk_2": 0.53
+},
+"webarena|webarena.272|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.1,
+"chk_1": 0.17
+},
+"webarena|webarena.272|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.65,
+"chk_1": 0.63
+},
+"webarena|webarena.272|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"webarena|webarena.272|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.07,
+"chk_1": 0.08
+},
+"webarena|webarena.343|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.43,
+"chk_1": 0.3
+},
+"webarena|webarena.343|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.32,
+"chk_1": 0.22
+},
+"webarena|webarena.343|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.08
+},
+"webarena|webarena.343|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"webarena|webarena.364|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"webarena|webarena.364|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.91,
+"chk_1": 0.98
+},
+"webarena|webarena.364|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.91,
+"chk_1": 0.97
+},
+"webarena|webarena.364|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.04
+},
+"webarena|webarena.371|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"webarena|webarena.371|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.18
+},
+"webarena|webarena.371|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.76,
+"chk_1": 0.02
+},
+"webarena|webarena.371|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.01
+},
+"webarena|webarena.468|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.468|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.468|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.0
+},
+"webarena|webarena.468|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.96,
+"chk_1": 0.99
+},
+"webarena|webarena.471|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 0.99
+},
+"webarena|webarena.471|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.96,
+"chk_1": 0.99
+},
+"webarena|webarena.471|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.01
+},
+"webarena|webarena.491|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.36,
+"chk_1": 0.53
+},
+"webarena|webarena.491|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.19,
+"chk_1": 0.26
+},
+"webarena|webarena.491|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.08,
+"chk_1": 0.1
+},
+"webarena|webarena.491|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.12,
+"chk_1": 0.15
+},
+"webarena|webarena.623|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.757|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.03
+},
+"webarena|webarena.757|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.08,
+"chk_2": 0.43
+},
+"webarena|webarena.757|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.14,
+"chk_2": 0.38
+},
+"webarena|webarena.757|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.53,
+"chk_1": 0.83,
+"chk_2": 0.86
+},
+"webarena|webarena.805|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.805|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01,
+"chk_2": 0.02
+},
+"webarena|webarena.805|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.7,
+"chk_1": 0.6,
+"chk_2": 0.63
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.97,
+"chk_2": 0.19,
+"chk_3": 0.04,
+"chk_4": 0.02,
+"chk_5": 0.33
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.9,
+"chk_2": 0.56,
+"chk_3": 0.49,
+"chk_4": 0.06
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.36,
+"chk_2": 0.38,
+"chk_3": 0.03,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01,
+"chk_5": 0.17
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.04,
+"chk_3": 0.33,
+"chk_4": 0.03,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.05,
+"chk_2": 0.67,
+"chk_3": 0.04,
+"chk_4": 0.98,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.16,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.02
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.02,
+"chk_5": 0.02,
+"chk_6": 0.02
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.13,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.91,
+"chk_2": 0.38,
+"chk_3": 0.06
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.25,
+"chk_1": 0.92,
+"chk_2": 0.66,
+"chk_3": 0.62
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.14,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.96,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.63,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.89,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.89,
+"chk_2": 0.1,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.87,
+"chk_2": 0.11,
+"chk_3": 0.06,
+"chk_4": 0.58,
+"chk_5": 0.02,
+"chk_6": 0.84,
+"chk_7": 0.12,
+"chk_8": 0.02,
+"chk_9": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.59,
+"chk_2": 0.9,
+"chk_3": 0.71,
+"chk_4": 0.56,
+"chk_5": 0.5,
+"chk_6": 0.7,
+"chk_7": 0.77,
+"chk_8": 0.71,
+"chk_9": 0.91
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.4,
+"chk_1": 0.43,
+"chk_2": 0.78,
+"chk_3": 0.03,
+"chk_4": 0.24,
+"chk_5": 0.67,
+"chk_6": 0.16
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.55,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.13,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.46,
+"chk_2": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.63,
+"chk_1": 0.94,
+"chk_2": 0.97,
+"chk_3": 0.97
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.88,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.89,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.96,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.85,
+"chk_1": 0.98,
+"chk_2": 0.94
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.8,
+"chk_1": 0.99,
+"chk_2": 0.95
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.91,
+"chk_1": 0.98,
+"chk_2": 0.97
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.74,
+"chk_1": 0.98,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.13
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.17
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.16
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.09
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.48,
+"chk_3": 0.03,
+"chk_4": 0.1,
+"chk_5": 0.22
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.73,
+"chk_2": 0.32,
+"chk_3": 0.04,
+"chk_4": 0.08,
+"chk_5": 0.07,
+"chk_6": 0.05,
+"chk_7": 0.05
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.89,
+"chk_2": 0.49,
+"chk_3": 0.03,
+"chk_4": 0.05,
+"chk_5": 0.05,
+"chk_6": 0.05
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.78,
+"chk_2": 0.31,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.03,
+"chk_6": 0.04
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.94,
+"chk_2": 0.2,
+"chk_3": 0.08,
+"chk_4": 0.52,
+"chk_5": 0.54,
+"chk_6": 0.06
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.91,
+"chk_2": 0.59,
+"chk_3": 0.54,
+"chk_4": 0.51,
+"chk_5": 0.72
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.15,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.76,
+"chk_2": 0.41,
+"chk_3": 0.03,
+"chk_4": 0.04,
+"chk_5": 0.04
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.55,
+"chk_3": 0.1,
+"chk_4": 0.18,
+"chk_5": 0.13,
+"chk_6": 0.14,
+"chk_7": 0.19
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.17,
+"chk_1": 0.89,
+"chk_2": 0.98,
+"chk_3": 0.27,
+"chk_4": 0.44,
+"chk_5": 0.75
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.08,
+"chk_1": 0.95,
+"chk_2": 0.57,
+"chk_3": 0.13,
+"chk_4": 0.26,
+"chk_5": 0.76,
+"chk_6": 0.84
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.84,
+"chk_2": 0.45,
+"chk_3": 0.02,
+"chk_4": 0.05,
+"chk_5": 0.05,
+"chk_6": 0.06,
+"chk_7": 0.03,
+"chk_8": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.17,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.68,
+"chk_2": 0.02,
+"chk_3": 0.03,
+"chk_4": 0.03,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.76,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.02,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.76,
+"chk_2": 0.05,
+"chk_3": 0.14,
+"chk_4": 0.26,
+"chk_5": 0.03,
+"chk_6": 0.41,
+"chk_7": 0.02,
+"chk_8": 0.02
+}
+},
+"B": {
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.09,
+"chk_1": 0.04
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.49,
+"chk_1": 0.75
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.42,
+"chk_1": 0.23
+},
+"visualwebarena|visualwebarena.118|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.26,
+"chk_1": 0.06
+},
+"visualwebarena|visualwebarena.133|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.64,
+"chk_1": 0.49,
+"chk_2": 0.88
+},
+"visualwebarena|visualwebarena.248|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.04
+},
+"visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.83,
+"chk_1": 0.91,
+"chk_2": 0.77
+},
+"visualwebarena|visualwebarena.739|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.17,
+"chk_1": 0.32
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.84,
+"chk_1": 0.87,
+"chk_2": 0.99
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.25,
+"chk_2": 0.04
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.56,
+"chk_2": 0.02
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.84,
+"chk_1": 0.66,
+"chk_2": 0.96
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.09,
+"chk_3": 0.01
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.74,
+"chk_1": 0.81
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.98
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.15,
+"chk_1": 0.29
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.41,
+"chk_1": 0.5
+},
+"webarena|webarena.15|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.07,
+"chk_1": 0.04
+},
+"webarena|webarena.15|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.87,
+"chk_1": 0.95
+},
+"webarena|webarena.15|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.87,
+"chk_1": 0.9
+},
+"webarena|webarena.15|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.91,
+"chk_1": 0.97
+},
+"webarena|webarena.265|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.265|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.03,
+"chk_2": 0.01
+},
+"webarena|webarena.265|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.18,
+"chk_1": 0.22,
+"chk_2": 0.94
+},
+"webarena|webarena.265|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.07,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.09,
+"chk_1": 0.15
+},
+"webarena|webarena.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.306|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.67,
+"chk_1": 0.67
+},
+"webarena|webarena.306|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.49,
+"chk_1": 0.5
+},
+"webarena|webarena.306|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.47,
+"chk_1": 0.43
+},
+"webarena|webarena.306|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.23,
+"chk_1": 0.18
+},
+"webarena|webarena.344|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.95,
+"chk_1": 0.96
+},
+"webarena|webarena.344|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.82,
+"chk_1": 0.87
+},
+"webarena|webarena.344|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.86,
+"chk_1": 0.96
+},
+"webarena|webarena.370|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.07,
+"chk_1": 0.08
+},
+"webarena|webarena.370|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.06
+},
+"webarena|webarena.370|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.08,
+"chk_1": 0.06
+},
+"webarena|webarena.370|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.06
+},
+"webarena|webarena.380|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.19
+},
+"webarena|webarena.380|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.12,
+"chk_1": 0.1
+},
+"webarena|webarena.380|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.06
+},
+"webarena|webarena.380|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.19,
+"chk_1": 0.45
+},
+"webarena|webarena.416|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.13,
+"chk_1": 0.85,
+"chk_2": 0.28,
+"chk_3": 0.26
+},
+"webarena|webarena.416|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.93,
+"chk_2": 0.38,
+"chk_3": 0.07
+},
+"webarena|webarena.416|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.84,
+"chk_2": 0.43,
+"chk_3": 0.26
+},
+"webarena|webarena.416|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.27,
+"chk_2": 0.06,
+"chk_3": 0.01
+},
+"webarena|webarena.430|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.27,
+"chk_1": 0.03
+},
+"webarena|webarena.430|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.12,
+"chk_1": 0.08
+},
+"webarena|webarena.430|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.430|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.15,
+"chk_1": 0.03
+},
+"webarena|webarena.583|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.89,
+"chk_1": 0.99,
+"chk_2": 0.39,
+"chk_3": 0.98,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.91,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.8,
+"chk_1": 0.99,
+"chk_2": 0.36,
+"chk_3": 0.97,
+"chk_4": 0.98
+},
+"webarena|webarena.583|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.71,
+"chk_1": 0.99,
+"chk_2": 0.42,
+"chk_3": 0.95,
+"chk_4": 0.97
+},
+"webarena|webarena.586|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.95,
+"chk_1": 0.98
+},
+"webarena|webarena.586|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.56,
+"chk_1": 0.59
+},
+"webarena|webarena.586|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.586|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.85,
+"chk_1": 0.94
+},
+"webarena|webarena.604|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.99,
+"chk_1": 0.99
+},
+"webarena|webarena.604|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.91,
+"chk_1": 0.92
+},
+"webarena|webarena.604|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.98,
+"chk_1": 0.92
+},
+"webarena|webarena.604|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.629|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.99,
+"chk_1": 0.99,
+"chk_2": 1.0
+},
+"webarena|webarena.629|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.37,
+"chk_1": 0.03,
+"chk_2": 0.88
+},
+"webarena|webarena.629|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.45,
+"chk_1": 0.02,
+"chk_2": 0.83
+},
+"webarena|webarena.629|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.91,
+"chk_1": 0.93,
+"chk_2": 0.99
+},
+"webarena|webarena.666|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.14,
+"chk_1": 0.05,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.19,
+"chk_1": 0.06,
+"chk_2": 0.02
+},
+"webarena|webarena.666|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.98,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.778|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.11,
+"chk_1": 0.11
+},
+"webarena|webarena.778|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.778|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.24,
+"chk_1": 0.12
+},
+"webarena|webarena.778|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.09,
+"chk_1": 0.08
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.2,
+"chk_1": 0.91,
+"chk_2": 0.7,
+"chk_3": 0.26,
+"chk_4": 0.89,
+"chk_5": 0.19,
+"chk_6": 0.91
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.34,
+"chk_1": 0.82,
+"chk_2": 0.93,
+"chk_3": 0.57,
+"chk_4": 0.41,
+"chk_5": 0.94,
+"chk_6": 0.54,
+"chk_7": 0.91
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.21,
+"chk_1": 0.92,
+"chk_2": 0.71,
+"chk_3": 0.36,
+"chk_4": 0.91,
+"chk_5": 0.27,
+"chk_6": 0.9
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.27,
+"chk_1": 0.93,
+"chk_2": 0.86,
+"chk_3": 0.57,
+"chk_4": 0.95,
+"chk_5": 0.54,
+"chk_6": 0.96
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.18,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.24,
+"chk_5": 0.01,
+"chk_6": 0.71
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.58,
+"chk_3": 0.03,
+"chk_4": 0.04,
+"chk_5": 0.09,
+"chk_6": 0.45,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.03,
+"chk_4": 0.01,
+"chk_5": 0.02,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.02,
+"chk_5": 0.21,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.96,
+"chk_2": 0.63,
+"chk_3": 0.02,
+"chk_4": 0.21,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.17,
+"chk_1": 0.98,
+"chk_2": 0.78,
+"chk_3": 0.96,
+"chk_4": 0.23,
+"chk_5": 0.24
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.96,
+"chk_2": 0.65,
+"chk_3": 0.02,
+"chk_4": 0.25,
+"chk_5": 0.01
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.34,
+"chk_3": 0.74,
+"chk_4": 0.27,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.98,
+"chk_2": 0.45,
+"chk_3": 0.04,
+"chk_4": 0.74
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.98,
+"chk_2": 0.23,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.98,
+"chk_2": 0.11,
+"chk_3": 0.02,
+"chk_4": 0.57
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.1,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.59,
+"chk_2": 0.32,
+"chk_3": 0.03,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.93,
+"chk_2": 0.13,
+"chk_3": 0.12
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.53,
+"chk_2": 0.09,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.77,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.95,
+"chk_2": 0.38,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.34,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.91,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.82,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.29,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.47,
+"chk_2": 0.94,
+"chk_3": 0.07
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.68,
+"chk_2": 0.66,
+"chk_3": 0.12
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.9,
+"chk_2": 0.08,
+"chk_3": 0.23
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.48,
+"chk_1": 0.99,
+"chk_2": 0.73
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.95,
+"chk_2": 0.27,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.93,
+"chk_2": 0.31,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.92,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.91,
+"chk_2": 0.22,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.12,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.13,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.18,
+"chk_1": 0.19,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.19,
+"chk_2": 0.03,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.39,
+"chk_1": 0.33
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.56,
+"chk_1": 0.56
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.11,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.12,
+"chk_1": 0.88
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.277|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.24,
+"chk_2": 0.02
+},
+"visualwebarena|visualwebarena.279|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.28|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.286|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.01,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.299|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.17
+},
+"visualwebarena|visualwebarena.328|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.48,
+"chk_1": 0.09
+},
+"visualwebarena|visualwebarena.331|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.53,
+"chk_1": 0.62
+},
+"visualwebarena|visualwebarena.348|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.03,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.7|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.08
+},
+"visualwebarena|visualwebarena.730|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.92,
+"chk_1": 0.96
+},
+"visualwebarena|visualwebarena.91|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.16,
+"chk_1": 0.11
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.21,
+"chk_1": 0.29
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.15,
+"chk_1": 0.11
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.08,
+"chk_1": 0.09,
+"chk_2": 0.91
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.08,
+"chk_2": 0.92
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.3,
+"chk_1": 0.49
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01,
+"chk_2": 0.06
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.09,
+"chk_1": 0.4,
+"chk_2": 0.75
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.03,
+"chk_2": 0.17
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.15,
+"chk_1": 0.07,
+"chk_2": 0.53
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.11,
+"chk_1": 0.18
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.83,
+"chk_1": 0.93
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.2,
+"chk_1": 0.47
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.21,
+"chk_1": 0.52
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.2
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.85,
+"chk_1": 0.89
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.93,
+"chk_1": 0.96
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.12,
+"chk_1": 0.07
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.05
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.3,
+"chk_1": 0.17,
+"chk_2": 0.56
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.22,
+"chk_1": 0.21,
+"chk_2": 0.48
+},
+"webarena|webarena.272|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.23
+},
+"webarena|webarena.272|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.71,
+"chk_1": 0.51
+},
+"webarena|webarena.272|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.272|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.03
+},
+"webarena|webarena.343|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.81,
+"chk_1": 0.82
+},
+"webarena|webarena.343|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.25,
+"chk_1": 0.19
+},
+"webarena|webarena.343|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.14,
+"chk_1": 0.07
+},
+"webarena|webarena.343|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.364|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.364|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.88,
+"chk_1": 0.98
+},
+"webarena|webarena.364|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.95,
+"chk_1": 0.99
+},
+"webarena|webarena.364|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"webarena|webarena.371|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.371|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.17
+},
+"webarena|webarena.371|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.81,
+"chk_1": 0.02
+},
+"webarena|webarena.371|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.468|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.468|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 0.99
+},
+"webarena|webarena.468|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.0
+},
+"webarena|webarena.468|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.96,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.74,
+"chk_1": 0.01
+},
+"webarena|webarena.491|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.55,
+"chk_1": 0.74
+},
+"webarena|webarena.491|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.38,
+"chk_1": 0.44
+},
+"webarena|webarena.491|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.21,
+"chk_1": 0.21
+},
+"webarena|webarena.491|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.28,
+"chk_1": 0.31
+},
+"webarena|webarena.623|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.99,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.99,
+"chk_1": 0.99
+},
+"webarena|webarena.757|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.07,
+"chk_2": 0.03
+},
+"webarena|webarena.757|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.36,
+"chk_2": 0.61
+},
+"webarena|webarena.757|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.39,
+"chk_2": 0.58
+},
+"webarena|webarena.757|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.62,
+"chk_1": 0.88,
+"chk_2": 0.91
+},
+"webarena|webarena.805|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.805|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"webarena|webarena.805|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.56,
+"chk_1": 0.5,
+"chk_2": 0.81
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.15,
+"chk_3": 0.03,
+"chk_4": 0.02,
+"chk_5": 0.24
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.86,
+"chk_2": 0.54,
+"chk_3": 0.35,
+"chk_4": 0.05
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.24,
+"chk_2": 0.32,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01,
+"chk_5": 0.11
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.04,
+"chk_3": 0.67,
+"chk_4": 0.02,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.02,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.04,
+"chk_2": 0.59,
+"chk_3": 0.03,
+"chk_4": 0.96,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.1,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.14,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.96,
+"chk_2": 0.33,
+"chk_3": 0.07
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.27,
+"chk_1": 0.98,
+"chk_2": 0.54,
+"chk_3": 0.62
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.15,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.92,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.87,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.87,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.86,
+"chk_2": 0.03,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.37,
+"chk_2": 0.16,
+"chk_3": 0.14,
+"chk_4": 0.58,
+"chk_5": 0.02,
+"chk_6": 0.91,
+"chk_7": 0.18,
+"chk_8": 0.03,
+"chk_9": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.54,
+"chk_2": 0.82,
+"chk_3": 0.73,
+"chk_4": 0.11,
+"chk_5": 0.48,
+"chk_6": 0.73,
+"chk_7": 0.13,
+"chk_8": 0.68,
+"chk_9": 0.85
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.42,
+"chk_1": 0.39,
+"chk_2": 0.9,
+"chk_3": 0.03,
+"chk_4": 0.12,
+"chk_5": 0.17,
+"chk_6": 0.1
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.6,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.25,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.72,
+"chk_2": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.03,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.08,
+"chk_1": 0.96,
+"chk_2": 0.96,
+"chk_3": 0.06
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.51,
+"chk_1": 0.98,
+"chk_2": 0.98,
+"chk_3": 0.2
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.98,
+"chk_2": 0.97,
+"chk_3": 0.05
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.94,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.9,
+"chk_1": 0.96,
+"chk_2": 0.96
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.81,
+"chk_1": 0.99,
+"chk_2": 0.96
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.9,
+"chk_1": 0.96,
+"chk_2": 0.96
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.79,
+"chk_1": 0.98,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.15
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.25
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.11
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.12
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.22,
+"chk_3": 0.04,
+"chk_4": 0.11,
+"chk_5": 0.25
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.69,
+"chk_2": 0.46,
+"chk_3": 0.03,
+"chk_4": 0.07,
+"chk_5": 0.08,
+"chk_6": 0.04,
+"chk_7": 0.05
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.93,
+"chk_2": 0.43,
+"chk_3": 0.02,
+"chk_4": 0.04,
+"chk_5": 0.04,
+"chk_6": 0.04
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.8,
+"chk_2": 0.53,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.03,
+"chk_6": 0.03
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.9,
+"chk_2": 0.28,
+"chk_3": 0.09,
+"chk_4": 0.2,
+"chk_5": 0.46,
+"chk_6": 0.05
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.91,
+"chk_2": 0.37,
+"chk_3": 0.12,
+"chk_4": 0.18,
+"chk_5": 0.46
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.49,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.04
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.91,
+"chk_2": 0.69,
+"chk_3": 0.03,
+"chk_4": 0.04,
+"chk_5": 0.04
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.28,
+"chk_3": 0.13,
+"chk_4": 0.23,
+"chk_5": 0.13,
+"chk_6": 0.25,
+"chk_7": 0.33
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.19,
+"chk_1": 0.94,
+"chk_2": 0.98,
+"chk_3": 0.3,
+"chk_4": 0.42,
+"chk_5": 0.83
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.93,
+"chk_2": 0.83,
+"chk_3": 0.11,
+"chk_4": 0.19,
+"chk_5": 0.75,
+"chk_6": 0.8
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.86,
+"chk_2": 0.39,
+"chk_3": 0.02,
+"chk_4": 0.05,
+"chk_5": 0.05,
+"chk_6": 0.05,
+"chk_7": 0.03,
+"chk_8": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.49,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.84,
+"chk_2": 0.02,
+"chk_3": 0.03,
+"chk_4": 0.03,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.85,
+"chk_2": 0.02,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.88,
+"chk_2": 0.08,
+"chk_3": 0.16,
+"chk_4": 0.36,
+"chk_5": 0.07,
+"chk_6": 0.14,
+"chk_7": 0.04,
+"chk_8": 0.03
+}
+},
+"C1": {
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.06
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.1,
+"chk_1": 0.06
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.64,
+"chk_1": 0.73
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.41,
+"chk_1": 0.3
+},
+"visualwebarena|visualwebarena.118|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.24,
+"chk_1": 0.05
+},
+"visualwebarena|visualwebarena.133|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.53,
+"chk_1": 0.63,
+"chk_2": 0.85
+},
+"visualwebarena|visualwebarena.248|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.79,
+"chk_1": 0.92,
+"chk_2": 0.81
+},
+"visualwebarena|visualwebarena.739|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.51,
+"chk_1": 0.58
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.71,
+"chk_1": 0.77,
+"chk_2": 0.97
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.18,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.08,
+"chk_1": 0.34,
+"chk_2": 0.04
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.83,
+"chk_1": 0.59,
+"chk_2": 0.97
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.04,
+"chk_2": 0.27,
+"chk_3": 0.01
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.7,
+"chk_1": 0.82
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 0.97
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.33,
+"chk_1": 0.41
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.54,
+"chk_1": 0.66
+},
+"webarena|webarena.15|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.07,
+"chk_1": 0.04
+},
+"webarena|webarena.15|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.83,
+"chk_1": 0.93
+},
+"webarena|webarena.15|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.8,
+"chk_1": 0.89
+},
+"webarena|webarena.15|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.92,
+"chk_1": 0.97
+},
+"webarena|webarena.265|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.265|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.265|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.07,
+"chk_2": 0.92
+},
+"webarena|webarena.265|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.07,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.14
+},
+"webarena|webarena.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.04
+},
+"webarena|webarena.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"webarena|webarena.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.05,
+"chk_1": 0.04
+},
+"webarena|webarena.306|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.68,
+"chk_1": 0.65
+},
+"webarena|webarena.306|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.47,
+"chk_1": 0.51
+},
+"webarena|webarena.306|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.53,
+"chk_1": 0.55
+},
+"webarena|webarena.306|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.22,
+"chk_1": 0.23
+},
+"webarena|webarena.344|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.93,
+"chk_1": 0.98
+},
+"webarena|webarena.344|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.79,
+"chk_1": 0.88
+},
+"webarena|webarena.344|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.85,
+"chk_1": 0.94
+},
+"webarena|webarena.370|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.06
+},
+"webarena|webarena.370|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.06
+},
+"webarena|webarena.370|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.06
+},
+"webarena|webarena.370|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.380|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.08,
+"chk_1": 0.2
+},
+"webarena|webarena.380|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.2,
+"chk_1": 0.24
+},
+"webarena|webarena.380|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.380|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.26,
+"chk_1": 0.49
+},
+"webarena|webarena.416|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.14,
+"chk_1": 0.92,
+"chk_2": 0.26,
+"chk_3": 0.37
+},
+"webarena|webarena.416|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.96,
+"chk_2": 0.46,
+"chk_3": 0.1
+},
+"webarena|webarena.416|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.1,
+"chk_1": 0.91,
+"chk_2": 0.44,
+"chk_3": 0.25
+},
+"webarena|webarena.416|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.75,
+"chk_2": 0.3,
+"chk_3": 0.02
+},
+"webarena|webarena.430|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.33,
+"chk_1": 0.03
+},
+"webarena|webarena.430|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.11,
+"chk_1": 0.08
+},
+"webarena|webarena.430|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.430|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.12,
+"chk_1": 0.03
+},
+"webarena|webarena.583|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.83,
+"chk_1": 0.99,
+"chk_2": 0.29,
+"chk_3": 0.98,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.8,
+"chk_1": 0.99,
+"chk_2": 0.48,
+"chk_3": 0.96,
+"chk_4": 0.98
+},
+"webarena|webarena.583|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.71,
+"chk_1": 0.99,
+"chk_2": 0.44,
+"chk_3": 0.92,
+"chk_4": 0.96
+},
+"webarena|webarena.586|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.9,
+"chk_1": 0.96
+},
+"webarena|webarena.586|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.51,
+"chk_1": 0.53
+},
+"webarena|webarena.586|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.586|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.79,
+"chk_1": 0.87
+},
+"webarena|webarena.604|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.98
+},
+"webarena|webarena.604|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.94,
+"chk_1": 0.91
+},
+"webarena|webarena.604|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.98,
+"chk_1": 0.93
+},
+"webarena|webarena.604|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.629|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.99
+},
+"webarena|webarena.629|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.4,
+"chk_1": 0.03,
+"chk_2": 0.84
+},
+"webarena|webarena.629|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.49,
+"chk_1": 0.04,
+"chk_2": 0.75
+},
+"webarena|webarena.629|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.92,
+"chk_1": 0.95,
+"chk_2": 0.99
+},
+"webarena|webarena.666|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.19,
+"chk_1": 0.06,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.19,
+"chk_1": 0.08,
+"chk_2": 0.02
+},
+"webarena|webarena.666|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.97,
+"chk_2": 0.02
+},
+"webarena|webarena.666|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.778|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.15,
+"chk_1": 0.06
+},
+"webarena|webarena.778|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"webarena|webarena.778|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.07
+},
+"webarena|webarena.778|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.06
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.28,
+"chk_1": 0.95,
+"chk_2": 0.71,
+"chk_3": 0.57,
+"chk_4": 0.91,
+"chk_5": 0.39,
+"chk_6": 0.78
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.31,
+"chk_1": 0.9,
+"chk_2": 0.95,
+"chk_3": 0.59,
+"chk_4": 0.55,
+"chk_5": 0.95,
+"chk_6": 0.41,
+"chk_7": 0.88
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.28,
+"chk_1": 0.93,
+"chk_2": 0.6,
+"chk_3": 0.48,
+"chk_4": 0.92,
+"chk_5": 0.34,
+"chk_6": 0.94
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.23,
+"chk_1": 0.96,
+"chk_2": 0.83,
+"chk_3": 0.61,
+"chk_4": 0.95,
+"chk_5": 0.57,
+"chk_6": 0.96
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.33,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.25,
+"chk_5": 0.01,
+"chk_6": 0.54
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.67,
+"chk_3": 0.04,
+"chk_4": 0.05,
+"chk_5": 0.18,
+"chk_6": 0.34,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.03,
+"chk_4": 0.01,
+"chk_5": 0.02,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.02,
+"chk_5": 0.23,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.96,
+"chk_2": 0.71,
+"chk_3": 0.03,
+"chk_4": 0.19,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.17,
+"chk_1": 0.99,
+"chk_2": 0.86,
+"chk_3": 0.95,
+"chk_4": 0.15,
+"chk_5": 0.38
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.58,
+"chk_3": 0.02,
+"chk_4": 0.18,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.27,
+"chk_3": 0.86,
+"chk_4": 0.14,
+"chk_5": 0.01
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.98,
+"chk_2": 0.49,
+"chk_3": 0.04,
+"chk_4": 0.74
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.98,
+"chk_2": 0.2,
+"chk_3": 0.02,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.98,
+"chk_2": 0.13,
+"chk_3": 0.02,
+"chk_4": 0.62
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.07,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.78,
+"chk_2": 0.23,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.94,
+"chk_2": 0.08,
+"chk_3": 0.1
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.81,
+"chk_2": 0.13,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.92,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.97,
+"chk_2": 0.16,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.96,
+"chk_2": 0.33,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.95,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.82,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.43,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.88,
+"chk_2": 0.95,
+"chk_3": 0.04
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.9,
+"chk_2": 0.73,
+"chk_3": 0.09
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.97,
+"chk_2": 0.11,
+"chk_3": 0.3
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.95,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.98,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.52,
+"chk_1": 0.99,
+"chk_2": 0.77
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.96,
+"chk_2": 0.42,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.93,
+"chk_2": 0.26,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.95,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.92,
+"chk_2": 0.35,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.11,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.11,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.2,
+"chk_1": 0.15,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.22,
+"chk_2": 0.04,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.47,
+"chk_1": 0.36
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.5,
+"chk_1": 0.49
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.18,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.13,
+"chk_1": 0.82
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.15,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.277|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.18,
+"chk_2": 0.02
+},
+"visualwebarena|visualwebarena.279|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.28|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.286|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.06
+},
+"visualwebarena|visualwebarena.299|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.12,
+"chk_1": 0.19
+},
+"visualwebarena|visualwebarena.328|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.52,
+"chk_1": 0.09
+},
+"visualwebarena|visualwebarena.331|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.48,
+"chk_1": 0.47
+},
+"visualwebarena|visualwebarena.348|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.06,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.7|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.08,
+"chk_1": 0.06
+},
+"visualwebarena|visualwebarena.730|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.91,
+"chk_1": 0.96
+},
+"visualwebarena|visualwebarena.91|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.27,
+"chk_1": 0.18
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.25,
+"chk_1": 0.44
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.12,
+"chk_1": 0.14
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.22,
+"chk_1": 0.35,
+"chk_2": 0.93
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.06,
+"chk_2": 0.85
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.1,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.27,
+"chk_1": 0.4
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.05,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.04,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02,
+"chk_2": 0.05
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.19,
+"chk_2": 0.6
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.03,
+"chk_2": 0.1
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.16,
+"chk_1": 0.06,
+"chk_2": 0.51
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.19,
+"chk_1": 0.29
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.85,
+"chk_1": 0.92
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.26,
+"chk_1": 0.52
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.31,
+"chk_1": 0.58
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.1
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.83,
+"chk_1": 0.92
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.89,
+"chk_1": 0.95
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.11,
+"chk_1": 0.1
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.04
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.15,
+"chk_1": 0.16,
+"chk_2": 0.36
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.21,
+"chk_1": 0.18,
+"chk_2": 0.47
+},
+"webarena|webarena.272|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.09,
+"chk_1": 0.1
+},
+"webarena|webarena.272|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.59,
+"chk_1": 0.41
+},
+"webarena|webarena.272|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"webarena|webarena.272|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.08,
+"chk_1": 0.08
+},
+"webarena|webarena.343|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.54,
+"chk_1": 0.6
+},
+"webarena|webarena.343|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.32,
+"chk_1": 0.16
+},
+"webarena|webarena.343|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.14,
+"chk_1": 0.08
+},
+"webarena|webarena.343|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.364|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.364|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.89,
+"chk_1": 0.99
+},
+"webarena|webarena.364|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.93,
+"chk_1": 0.99
+},
+"webarena|webarena.364|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.371|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"webarena|webarena.371|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.19
+},
+"webarena|webarena.371|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.8,
+"chk_1": 0.02
+},
+"webarena|webarena.371|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.01
+},
+"webarena|webarena.468|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.75,
+"chk_1": 0.94
+},
+"webarena|webarena.468|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.84,
+"chk_1": 0.86
+},
+"webarena|webarena.468|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.468|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.81,
+"chk_1": 0.6
+},
+"webarena|webarena.471|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"webarena|webarena.491|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.38,
+"chk_1": 0.55
+},
+"webarena|webarena.491|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.6,
+"chk_1": 0.65
+},
+"webarena|webarena.491|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.22,
+"chk_1": 0.24
+},
+"webarena|webarena.491|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.25,
+"chk_1": 0.3
+},
+"webarena|webarena.623|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.99,
+"chk_1": 1.0
+},
+"webarena|webarena.623|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.757|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.757|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.27,
+"chk_2": 0.57
+},
+"webarena|webarena.757|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.33,
+"chk_2": 0.58
+},
+"webarena|webarena.757|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.51,
+"chk_1": 0.89,
+"chk_2": 0.87
+},
+"webarena|webarena.805|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"webarena|webarena.805|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.02
+},
+"webarena|webarena.805|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.58,
+"chk_1": 0.46,
+"chk_2": 0.79
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.94,
+"chk_2": 0.12,
+"chk_3": 0.03,
+"chk_4": 0.02,
+"chk_5": 0.27
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.9,
+"chk_2": 0.58,
+"chk_3": 0.46,
+"chk_4": 0.04
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.27,
+"chk_2": 0.33,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01,
+"chk_5": 0.15
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.04,
+"chk_3": 0.94,
+"chk_4": 0.03,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.0,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.05,
+"chk_2": 0.64,
+"chk_3": 0.04,
+"chk_4": 0.97,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.13,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.02,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.18,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.99,
+"chk_2": 0.43,
+"chk_3": 0.08
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.25,
+"chk_1": 0.99,
+"chk_2": 0.55,
+"chk_3": 0.57
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.16,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.97,
+"chk_2": 0.02
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.92,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.92,
+"chk_2": 0.12,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.79,
+"chk_2": 0.11,
+"chk_3": 0.1,
+"chk_4": 0.74,
+"chk_5": 0.02,
+"chk_6": 0.95,
+"chk_7": 0.18,
+"chk_8": 0.02,
+"chk_9": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.95,
+"chk_2": 0.89,
+"chk_3": 0.62,
+"chk_4": 0.68,
+"chk_5": 0.57,
+"chk_6": 0.79,
+"chk_7": 0.74,
+"chk_8": 0.67,
+"chk_9": 0.91
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.4,
+"chk_1": 0.62,
+"chk_2": 0.89,
+"chk_3": 0.03,
+"chk_4": 0.14,
+"chk_5": 0.49,
+"chk_6": 0.1
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.66,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.67,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.72,
+"chk_2": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.8,
+"chk_1": 0.97,
+"chk_2": 0.99,
+"chk_3": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.91,
+"chk_1": 0.98,
+"chk_2": 0.99,
+"chk_3": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.9,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.92,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.94,
+"chk_1": 0.98,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.86,
+"chk_1": 0.99,
+"chk_2": 0.96
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.93,
+"chk_1": 0.99,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.77,
+"chk_1": 0.96,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.09,
+"chk_1": 0.22
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.13,
+"chk_1": 0.31
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.24
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.11,
+"chk_1": 0.15
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.49,
+"chk_3": 0.03,
+"chk_4": 0.16,
+"chk_5": 0.27
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.86,
+"chk_2": 0.33,
+"chk_3": 0.03,
+"chk_4": 0.06,
+"chk_5": 0.06,
+"chk_6": 0.05,
+"chk_7": 0.04
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.94,
+"chk_2": 0.66,
+"chk_3": 0.03,
+"chk_4": 0.04,
+"chk_5": 0.05,
+"chk_6": 0.04
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.85,
+"chk_2": 0.61,
+"chk_3": 0.03,
+"chk_4": 0.03,
+"chk_5": 0.03,
+"chk_6": 0.04
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.95,
+"chk_2": 0.41,
+"chk_3": 0.1,
+"chk_4": 0.52,
+"chk_5": 0.55,
+"chk_6": 0.07
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.94,
+"chk_2": 0.65,
+"chk_3": 0.57,
+"chk_4": 0.4,
+"chk_5": 0.61
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.49,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.85,
+"chk_2": 0.64,
+"chk_3": 0.02,
+"chk_4": 0.04,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.29,
+"chk_3": 0.11,
+"chk_4": 0.2,
+"chk_5": 0.13,
+"chk_6": 0.23,
+"chk_7": 0.24
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.23,
+"chk_1": 0.94,
+"chk_2": 0.98,
+"chk_3": 0.24,
+"chk_4": 0.54,
+"chk_5": 0.76
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.96,
+"chk_2": 0.76,
+"chk_3": 0.14,
+"chk_4": 0.2,
+"chk_5": 0.65,
+"chk_6": 0.81
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.87,
+"chk_2": 0.4,
+"chk_3": 0.03,
+"chk_4": 0.06,
+"chk_5": 0.05,
+"chk_6": 0.06,
+"chk_7": 0.04,
+"chk_8": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.5,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.65,
+"chk_2": 0.02,
+"chk_3": 0.03,
+"chk_4": 0.03,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.74,
+"chk_2": 0.02,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.81,
+"chk_2": 0.05,
+"chk_3": 0.06,
+"chk_4": 0.14,
+"chk_5": 0.02,
+"chk_6": 0.07,
+"chk_7": 0.02,
+"chk_8": 0.02
+}
+},
+"C2": {
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.3|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.06
+},
+"assistantbench|assistantbench.improved.validation.31|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.09,
+"chk_1": 0.06
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.6,
+"chk_1": 0.71
+},
+"assistantbench|assistantbench.improved.validation.4|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.37,
+"chk_1": 0.3
+},
+"visualwebarena|visualwebarena.118|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.18,
+"chk_1": 0.06
+},
+"visualwebarena|visualwebarena.133|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.51,
+"chk_1": 0.62,
+"chk_2": 0.76
+},
+"visualwebarena|visualwebarena.248|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.04
+},
+"visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.83,
+"chk_1": 0.93,
+"chk_2": 0.83
+},
+"visualwebarena|visualwebarena.739|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.44,
+"chk_1": 0.48
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.67,
+"chk_1": 0.73,
+"chk_2": 0.97
+},
+"visualwebarena|visualwebarena.resized.248|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.2,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.08,
+"chk_1": 0.28,
+"chk_2": 0.03
+},
+"visualwebarena|visualwebarena.resized.352|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.79,
+"chk_1": 0.4,
+"chk_2": 0.96
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.21,
+"chk_3": 0.01
+},
+"visualwebarena|visualwebarena.resized.419|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.67,
+"chk_1": 0.78
+},
+"visualwebarena|visualwebarena.resized.525|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 0.98
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.25,
+"chk_1": 0.37
+},
+"visualwebarena|visualwebarena.resized.739|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.57,
+"chk_1": 0.68
+},
+"webarena|webarena.15|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.03
+},
+"webarena|webarena.15|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.89,
+"chk_1": 0.94
+},
+"webarena|webarena.15|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.78,
+"chk_1": 0.88
+},
+"webarena|webarena.15|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.88,
+"chk_1": 0.95
+},
+"webarena|webarena.265|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.01
+},
+"webarena|webarena.265|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"webarena|webarena.265|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.15,
+"chk_2": 0.91
+},
+"webarena|webarena.265|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.13
+},
+"webarena|webarena.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.04
+},
+"webarena|webarena.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"webarena|webarena.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"webarena|webarena.306|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.72,
+"chk_1": 0.71
+},
+"webarena|webarena.306|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.37,
+"chk_1": 0.45
+},
+"webarena|webarena.306|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.5,
+"chk_1": 0.35
+},
+"webarena|webarena.306|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.24,
+"chk_1": 0.21
+},
+"webarena|webarena.344|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.96,
+"chk_1": 0.98
+},
+"webarena|webarena.344|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.81,
+"chk_1": 0.9
+},
+"webarena|webarena.344|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.87,
+"chk_1": 0.92
+},
+"webarena|webarena.370|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.08
+},
+"webarena|webarena.370|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.08
+},
+"webarena|webarena.370|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.07
+},
+"webarena|webarena.370|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.03
+},
+"webarena|webarena.380|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.15
+},
+"webarena|webarena.380|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.18,
+"chk_1": 0.26
+},
+"webarena|webarena.380|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"webarena|webarena.380|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.3,
+"chk_1": 0.6
+},
+"webarena|webarena.416|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.13,
+"chk_1": 0.9,
+"chk_2": 0.29,
+"chk_3": 0.31
+},
+"webarena|webarena.416|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.09,
+"chk_1": 0.96,
+"chk_2": 0.45,
+"chk_3": 0.08
+},
+"webarena|webarena.416|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.1,
+"chk_1": 0.92,
+"chk_2": 0.37,
+"chk_3": 0.25
+},
+"webarena|webarena.416|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.65,
+"chk_2": 0.27,
+"chk_3": 0.02
+},
+"webarena|webarena.430|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.27,
+"chk_1": 0.02
+},
+"webarena|webarena.430|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.16,
+"chk_1": 0.11
+},
+"webarena|webarena.430|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.430|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.09,
+"chk_1": 0.02
+},
+"webarena|webarena.583|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.91,
+"chk_1": 0.99,
+"chk_2": 0.4,
+"chk_3": 0.99,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.96,
+"chk_1": 1.0,
+"chk_2": 1.0,
+"chk_3": 0.99,
+"chk_4": 1.0
+},
+"webarena|webarena.583|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.82,
+"chk_1": 1.0,
+"chk_2": 0.53,
+"chk_3": 0.99,
+"chk_4": 0.99
+},
+"webarena|webarena.583|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.76,
+"chk_1": 0.99,
+"chk_2": 0.53,
+"chk_3": 0.94,
+"chk_4": 0.98
+},
+"webarena|webarena.586|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.91,
+"chk_1": 0.96
+},
+"webarena|webarena.586|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.55,
+"chk_1": 0.52
+},
+"webarena|webarena.586|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.0
+},
+"webarena|webarena.586|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.82,
+"chk_1": 0.89
+},
+"webarena|webarena.604|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.97,
+"chk_1": 0.99
+},
+"webarena|webarena.604|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.94,
+"chk_1": 0.94
+},
+"webarena|webarena.604|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.97,
+"chk_1": 0.93
+},
+"webarena|webarena.604|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.629|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.99,
+"chk_1": 0.99,
+"chk_2": 1.0
+},
+"webarena|webarena.629|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.35,
+"chk_1": 0.03,
+"chk_2": 0.85
+},
+"webarena|webarena.629|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.48,
+"chk_1": 0.03,
+"chk_2": 0.75
+},
+"webarena|webarena.629|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.92,
+"chk_1": 0.89,
+"chk_2": 0.99
+},
+"webarena|webarena.666|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.16,
+"chk_1": 0.06,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.21,
+"chk_1": 0.05,
+"chk_2": 0.02
+},
+"webarena|webarena.666|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.98,
+"chk_2": 0.01
+},
+"webarena|webarena.666|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.0,
+"chk_1": 0.0,
+"chk_2": 0.01
+},
+"webarena|webarena.778|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.15,
+"chk_1": 0.05
+},
+"webarena|webarena.778|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.778|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.1,
+"chk_1": 0.04
+},
+"webarena|webarena.778|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.04
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.27,
+"chk_1": 0.97,
+"chk_2": 0.77,
+"chk_3": 0.61,
+"chk_4": 0.92,
+"chk_5": 0.37,
+"chk_6": 0.91
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.33,
+"chk_1": 0.91,
+"chk_2": 0.96,
+"chk_3": 0.67,
+"chk_4": 0.55,
+"chk_5": 0.96,
+"chk_6": 0.51,
+"chk_7": 0.95
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.3,
+"chk_1": 0.95,
+"chk_2": 0.69,
+"chk_3": 0.53,
+"chk_4": 0.92,
+"chk_5": 0.45,
+"chk_6": 0.92
+},
+"workarena|workarena.servicenow.create-user|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.24,
+"chk_1": 0.95,
+"chk_2": 0.86,
+"chk_3": 0.64,
+"chk_4": 0.95,
+"chk_5": 0.56,
+"chk_6": 0.97
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.33,
+"chk_2": 0.01,
+"chk_3": 0.02,
+"chk_4": 0.24,
+"chk_5": 0.01,
+"chk_6": 0.65
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.03,
+"chk_2": 0.63,
+"chk_3": 0.04,
+"chk_4": 0.05,
+"chk_5": 0.15,
+"chk_6": 0.43,
+"chk_7": 0.02
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.03,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.19,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.94,
+"chk_2": 0.69,
+"chk_3": 0.02,
+"chk_4": 0.22,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.16,
+"chk_1": 0.99,
+"chk_2": 0.82,
+"chk_3": 0.96,
+"chk_4": 0.14,
+"chk_5": 0.3
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.57,
+"chk_3": 0.03,
+"chk_4": 0.17,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.28,
+"chk_3": 0.87,
+"chk_4": 0.13,
+"chk_5": 0.01
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.98,
+"chk_2": 0.47,
+"chk_3": 0.04,
+"chk_4": 0.74
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.98,
+"chk_2": 0.19,
+"chk_3": 0.02,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.98,
+"chk_2": 0.17,
+"chk_3": 0.02,
+"chk_4": 0.63
+},
+"workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.62,
+"chk_2": 0.22,
+"chk_3": 0.03,
+"chk_4": 0.02
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.95,
+"chk_2": 0.09,
+"chk_3": 0.08
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.83,
+"chk_2": 0.17,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.91,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.98,
+"chk_2": 0.14,
+"chk_3": 0.01,
+"chk_4": 0.0
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.97,
+"chk_2": 0.2,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.93,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.85,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.51,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.69,
+"chk_2": 0.92,
+"chk_3": 0.03
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.81,
+"chk_2": 0.76,
+"chk_3": 0.06
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.97,
+"chk_2": 0.09,
+"chk_3": 0.22
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.96,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.97,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.5,
+"chk_1": 0.99,
+"chk_2": 0.68
+},
+"workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.98,
+"chk_1": 0.99,
+"chk_2": 0.98
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.96,
+"chk_2": 0.43,
+"chk_3": 0.02
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.19,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.95,
+"chk_2": 0.01,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.91,
+"chk_2": 0.34,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.1,
+"chk_2": 0.02,
+"chk_3": 0.02
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.11,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.18,
+"chk_1": 0.12,
+"chk_2": 0.03,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.1|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.15,
+"chk_2": 0.04,
+"chk_3": 0.03
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.19|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.04,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.45,
+"chk_1": 0.32
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.49,
+"chk_1": 0.43
+},
+"assistantbench|assistantbench.improved.validation.21|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.16,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.03
+},
+"assistantbench|assistantbench.improved.validation.22|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.13,
+"chk_1": 0.8
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.09,
+"chk_1": 0.01
+},
+"assistantbench|assistantbench.improved.validation.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.277|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.14,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.279|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"visualwebarena|visualwebarena.28|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"visualwebarena|visualwebarena.286|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.01,
+"chk_2": 0.05
+},
+"visualwebarena|visualwebarena.299|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.19
+},
+"visualwebarena|visualwebarena.328|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.48,
+"chk_1": 0.08
+},
+"visualwebarena|visualwebarena.331|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.51,
+"chk_1": 0.5
+},
+"visualwebarena|visualwebarena.348|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02
+},
+"visualwebarena|visualwebarena.7|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.06
+},
+"visualwebarena|visualwebarena.730|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.91,
+"chk_1": 0.95
+},
+"visualwebarena|visualwebarena.91|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.26,
+"chk_1": 0.18
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.32,
+"chk_1": 0.32
+},
+"visualwebarena|visualwebarena.resized.120|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.15,
+"chk_1": 0.2
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.22,
+"chk_1": 0.41,
+"chk_2": 0.93
+},
+"visualwebarena|visualwebarena.resized.141|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.08,
+"chk_2": 0.8
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.220|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.29,
+"chk_1": 0.4
+},
+"visualwebarena|visualwebarena.resized.27|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.04,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.277|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.01,
+"chk_1": 0.04,
+"chk_2": 0.01
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.08
+},
+"visualwebarena|visualwebarena.resized.293|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.24,
+"chk_2": 0.64
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.296|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.05,
+"chk_1": 0.03,
+"chk_2": 0.11
+},
+"visualwebarena|visualwebarena.resized.351|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.17,
+"chk_1": 0.07,
+"chk_2": 0.5
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.12,
+"chk_1": 0.16
+},
+"visualwebarena|visualwebarena.resized.414|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.84,
+"chk_1": 0.95
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.19,
+"chk_1": 0.45
+},
+"visualwebarena|visualwebarena.resized.598|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.2,
+"chk_1": 0.55
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"visualwebarena|visualwebarena.resized.725|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.08,
+"chk_1": 0.14
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.87,
+"chk_1": 0.94
+},
+"visualwebarena|visualwebarena.resized.730|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.9,
+"chk_1": 0.94
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.15,
+"chk_1": 0.09
+},
+"visualwebarena|visualwebarena.resized.833|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.04
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.18,
+"chk_1": 0.19,
+"chk_2": 0.38
+},
+"visualwebarena|visualwebarena.resized.876|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.23,
+"chk_1": 0.18,
+"chk_2": 0.44
+},
+"webarena|webarena.272|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.11,
+"chk_1": 0.18
+},
+"webarena|webarena.272|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.65,
+"chk_1": 0.52
+},
+"webarena|webarena.272|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.272|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.08,
+"chk_1": 0.08
+},
+"webarena|webarena.343|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.61,
+"chk_1": 0.59
+},
+"webarena|webarena.343|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.2,
+"chk_1": 0.09
+},
+"webarena|webarena.343|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.11,
+"chk_1": 0.08
+},
+"webarena|webarena.343|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.364|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02
+},
+"webarena|webarena.364|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.87,
+"chk_1": 0.98
+},
+"webarena|webarena.364|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.89,
+"chk_1": 0.99
+},
+"webarena|webarena.364|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.03
+},
+"webarena|webarena.371|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01
+},
+"webarena|webarena.371|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.11
+},
+"webarena|webarena.371|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.84,
+"chk_1": 0.02
+},
+"webarena|webarena.371|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.01
+},
+"webarena|webarena.468|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.71,
+"chk_1": 0.91
+},
+"webarena|webarena.468|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.65,
+"chk_1": 0.79
+},
+"webarena|webarena.468|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.0
+},
+"webarena|webarena.468|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.84,
+"chk_1": 0.82
+},
+"webarena|webarena.471|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.98,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.98,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.97,
+"chk_1": 1.0
+},
+"webarena|webarena.471|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.01
+},
+"webarena|webarena.491|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.46,
+"chk_1": 0.57
+},
+"webarena|webarena.491|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.6,
+"chk_1": 0.66
+},
+"webarena|webarena.491|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.22,
+"chk_1": 0.22
+},
+"webarena|webarena.491|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.46,
+"chk_1": 0.5
+},
+"webarena|webarena.623|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.623|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.98,
+"chk_1": 1.0
+},
+"webarena|webarena.623|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.98,
+"chk_1": 0.99
+},
+"webarena|webarena.757|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.03,
+"chk_2": 0.02
+},
+"webarena|webarena.757|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.46,
+"chk_2": 0.6
+},
+"webarena|webarena.757|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.07,
+"chk_1": 0.46,
+"chk_2": 0.58
+},
+"webarena|webarena.757|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.59,
+"chk_1": 0.85,
+"chk_2": 0.89
+},
+"webarena|webarena.805|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02
+},
+"webarena|webarena.805|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02
+},
+"webarena|webarena.805|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.49,
+"chk_1": 0.48,
+"chk_2": 0.84
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.13,
+"chk_3": 0.04,
+"chk_4": 0.01,
+"chk_5": 0.27
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.05,
+"chk_1": 0.88,
+"chk_2": 0.55,
+"chk_3": 0.45,
+"chk_4": 0.04
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.29,
+"chk_2": 0.21,
+"chk_3": 0.02,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-filter-incident-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.02,
+"chk_2": 0.02,
+"chk_3": 0.02,
+"chk_4": 0.02,
+"chk_5": 0.18
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.05,
+"chk_3": 0.94,
+"chk_4": 0.02,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.05,
+"chk_2": 0.64,
+"chk_3": 0.04,
+"chk_4": 0.97,
+"chk_5": 0.02
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.11,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.dashboard-retrieve-incident-and-median-request-pixel4a-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.02,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.02,
+"chk_6": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.14,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.1,
+"chk_1": 0.98,
+"chk_2": 0.43,
+"chk_3": 0.06
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.24,
+"chk_1": 0.99,
+"chk_2": 0.56,
+"chk_3": 0.58
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-create-user-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.16,
+"chk_2": 0.01,
+"chk_3": 0.0
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.94,
+"chk_2": 0.02
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.91,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.02,
+"chk_1": 0.93,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.infeasible-navigate-and-sort-change-request-list-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.92,
+"chk_2": 0.19,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.67,
+"chk_2": 0.09,
+"chk_3": 0.08,
+"chk_4": 0.66,
+"chk_5": 0.02,
+"chk_6": 0.94,
+"chk_7": 0.17,
+"chk_8": 0.03,
+"chk_9": 0.02
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.75,
+"chk_2": 0.88,
+"chk_3": 0.66,
+"chk_4": 0.67,
+"chk_5": 0.55,
+"chk_6": 0.74,
+"chk_7": 0.71,
+"chk_8": 0.69,
+"chk_9": 0.89
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.4,
+"chk_1": 0.62,
+"chk_2": 0.91,
+"chk_3": 0.04,
+"chk_4": 0.12,
+"chk_5": 0.5,
+"chk_6": 0.09
+},
+"workarena|workarena.servicenow.navigate-and-create-hardware-asset-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.71,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01,
+"chk_9": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.53,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.04,
+"chk_1": 0.56,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.0
+},
+"workarena|workarena.servicenow.navigate-and-filter-service-catalog-item-list-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.01,
+"chk_2": 0.01
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.79,
+"chk_1": 0.94,
+"chk_2": 0.98,
+"chk_3": 0.98
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.91,
+"chk_1": 0.98,
+"chk_2": 0.99,
+"chk_3": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.86,
+"chk_1": 0.99,
+"chk_2": 0.99,
+"chk_3": 0.99
+},
+"workarena|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.01,
+"chk_1": 0.92,
+"chk_2": 0.02,
+"chk_3": 0.01
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.95,
+"chk_1": 0.99,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.86,
+"chk_1": 0.99,
+"chk_2": 0.97
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.93,
+"chk_1": 0.99,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.order-apple-watch|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.8,
+"chk_1": 0.97,
+"chk_2": 0.99
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.06,
+"chk_1": 0.21
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.07,
+"chk_1": 0.21
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.05,
+"chk_1": 0.13
+},
+"workarena|workarena.servicenow.sort-incident-list|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.06,
+"chk_1": 0.2
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.02,
+"chk_1": 0.95,
+"chk_2": 0.37,
+"chk_3": 0.02,
+"chk_4": 0.11,
+"chk_5": 0.22
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.03,
+"chk_1": 0.84,
+"chk_2": 0.41,
+"chk_3": 0.03,
+"chk_4": 0.07,
+"chk_5": 0.07,
+"chk_6": 0.05,
+"chk_7": 0.04
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.04,
+"chk_1": 0.93,
+"chk_2": 0.55,
+"chk_3": 0.02,
+"chk_4": 0.04,
+"chk_5": 0.05,
+"chk_6": 0.04
+},
+"workarena|workarena.servicenow.three-changes-wide-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.79,
+"chk_2": 0.67,
+"chk_3": 0.03,
+"chk_4": 0.04,
+"chk_5": 0.04,
+"chk_6": 0.04
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.04,
+"chk_1": 0.94,
+"chk_2": 0.46,
+"chk_3": 0.09,
+"chk_4": 0.55,
+"chk_5": 0.53,
+"chk_6": 0.06
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.06,
+"chk_1": 0.94,
+"chk_2": 0.71,
+"chk_3": 0.44,
+"chk_4": 0.44,
+"chk_5": 0.59
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.02,
+"chk_2": 0.39,
+"chk_3": 0.02,
+"chk_4": 0.03,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.two-changes-wide-basic-uniform-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.9,
+"chk_2": 0.7,
+"chk_3": 0.02,
+"chk_4": 0.04,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.03,
+"chk_1": 0.95,
+"chk_2": 0.24,
+"chk_3": 0.08,
+"chk_4": 0.17,
+"chk_5": 0.14,
+"chk_6": 0.18,
+"chk_7": 0.25
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.19,
+"chk_1": 0.95,
+"chk_2": 0.98,
+"chk_3": 0.27,
+"chk_4": 0.52,
+"chk_5": 0.8
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.06,
+"chk_1": 0.94,
+"chk_2": 0.76,
+"chk_3": 0.15,
+"chk_4": 0.19,
+"chk_5": 0.73,
+"chk_6": 0.79
+},
+"workarena|workarena.servicenow.two-changes-wide-tight-priority-varied-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.03,
+"chk_1": 0.91,
+"chk_2": 0.44,
+"chk_3": 0.02,
+"chk_4": 0.05,
+"chk_5": 0.04,
+"chk_6": 0.1,
+"chk_7": 0.04,
+"chk_8": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct": {
+"success": 0.01,
+"chk_1": 0.57,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01,
+"chk_8": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet": {
+"success": 0.02,
+"chk_1": 0.61,
+"chk_2": 0.02,
+"chk_3": 0.03,
+"chk_4": 0.03,
+"chk_5": 0.03
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-gpt-4o-2024-11-20": {
+"success": 0.01,
+"chk_1": 0.78,
+"chk_2": 0.01,
+"chk_3": 0.01,
+"chk_4": 0.01,
+"chk_5": 0.01,
+"chk_6": 0.01,
+"chk_7": 0.01
+},
+"workarena|workarena.servicenow.work-assignment-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct": {
+"success": 0.02,
+"chk_1": 0.76,
+"chk_2": 0.04,
+"chk_3": 0.06,
+"chk_4": 0.14,
+"chk_5": 0.02,
+"chk_6": 0.06,
+"chk_7": 0.02,
+"chk_8": 0.02
+}
+}
+}
+}

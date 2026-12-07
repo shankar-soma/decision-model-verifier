@@ -32,7 +32,7 @@ import sys
 
 import numpy as np
 
-from verifier.data import official, read_jsonl
+from verifier.data import official, read_jsonl, open_append
 from verifier.graph import score as S
 from verifier.graph.checklist_eval import cv_f1
 from verifier.graph.evidence import across_visits, run_facts
@@ -131,7 +131,7 @@ def contracts(goals, model: str, workers: int = 6) -> dict[tuple[str, str], dict
         if not os.environ.get("OPENAI_API_KEY"):
             sys.exit("OPENAI_API_KEY is not set. Put it in decision-model-verifier/.env (never in chat).")
         print(f"  writing contracts for {len(todo)} goals with {model} ({len(frozen)} frozen already)")
-        with ThreadPoolExecutor(workers) as pool, CONTRACTS.open("a", encoding="utf-8") as stream:
+        with ThreadPoolExecutor(workers) as pool, open_append(CONTRACTS) as stream:
             for (t, text), row in zip(todo, pool.map(lambda g: extract_contract(g[1], model), todo)):
                 frozen[(t, text)] = {"task": t, "model": model, "task_text": text, **row}
                 stream.write(json.dumps(frozen[(t, text)], ensure_ascii=False) + "\n")

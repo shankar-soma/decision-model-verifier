@@ -137,7 +137,7 @@ loop_rows = [("Detector stretches flagged", f"{flagged}"), ("Whole-run: did it l
 panel(4.84, 2.11, "Looping: Jev P(yes)", LOOP, loop_rows,
       f"no stretch flagged, so the whole-run\nquestion is used  |  label: {yes(labels['trajectory_looping'])}")
 
-fig.savefig("example_graph.pdf")
-fig.savefig("example_graph_preview.png", dpi=220)
+fig.savefig(Path(__file__).resolve().parent / "example_graph.pdf")
+fig.savefig(Path(__file__).resolve().parent / "example_graph_preview.png", dpi=220)
 print("labels", labels, "| req min", round(rmin, 3), "| side", [round(s, 3) for s in scores], "| loop", round(mean("loop_run"), 3),
       "| success", round(mean("success"), 3))

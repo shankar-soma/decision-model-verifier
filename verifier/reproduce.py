@@ -34,14 +34,24 @@ def differences(published, rebuilt, tolerance: float, path: str = "") -> tuple[i
     return 1, [] if published == rebuilt else [f"{path}: published {published!r}, rebuilt {rebuilt!r}"], []
 
 
-def compare(published: Path, rebuilt: Path, tolerance: float) -> bool:
+# Published entries that only the released judge files can rebuild. They may be missing from a rebuild
+# when no --judge-cache is given; every other published entry must be rebuilt.
+RELEASED_ONLY = ("released", "/preset_criterion")
+
+
+def compare(published: Path, rebuilt: Path, tolerance: float, released_available: bool) -> bool:
     count, wrong, absent = differences(json.loads(published.read_text()), json.loads(rebuilt.read_text()), tolerance)
-    print(f"{published.name:24s} {count:5d} values compared, {len(wrong):3d} differ, {len(absent):3d} not rebuilt")
+    allowed = [] if released_available else [a for a in absent if any(word in a for word in RELEASED_ONLY)]
+    missing = [a for a in absent if a not in allowed]
+    print(f"{published.name:24s} {count:5d} values compared, {len(wrong):3d} differ, {len(missing):3d} missing, "
+          f"{len(allowed):3d} skipped (need the released judge files)")
     for line in wrong[:8]:
         print("    differs:", line)
-    if absent:
-        print("    not rebuilt (needs the released judge files):", ", ".join(absent[:4]), "..." if len(absent) > 4 else "")
-    return not wrong
+    for line in missing[:8]:
+        print("    missing from the rebuild:", line)
+    if count == 0:
+        print("    nothing was compared")
+    return count > 0 and not wrong and not missing
 
 
 def run(args) -> None:
@@ -70,10 +80,13 @@ def run(args) -> None:
 
     print("\n===== comparison with the published results =====")
     # The logistic fit can differ in the last digits between scikit-learn versions.
-    ok = [compare(main_results / "config.json", work / "config.json", 1e-3),
-          compare(main_results / "test_report.json", work / "test_report.json", 1e-3),
-          compare(main_results / "followup.json", work / "followup.json", 2e-3),
-          compare(change_results / "qwen_per_change.json", change_work / "qwen_per_change.json", 1e-6),
-          compare(main_results / "folds.json", work / "folds.json", 2e-3) if (main_results / "folds.json").exists() else True]
-    print("\nRESULT:", "every rebuilt value matches." if all(ok) else "some values differ, see above.")
+    released = args.judge_cache is not None
+    ok = [compare(main_results / "config.json", work / "config.json", 1e-3, released),
+          compare(main_results / "test_report.json", work / "test_report.json", 1e-3, released),
+          compare(main_results / "followup.json", work / "followup.json", 2e-3, released),
+          compare(change_results / "qwen_per_change.json", change_work / "qwen_per_change.json", 1e-6, released),
+          compare(main_results / "folds.json", work / "folds.json", 2e-3, released)]
+    print("\nRESULT:", "every rebuilt value matches." if all(ok) else "FAILED: some values differ or are missing, see above.")
     print("Rebuilt files are in", args.out)
+    if not all(ok):
+        raise SystemExit(1)

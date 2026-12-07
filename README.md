@@ -2,7 +2,8 @@
  
 Judging whether a recorded web agent run succeeded, and whether it changed something nobody asked for.
 
-The report is in [`paper/main.tex`](paper/main.tex).
+The current report is [`paper/icml/main.tex`](paper/icml/main.tex) (ICML format). `paper/main.tex` and
+`paper/final_report.tex` are earlier drafts.
  
 ## The problem
  
@@ -64,7 +65,7 @@ git clone https://github.com/<your-username>/<repo-name>.git
 cd <repo-name>
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt   # CPU only; the GPU judge is in requirements-gpu.txt (Linux)
 ```
  
 **2. Rebuild**
@@ -83,8 +84,14 @@ rebuilt number with ours. It should end with `RESULT: every rebuilt value matche
 python -m verifier.figures --out outputs/figs
 ```
  
-Comparisons with the released judges are listed as "not rebuilt" unless you add their verdict files. See
-[`results/released/README.md`](results/released/README.md).
+Comparisons with the released judges (GPT-4o, the rule-based judge, their token counts) need the benchmark's judgment
+files, which we do not redistribute. Without them `reproduce` skips those entries and says so. To include them, download
+the judgments (Path B, step 2) and build the verdict cache once; `reproduce` then picks it up:
+
+```bash
+python -m verifier released --judgments $J --out results/released
+python -m verifier reproduce
+```
  
 ## B. From scratch
  
@@ -138,7 +145,7 @@ The command stops before spending more than the budget (in dollars).
 We used a Colab G4. Smaller GPUs are not tested. In one terminal, start the server and wait until it is ready:
  
 ```bash
-pip install vllm==0.34.0
+pip install -r requirements-gpu.txt
 vllm serve Qwen/Qwen3.8-27B --max-model-len 32768 --gpu-memory-utilization 0.9 --max-num-seqs 64 --port 8000
 ```
  
@@ -211,11 +218,40 @@ later analyses and figures.
 **If a runtime disconnects**, rerun the same cells. Saved answers are not requested again.
  
  
+## D. Graph verifier results
+
+The graph verifier (states and actions built by code, read by Jev) has every Jev and GPT answer and every score in
+`outputs/graph/`. The graphs themselves are not committed, because they keep page text from each step (see
+[`DATA_TERMS.md`](DATA_TERMS.md)). Rebuild them from the trajectories; the build is deterministic and is checked
+against the hashes our results used. No keys are needed:
+
+```bash
+python -m verifier.graph.unpack                                            # unzips the two embedding files
+python -m verifier graph-build --split dev --cleaned <cleaned folder> --out outputs/graph      # 195 dev graphs from local trajectories
+python -m verifier graph-fetch-build --split test --out outputs/graph                          # 1,106 test graphs, streamed (26.7 GB, one file at a time)
+python -m verifier.graph.check_hashes                                      # every graph must match outputs/graph/graph_hashes.json
+```
+
+Then follow [`scripts/graph/README.md`](scripts/graph/README.md), which lists the command behind each result.
+
+## Other folders
+
+- `quality_reports/methods_review/`: the two rounds of the independent methods review (findings, what was fixed,
+  what was left as a limitation). `outputs/EVAT-reliability-audit.md` is the separate code audit, with a status
+  table at the top.
+- `code/replication/`: the reviewer's independent re-implementation of the headline numbers. It reads only
+  `results/` and `data/`, never imports `verifier/`, and uses different libraries, so it checks our metric code:
+  `python code/replication/replicate_headline.py`.
+- `scripts/`: analyses added after the main pipeline (record controls, threshold gap, text-bug prevalence); each
+  file says what it reads and writes, and `docs/experiment_log.md` has its results.
+
 # Notes 
  
 - **The cross-validation split matters.** The full system is fit with five folds of the 195 development runs. Our
   split is saved in `data/dev_folds.json`, because newer scikit-learn releases split the same data differently.
-  With 50 random splits its test F1 ranges from 68.7 to 74.4. Single-question results use no folds.
+  It is keyed by task, so both ids of a VisualWebArena twin (`N` and `resized.N`) share a fold. The earlier split,
+  which put 8 twin tasks in two folds, is kept in `data/dev_folds_v1.json` as a record only.
+  With 50 random splits its test F1 ranges from 68.5 to 74.4 (median 72.7). Single-question results use no folds.
 - **Output limit.** Our first run capped LLM answers at 600 tokens and cut some off. Those were asked again with
   2,000. This code uses 2,000 throughout. We have not rerun the whole pipeline from scratch with this code.
 - **Not an exact rerun.** Jev is a hosted model and can change.

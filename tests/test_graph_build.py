@@ -12,7 +12,7 @@ from verifier.data import find_files, official
 from verifier.graph.build import build_graph, url_template
 from verifier.trajectory import parse_trajectory
 
-CLEANED = Path(os.environ.get("ARB_CLEANED", "D:/agent-reward-bench/cleaned"))
+CLEANED = Path(os.environ.get("ARB_CLEANED", "")) if os.environ.get("ARB_CLEANED") else Path("missing-ARB_CLEANED")
 # Real dev runs: a looping search run, a repeated-click run, a ServiceNow run.
 RUNS = [("visualwebarena", "visualwebarena.64", "GenericAgent-gpt-4o-2024-11-20"),
         ("webarena", "webarena.666", "GenericAgent-meta-llama_Llama-3.3-70B-Instruct"),

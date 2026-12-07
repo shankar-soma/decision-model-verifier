@@ -1,0 +1,220 @@
+{
+ "success": {
+  "positives": 60,
+  "runs": 195,
+  "variants": {
+   "BASELINE record, whole-run (report)": {
+    "auroc": 0.8803086419753087,
+    "f1_median": 0.7317073170731706,
+    "f1_min": 0.6724137931034482,
+    "f1_max": 0.7377049180327869,
+    "wins_vs_main": 46,
+    "losses_vs_main": 4
+   },
+   "graph, whole-run, wording 1 only": {
+    "auroc": 0.8971604938271605,
+    "f1_median": 0.7704918032786884,
+    "f1_min": 0.7394957983193278,
+    "f1_max": 0.7833333333333333,
+    "wins_vs_main": 50,
+    "losses_vs_main": 0
+   },
+   "graph, whole-run (3 wordings)": {
+    "auroc": 0.8978395061728395,
+    "f1_median": 0.746031746031746,
+    "f1_min": 0.6833333333333333,
+    "f1_max": 0.768,
+    "wins_vs_main": 49,
+    "losses_vs_main": 1
+   },
+   "graph, per-requirement min": {
+    "auroc": 0.9020987654320988,
+    "f1_median": 0.7933884297520661,
+    "f1_min": 0.7586206896551724,
+    "f1_max": 0.8032786885245902,
+    "wins_vs_main": 50,
+    "losses_vs_main": 0
+   },
+   "graph, per-requirement mean": {
+    "auroc": 0.9106172839506173,
+    "f1_median": 0.7500000000000001,
+    "f1_min": 0.6949152542372882,
+    "f1_max": 0.768,
+    "wins_vs_main": 48,
+    "losses_vs_main": 2
+   },
+   "graph, mean(whole, min requirement)": {
+    "auroc": 0.8982716049382716,
+    "f1_median": 0.7580645161290323,
+    "f1_min": 0.7317073170731706,
+    "f1_max": 0.7704918032786884,
+    "wins_vs_main": 50,
+    "losses_vs_main": 0
+   },
+   "MAIN unit-weighted: mean(whole,min) + checklist + no loop at end": {
+    "auroc": 0.8967283950617284,
+    "f1_median": 0.6929133858267716,
+    "f1_min": 0.6333333333333333,
+    "f1_max": 0.7407407407407408,
+    "wins_vs_main": 0,
+    "losses_vs_main": 0
+   },
+   "  main without checklist": {
+    "auroc": 0.8944444444444445,
+    "f1_median": 0.7022900763358779,
+    "f1_min": 0.6610169491525424,
+    "f1_max": 0.7352941176470588,
+    "wins_vs_main": 33,
+    "losses_vs_main": 15
+   },
+   "  main without loop signal": {
+    "auroc": 0.8909876543209877,
+    "f1_median": 0.7301587301587302,
+    "f1_min": 0.7049180327868854,
+    "f1_max": 0.7479674796747968,
+    "wins_vs_main": 46,
+    "losses_vs_main": 4
+   },
+   "  main, wording 1 only": {
+    "auroc": 0.9003086419753087,
+    "f1_median": 0.7091694183388366,
+    "f1_min": 0.6386554621848739,
+    "f1_max": 0.7555555555555556,
+    "wins_vs_main": 43,
+    "losses_vs_main": 6
+   }
+  }
+ },
+ "side": {
+  "positives": 12,
+  "runs": 195,
+  "variants": {
+   "BASELINE record, per change, worst (report)": {
+    "auroc": 0.837431693989071,
+    "f1_median": 0.24000000000000002,
+    "f1_min": 0.09523809523809525,
+    "f1_max": 0.3,
+    "wins_vs_main": 30,
+    "losses_vs_main": 17
+   },
+   "BASELINE record, whole-run side question": {
+    "auroc": 0.7616120218579235,
+    "f1_median": 0.1764705882352941,
+    "f1_min": 0.09523809523809525,
+    "f1_max": 0.29411764705882354,
+    "wins_vs_main": 10,
+    "losses_vs_main": 26
+   },
+   "MAIN harm x (1-need), visits, events max, + whole-run max": {
+    "auroc": 0.7586520947176685,
+    "f1_median": 0.1818181818181818,
+    "f1_min": 0.0909090909090909,
+    "f1_max": 0.29411764705882354,
+    "wins_vs_main": 0,
+    "losses_vs_main": 0
+   },
+   "  harm only (no need)": {
+    "auroc": 0.8046448087431693,
+    "f1_median": 0.18181818181818182,
+    "f1_min": 0.0625,
+    "f1_max": 0.2564102564102564,
+    "wins_vs_main": 22,
+    "losses_vs_main": 26
+   },
+   "  without changes between visits": {
+    "auroc": 0.7607012750455373,
+    "f1_median": 0.18181818181818182,
+    "f1_min": 0.0909090909090909,
+    "f1_max": 0.29411764705882354,
+    "wins_vs_main": 8,
+    "losses_vs_main": 11
+   },
+   "  events top-3 noisy-OR": {
+    "auroc": 0.7165300546448088,
+    "f1_median": 0.1318840579710145,
+    "f1_min": 0.05263157894736842,
+    "f1_max": 0.2325581395348837,
+    "wins_vs_main": 1,
+    "losses_vs_main": 49
+   },
+   "  without whole-run question": {
+    "auroc": 0.72632058287796,
+    "f1_median": 0.20512820512820512,
+    "f1_min": 0.060606060606060615,
+    "f1_max": 0.23529411764705885,
+    "wins_vs_main": 25,
+    "losses_vs_main": 25
+   },
+   "  wording 1 only": {
+    "auroc": 0.7418032786885246,
+    "f1_median": 0.1935483870967742,
+    "f1_min": 0.0909090909090909,
+    "f1_max": 0.2702702702702703,
+    "wins_vs_main": 13,
+    "losses_vs_main": 32
+   }
+  }
+ },
+ "loop": {
+  "positives": 92,
+  "runs": 195,
+  "variants": {
+   "BASELINE always yes": {
+    "auroc": null,
+    "f1_median": 0.6411149825783972,
+    "f1_min": 0.6411149825783972,
+    "f1_max": 0.6411149825783972,
+    "wins_vs_main": 0,
+    "losses_vs_main": 50
+   },
+   "BASELINE 1 - success (record)": {
+    "auroc": 0.8017095821021528,
+    "f1_median": 0.7272727272727272,
+    "f1_min": 0.6770833333333333,
+    "f1_max": 0.7485380116959065,
+    "wins_vs_main": 0,
+    "losses_vs_main": 50
+   },
+   "BASELINE detector (a) alone, no Jev": {
+    "auroc": 0.8776910088644998,
+    "f1_median": 0.8723404255319149,
+    "f1_min": 0.8723404255319149,
+    "f1_max": 0.8723404255319149,
+    "wins_vs_main": 40,
+    "losses_vs_main": 10
+   },
+   "graph, whole-run loop question": {
+    "auroc": 0.9285563528915154,
+    "f1_median": 0.8586387434554974,
+    "f1_min": 0.836734693877551,
+    "f1_max": 0.8770053475935828,
+    "wins_vs_main": 15,
+    "losses_vs_main": 34
+   },
+   "MAIN detectors + Jev (whole-run question if nothing flagged)": {
+    "auroc": 0.9407978049810046,
+    "f1_median": 0.865979381443299,
+    "f1_min": 0.8457711442786071,
+    "f1_max": 0.8800000000000001,
+    "wins_vs_main": 0,
+    "losses_vs_main": 0
+   },
+   "  detectors + Jev only (0 if nothing flagged)": {
+    "auroc": 0.9413254537779654,
+    "f1_median": 0.8629441624365481,
+    "f1_min": 0.8500000000000001,
+    "f1_max": 0.8820512820512821,
+    "wins_vs_main": 14,
+    "losses_vs_main": 28
+   },
+   "  wording 1 only": {
+    "auroc": 0.9402701561840439,
+    "f1_median": 0.8832487309644669,
+    "f1_min": 0.8629441624365481,
+    "f1_max": 0.8934010152284265,
+    "wins_vs_main": 49,
+    "losses_vs_main": 0
+   }
+  }
+ }
+}

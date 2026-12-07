@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import sys
 
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.models import JEV_MODEL, JEV_USD_PER_M, jev_request
 from verifier.requests import request_id
 
@@ -46,7 +46,7 @@ class GraphJev:
             if self.spent() + cost > self.budget:
                 sys.exit(f"Stopping: this would bring graph Jev spend to about ${self.spent() + cost:.2f}, over --jev-budget.")
             failures = 0
-            with ThreadPoolExecutor(max_workers=WORKERS) as pool, self.path.open("a", encoding="utf-8") as stream:
+            with ThreadPoolExecutor(max_workers=WORKERS) as pool, open_append(self.path) as stream:
                 futures = {pool.submit(jev_request, j[3], j[4]): (i, j) for i, j in todo}
                 for n, future in enumerate(as_completed(futures), 1):
                     ident, (key, arm, qset, _, _) = futures[future]

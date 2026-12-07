@@ -85,7 +85,7 @@ def stage1(keys: list[tuple]) -> dict[str, dict[tuple, float]]:
 
 def main() -> None:
     ns = argparse.Namespace(out=OUT)
-    embedder = Embedder(CACHE)
+    embedder = Embedder(CACHE, offline=True)
     runs, scores = [], {}
     put = lambda name, k, v: scores.setdefault(name, {}).__setitem__(k, None if v is None else float(v))
     dev_ref = dev_loop = dev_rev = dev_sig = None
