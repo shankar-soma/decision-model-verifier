@@ -2,7 +2,7 @@
 For each accept count n (top-n runs by score), the one-sided 95% Clopper-Pearson upper bound on FASR,
 next to the bound with zero errors, the best any method could reach at n.
 
-Usage (from paper/icml/figs): python fasr_reach.py
+Usage: python paper/icml/figs/fasr_reach.py (writes next to this file)
 """
 import json
 from pathlib import Path
@@ -42,6 +42,6 @@ axes[0].set_yticklabels(["0", "10%", "20%", "30%", "40%", "50%", "60%"])
 handles, labels = axes[0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=6, handlelength=1.6, columnspacing=1.0)
 fig.subplots_adjust(left=0.14, right=0.95, top=0.9, bottom=0.38, wspace=0.12)
-fig.savefig("fasr_reach.pdf")
-fig.savefig("fasr_reach_preview.png", dpi=220)
+fig.savefig(Path(__file__).resolve().parent / "fasr_reach.pdf")
+fig.savefig(Path(__file__).resolve().parent / "fasr_reach_preview.png", dpi=220)
 print("wrote fasr_reach.pdf")

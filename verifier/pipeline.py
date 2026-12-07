@@ -6,7 +6,7 @@ import random
 import numpy as np
 
 from verifier.combiner import VARIANTS, dev_folds, fit_variant
-from verifier.data import official, read_jsonl
+from verifier.data import official, read_jsonl, open_append
 from verifier.metrics import auroc, best_threshold
 from verifier.models import JEV_MODEL, JEV_USD_PER_M
 from verifier.questions import PROMPTS
@@ -83,7 +83,7 @@ def timing(runner: Runner, kind: str, prompt: str) -> None:
     done = {(tuple(r["key"]), r["call"]) for r in read_jsonl(path)}
     calls = [("raw", "main"), ("record", "main")] + ([("record", "full")] if kind == "jev" else [])
     print(f"== timing {kind}: {len(keys)} runs, one request at a time")
-    with path.open("a") as stream:
+    with open_append(path) as stream:
         for i, key in enumerate(keys):
             for arm, qset in calls[i % len(calls):] + calls[:i % len(calls)]:
                 call = f"{kind} {arm} {qset}"

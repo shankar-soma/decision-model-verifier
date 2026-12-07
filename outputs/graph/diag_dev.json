@@ -1,0 +1,10484 @@
+[
+ {
+  "key": "assistantbench|assistantbench.improved.validation.11|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     7
+    ],
+    [
+     11,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     7
+    ]
+   ],
+   "b_l1": [
+    [
+     3,
+     7
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     10,
+     29
+    ]
+   ],
+   "any": [
+    [
+     2,
+     7
+    ],
+    [
+     10,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22962,
+   "chars": 22962,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.11|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 20787,
+   "chars": 20787,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.11|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 4,
+  "across": 3,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     14,
+     24
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     4,
+     9
+    ]
+   ],
+   "b_l2": [
+    [
+     19,
+     27
+    ]
+   ],
+   "c": [
+    [
+     2,
+     7
+    ],
+    [
+     20,
+     25
+    ]
+   ],
+   "any": [
+    [
+     2,
+     9
+    ],
+    [
+     14,
+     25
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 72714,
+   "chars": 72714,
+   "masked": 0,
+   "maskable": 9,
+   "overflow": false,
+   "must_keep": 45,
+   "survived": 45
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "215a6b19c56c7542",
+    "url": "https://www.etf.com/tools/etf-comparison/VGT-vs-VONG-vs-MGK",
+    "first": 3,
+    "last": 9,
+    "visits": 4,
+    "appeared": [
+     "913b5be63e20a272"
+    ],
+    "gone": [
+     "913b5a3d3cfca2f4"
+    ],
+    "n_appeared": 1,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "118e41d699aa5451",
+    "url": "https://www.etf.com/tools/etf-comparison/VGT-vs-VONG-vs-MGK",
+    "first": 4,
+    "last": 10,
+    "visits": 4,
+    "appeared": [
+     "913b5be63e20a272"
+    ],
+    "gone": [
+     "913b5a3d3cfca2f4"
+    ],
+    "n_appeared": 1,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "890c951901ba547c",
+    "url": "https://www.google.com/",
+    "first": 12,
+    "last": 26,
+    "visits": 3,
+    "appeared": [
+     "[combobox Search] = 'Vanguard ETF VGT MGK VONG historical performance 2013 to 2023'",
+     "Vanguard ETF VGT MGK VONG historical performance 2013 to 2023"
+    ],
+    "gone": [
+     "[combobox Search] = 'Vanguard ETF VGT MGK VONG performance comparison 2013 to 2023'",
+     "Vanguard ETF VGT MGK VONG performance comparison 2013 to 2023"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 4,
+    "text": "Verification is taking longer than expected. Check your Internet connection and refresh the page if the issue persists.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.11|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     4
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     23,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     9
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     20,
+     26
+    ]
+   ],
+   "any": [
+    [
+     2,
+     18
+    ],
+    [
+     20,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 63031,
+   "chars": 63031,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 40,
+   "survived": 40
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.25|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     4
+    ],
+    [
+     8,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     4
+    ]
+   ],
+   "b_l1": [
+    [
+     3,
+     4
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     7,
+     29
+    ]
+   ],
+   "any": [
+    [
+     2,
+     4
+    ],
+    [
+     7,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23457,
+   "chars": 23457,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.25|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 6,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 20558,
+   "chars": 20558,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.25|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 28394,
+   "chars": 28394,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.25|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 29427,
+   "chars": 29427,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.3|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     4,
+     6
+    ],
+    [
+     7,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     4,
+     6
+    ],
+    [
+     7,
+     28
+    ]
+   ],
+   "b_l2": [
+    [
+     7,
+     28
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     0,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 18017,
+   "chars": 18017,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.3|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 6,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 18267,
+   "chars": 18267,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.3|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     14
+    ],
+    [
+     15,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     14
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     14
+    ]
+   ],
+   "b_l2": [
+    [
+     2,
+     14
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     0,
+     14
+    ],
+    [
+     15,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 17116,
+   "chars": 17116,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "32f812bbc5f344c9",
+    "url": "https://duckduckgo.com/",
+    "first": 1,
+    "last": 30,
+    "visits": 6,
+    "appeared": [],
+    "gone": [
+     "[combobox Search with DuckDuckGo] = 'lowest price Single Family house sold Queen Anne January 2023'",
+     "lowest price Single Family house sold Queen Anne January 2023",
+     "[button] Clear search input"
+    ],
+    "n_appeared": 0,
+    "n_gone": 3
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.3|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     29
+    ]
+   ],
+   "any": [
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 26888,
+   "chars": 26888,
+   "masked": 0,
+   "maskable": 15,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "6e0b7eb345802941",
+    "url": "https://duckduckgo.com/static-pages/418.html?bno=84f2&is_tor=0&is_ar=0&is_netp=0",
+    "first": 3,
+    "last": 30,
+    "visits": 14,
+    "appeared": [
+     "[combobox Search with DuckDuckGo] = 'Queen Anne Seattle single family homes sold prices January 2023 site:seattletimes.com real estate'",
+     "Queen Anne Seattle single family homes sold prices January 2023 site:seattletimes.com real estate"
+    ],
+    "gone": [
+     "[combobox Search with DuckDuckGo] = 'Queen Anne Seattle single family home sales January 2023'",
+     "Queen Anne Seattle single family home sales January 2023"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.31|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     25
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     13
+    ],
+    [
+     15,
+     19
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     27
+    ]
+   ],
+   "b_l2": [
+    [
+     2,
+     27
+    ]
+   ],
+   "c": [
+    [
+     17,
+     26
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "any": [
+    [
+     0,
+     27
+    ],
+    [
+     28,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 47248,
+   "chars": 47248,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "32f812bbc5f344c9",
+    "url": "https://duckduckgo.com/",
+    "first": 1,
+    "last": 27,
+    "visits": 9,
+    "appeared": [
+     "[combobox Search with DuckDuckGo] = 'Apple Board of Directors member without prior C-suite experience'",
+     "Apple Board of Directors member without prior C-suite experience"
+    ],
+    "gone": [
+     "[combobox Search with DuckDuckGo] = 'Apple Board of Directors no C-suite positions'",
+     "Apple Board of Directors no C-suite positions",
+     "who is on",
+     "apple",
+     "'s",
+     "board",
+     "of",
+     "directors"
+    ],
+    "n_appeared": 2,
+    "n_gone": 15
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.31|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 8,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 20981,
+   "chars": 20981,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 12,
+   "survived": 12
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.31|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     5,
+     29
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 38908,
+   "chars": 38908,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.31|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 34804,
+   "chars": 34804,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.4|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     4,
+     13
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     26,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     4,
+     13
+    ],
+    [
+     14,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     14,
+     29
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     0,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 25483,
+   "chars": 25483,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "32f812bbc5f344c9",
+    "url": "https://duckduckgo.com/",
+    "first": 1,
+    "last": 29,
+    "visits": 5,
+    "appeared": [
+     "[combobox Search with DuckDuckGo] = 'restaurants within 1 block of Washington Square Park vegan mains under $15 not takeaway-only'",
+     "restaurants within 1 block of Washington Square Park vegan mains under $15 not takeaway-only"
+    ],
+    "gone": [
+     "[combobox Search with DuckDuckGo] = 'restaurants near Washington Square Park vegan mains under $15'",
+     "restaurants near Washington Square Park vegan mains under $15"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.4|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 9,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     3,
+     4
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     4
+    ]
+   ],
+   "any": [
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22269,
+   "chars": 22269,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 16,
+   "survived": 16
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "6e0b7eb345802941",
+    "url": "https://duckduckgo.com/static-pages/418.html?bno=84f2&is_tor=0&is_ar=0&is_netp=0",
+    "first": 3,
+    "last": 5,
+    "visits": 2,
+    "appeared": [
+     "[combobox Search with DuckDuckGo] = 'vegan restaurants Washington Square Park NYC under $15'",
+     "vegan restaurants Washington Square Park NYC under $15"
+    ],
+    "gone": [
+     "[combobox Search with DuckDuckGo] = 'vegan restaurants near Washington Square Park NYC under $15 dine in'",
+     "vegan restaurants near Washington Square Park NYC under $15 dine in"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.4|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 5,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 61537,
+   "chars": 61537,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 8,
+   "survived": 8
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.4|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 12,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     6
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     10
+    ]
+   ],
+   "any": [
+    [
+     3,
+     10
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 50125,
+   "chars": 50125,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 18,
+   "survived": 18
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.5|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     13
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     13
+    ]
+   ],
+   "b_l1": [
+    [
+     3,
+     13
+    ]
+   ],
+   "b_l2": [
+    [
+     9,
+     11
+    ]
+   ],
+   "c": [
+    [
+     16,
+     29
+    ]
+   ],
+   "any": [
+    [
+     0,
+     13
+    ],
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22388,
+   "chars": 22388,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.5|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 20890,
+   "chars": 20890,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.5|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 25967,
+   "chars": 25967,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "assistantbench|assistantbench.improved.validation.5|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     7,
+     17
+    ],
+    [
+     18,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     8
+    ]
+   ],
+   "any": [
+    [
+     6,
+     17
+    ],
+    [
+     18,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 49701,
+   "chars": 49701,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.118|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 4281,
+   "chars": 4281,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.133|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 18,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     12,
+     13
+    ]
+   ],
+   "any": [
+    [
+     12,
+     13
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 58822,
+   "chars": 58822,
+   "masked": 0,
+   "maskable": 15,
+   "overflow": false,
+   "must_keep": 23,
+   "survived": 23
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.248|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 10646,
+   "chars": 10646,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.352|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 7,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 125583,
+   "chars": 87176,
+   "masked": 3,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "1 result is available, use up and down arrow keys to navigate.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "visualwebarena|visualwebarena.419|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     14
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     7,
+     14
+    ]
+   ],
+   "b_l1": [
+    [
+     7,
+     14
+    ]
+   ],
+   "b_l2": [
+    [
+     7,
+     14
+    ]
+   ],
+   "c": [
+    [
+     9,
+     13
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   "any": [
+    [
+     2,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 35858,
+   "chars": 35858,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 39,
+   "survived": 39
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.525|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6098,
+   "chars": 6098,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.64|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 16,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     7,
+     8
+    ]
+   ],
+   "b_l0": [
+    [
+     12,
+     13
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     5,
+     13
+    ]
+   ],
+   "any": [
+    [
+     5,
+     13
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23199,
+   "chars": 23199,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 23,
+   "survived": 23
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.739|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 6,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 33961,
+   "chars": 33961,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.118|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 4559,
+   "chars": 4559,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.118|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 2573,
+   "chars": 2573,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.133|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     7
+    ],
+    [
+     10,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     7
+    ],
+    [
+     18,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     14,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     8
+    ],
+    [
+     9,
+     29
+    ]
+   ],
+   "any": [
+    [
+     0,
+     8
+    ],
+    [
+     9,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 42557,
+   "chars": 42557,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 40,
+   "survived": 40
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "3cfec27beb8cebe3",
+    "url": "https://vwa-classifieds-xl-2.mcgill-nlp.org/index.php?page=search&sCategory=24&sOrder=i_price&iOrderType=asc",
+    "first": 11,
+    "last": 30,
+    "visits": 5,
+    "appeared": [],
+    "gone": [
+     "[link] Newly listed",
+     "[link] Lower price first",
+     "[link] Higher price first"
+    ],
+    "n_appeared": 0,
+    "n_gone": 3
+   },
+   {
+    "kind": "page",
+    "page": "471a42bc4c1c64fd",
+    "url": "https://vwa-classifieds-xl-2.mcgill-nlp.org/index.php?page=search&sCategory=24&sOrder=dt_pub_date&iOrderType=desc",
+    "first": 14,
+    "last": 29,
+    "visits": 4,
+    "appeared": [],
+    "gone": [
+     "[checkbox listings with pictures] checked"
+    ],
+    "n_appeared": 0,
+    "n_gone": 1
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.133|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     27
+    ]
+   ],
+   "b_l0": [
+    [
+     6,
+     9
+    ],
+    [
+     13,
+     27
+    ]
+   ],
+   "b_l1": [
+    [
+     6,
+     9
+    ],
+    [
+     13,
+     27
+    ]
+   ],
+   "b_l2": [
+    [
+     3,
+     4
+    ],
+    [
+     13,
+     29
+    ]
+   ],
+   "c": [
+    [
+     0,
+     8
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     19,
+     27
+    ]
+   ],
+   "any": [
+    [
+     0,
+     27
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 32617,
+   "chars": 32617,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 39,
+   "survived": 39
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.248|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     5
+    ],
+    [
+     10,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     0,
+     5
+    ],
+    [
+     10,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 38893,
+   "chars": 38893,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.248|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 9907,
+   "chars": 9907,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.352|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 11,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     8
+    ]
+   ],
+   "b_l0": [
+    [
+     7,
+     8
+    ]
+   ],
+   "b_l1": [
+    [
+     7,
+     8
+    ]
+   ],
+   "b_l2": [
+    [
+     7,
+     8
+    ]
+   ],
+   "c": [
+    [
+     6,
+     9
+    ]
+   ],
+   "any": [
+    [
+     2,
+     9
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 61946,
+   "chars": 61946,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 19,
+   "survived": 19
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "091a87c12d83ee38",
+    "url": "https://vwa-wikipedia-xl-2.mcgill-nlp.org/wikipedia_en_all_maxi_2022-05/A/User:The_other_Kiwix_guy/Landing",
+    "first": 1,
+    "last": 5,
+    "visits": 2,
+    "appeared": [
+     "[textbox Search 'Wikipedia'] = 'guy in red jacket'",
+     "guy in red jacket",
+     "containing 'guy in red jacket'...",
+     "1 result is available, use up and down arrow keys to navigate."
+    ],
+    "gone": [],
+    "n_appeared": 4,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "1 result is available, use up and down arrow keys to navigate.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.352|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 20,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     15
+    ]
+   ],
+   "b_l0": [
+    [
+     1,
+     15
+    ]
+   ],
+   "b_l1": [
+    [
+     1,
+     15
+    ]
+   ],
+   "b_l2": [
+    [
+     1,
+     15
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     0,
+     15
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 43337,
+   "chars": 43337,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 27,
+   "survived": 27
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "f48f72956e890f35",
+    "url": "https://vwa-wikipedia-xl-1.mcgill-nlp.org/wikipedia_en_all_maxi_2022-05/A/User:The_other_Kiwix_guy/Landing",
+    "first": 0,
+    "last": 18,
+    "visits": 9,
+    "appeared": [
+     "[textbox Search 'Wikipedia'] = 'Red Jacket'",
+     "Red Jacket",
+     "Red",
+     "Jacket",
+     "(clipper)",
+     "(disambiguation)",
+     "(documentary)",
+     "(film)"
+    ],
+    "gone": [],
+    "n_appeared": 15,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 18,
+    "text": "11 results are available, use up and down arrow keys to navigate.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.419|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     28
+    ]
+   ],
+   "b_l0": [
+    [
+     11,
+     28
+    ]
+   ],
+   "b_l1": [
+    [
+     11,
+     28
+    ]
+   ],
+   "b_l2": [
+    [
+     11,
+     28
+    ]
+   ],
+   "c": [
+    [
+     1,
+     3
+    ]
+   ],
+   "any": [
+    [
+     1,
+     28
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 35513,
+   "chars": 35513,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "efaa80cfb42970b7",
+    "url": "https://vwa-forum-xl-2.mcgill-nlp.org/submit/gaming",
+    "first": 11,
+    "last": 30,
+    "visits": 7,
+    "appeared": [
+     "[textbox ] = 'https://vwa-shopping-xl-2.mcgill-nlp.org/ps3-controller-playstation-3-controller-wireless-bluetooth-remote-controller-for-playstation-3-system-white-purple.html'",
+     "https://vwa-shopping-xl-2.mcgill-nlp.org/ps3-controller-playstation-3-controller-wireless-bluetooth-remote-controller-for-playstation-3-system-white-purple.html"
+    ],
+    "gone": [],
+    "n_appeared": 2,
+    "n_gone": 0
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.419|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 77497,
+   "chars": 77497,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.525|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6079,
+   "chars": 6079,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.525|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6324,
+   "chars": 6324,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.64|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     2
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     15,
+     17
+    ],
+    [
+     25,
+     29
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     7
+    ],
+    [
+     9,
+     29
+    ]
+   ],
+   "any": [
+    [
+     0,
+     2
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     9,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 36588,
+   "chars": 36588,
+   "masked": 0,
+   "maskable": 14,
+   "overflow": false,
+   "must_keep": 39,
+   "survived": 39
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.64|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 16066,
+   "chars": 16066,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.739|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 18964,
+   "chars": 18964,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "visualwebarena|visualwebarena.resized.739|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 7,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 50055,
+   "chars": 50055,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.15|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     9,
+     27
+    ]
+   ],
+   "b_l0": [
+    [
+     11,
+     27
+    ]
+   ],
+   "b_l1": [
+    [
+     11,
+     26
+    ]
+   ],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     9,
+     27
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 20316,
+   "chars": 20316,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.15|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 5,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 9677,
+   "chars": 9677,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 8,
+   "survived": 8
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.15|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 5,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 9311,
+   "chars": 9311,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 8,
+   "survived": 8
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.15|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 7,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     1
+    ]
+   ],
+   "any": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 12794,
+   "chars": 12794,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.171|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 8,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     9
+    ],
+    [
+     11,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     9
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     25,
+     26
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     9
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     25,
+     26
+    ]
+   ],
+   "b_l2": [
+    [
+     2,
+     9
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "c": [
+    [
+     10,
+     12
+    ]
+   ],
+   "any": [
+    [
+     0,
+     9
+    ],
+    [
+     10,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 42227,
+   "chars": 42227,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 49,
+   "survived": 49
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Dismiss The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to ",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to enable i",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.171|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 5062,
+   "chars": 5062,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.171|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 1,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 4957,
+   "chars": 4957,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 4,
+   "survived": 4
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.171|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 3,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 11234,
+   "chars": 11234,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to ",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to enable i",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.265|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     6,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     7,
+     8
+    ],
+    [
+     13,
+     29
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     29
+    ]
+   ],
+   "any": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 14304,
+   "chars": 14304,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "a285bfa88915b26b",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/search?query=Boston#map=11/42.3126/-70.9978",
+    "first": 2,
+    "last": 30,
+    "visits": 2,
+    "appeared": [
+     "[textbox Search] = 'national parks in New England'",
+     "national parks in New England",
+     "City",
+     "[link] Boston, Suffolk County, Massachusetts, United States",
+     "Hamlet",
+     "[link] Boston, Redding, Western Connecticut Planning Region, Connecticut, 06896, United States",
+     "Town",
+     "[link] Town of Boston, Erie County, New York, 14025, United States"
+    ],
+    "gone": [
+     "[textbox Search] = 'Boston'",
+     "Boston",
+     "Loading...",
+     "50 km",
+     "50 mi"
+    ],
+    "n_appeared": 14,
+    "n_gone": 5
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.265|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3403,
+   "chars": 3403,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.265|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 8,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 11307,
+   "chars": 11307,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.265|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 6,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6311,
+   "chars": 6311,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 4,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.27|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 5,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     3
+    ]
+   ],
+   "any": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 67691,
+   "chars": 67691,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.27|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 4,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     23
+    ],
+    [
+     25,
+     27
+    ]
+   ],
+   "b_l0": [
+    [
+     5,
+     9
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "b_l1": [
+    [
+     5,
+     9
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "b_l2": [
+    [
+     5,
+     9
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "c": [
+    [
+     1,
+     12
+    ],
+    [
+     24,
+     26
+    ]
+   ],
+   "any": [
+    [
+     1,
+     23
+    ],
+    [
+     24,
+     27
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 74429,
+   "chars": 74429,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 42,
+   "survived": 42
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "6ef69de78a7403c9",
+    "url": "https://wa-forum-xl-1.mcgill-nlp.org/f/Showerthoughts",
+    "first": 3,
+    "last": 24,
+    "visits": 6,
+    "appeared": [],
+    "gone": [
+     "[link] • Hot",
+     "•",
+     "[link] New",
+     "[link] Active",
+     "[link] Top",
+     "[link] Controversial",
+     "[link] Most commented"
+    ],
+    "n_appeared": 0,
+    "n_gone": 7
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.27|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     4,
+     29
+    ]
+   ],
+   "c": [
+    [
+     2,
+     6
+    ]
+   ],
+   "any": [
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 44015,
+   "chars": 44015,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.27|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     6
+    ],
+    [
+     12,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     3,
+     6
+    ],
+    [
+     12,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     3,
+     6
+    ],
+    [
+     12,
+     29
+    ]
+   ],
+   "c": [
+    [
+     4,
+     28
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 45160,
+   "chars": 45160,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.306|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 16,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     1
+    ]
+   ],
+   "any": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     11,
+     12
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 115957,
+   "chars": 90523,
+   "masked": 1,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 26,
+   "survived": 26
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.306|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 13,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     11
+    ]
+   ],
+   "any": [
+    [
+     1,
+     11
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 366388,
+   "chars": 85341,
+   "masked": 7,
+   "maskable": 9,
+   "overflow": false,
+   "must_keep": 19,
+   "survived": 19
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.306|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 12,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     6
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     2,
+     6
+    ],
+    [
+     8,
+     10
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 46024,
+   "chars": 46024,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 19,
+   "survived": 19
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.306|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 20,
+  "commit": 5,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     17
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [
+    [
+     4,
+     16
+    ]
+   ],
+   "c": [
+    [
+     0,
+     5
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   "any": [
+    [
+     0,
+     17
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 53642,
+   "chars": 53642,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "f89055cf36142a7c",
+    "url": "https://wa-gitlab-xl-2.mcgill-nlp.org/a11yproject/a11yproject.com/-/commits/main",
+    "first": 2,
+    "last": 20,
+    "visits": 3,
+    "appeared": [
+     "[searchbox Search by message] = '2022-08-01..2022-09-30'",
+     "2022-08-01..2022-09-30"
+    ],
+    "gone": [
+     "[heading] Search by author",
+     "Any Author",
+     "Byte Blaze",
+     "byteblaze",
+     "Roshan Jossy",
+     "Roshanjossey",
+     "The A11Y Project",
+     "a11yproject"
+    ],
+    "n_appeared": 2,
+    "n_gone": 8
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.327|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     8
+    ]
+   ],
+   "any": [
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22118,
+   "chars": 22118,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.327|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 5,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 32499,
+   "chars": 32499,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 8,
+   "survived": 8
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.327|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 6,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 31707,
+   "chars": 31707,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.327|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 10,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     4
+    ]
+   ],
+   "any": [
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 59952,
+   "chars": 59952,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 15,
+   "survived": 15
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.33|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     10
+    ],
+    [
+     15,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     5
+    ]
+   ],
+   "any": [
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     15,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 29278,
+   "chars": 29278,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 12,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.33|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 10,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "any": [
+    [
+     2,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 9826,
+   "chars": 9826,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 15,
+   "survived": 15
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.33|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3450,
+   "chars": 3450,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.33|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 5,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 5711,
+   "chars": 5711,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.344|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 5,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     3
+    ]
+   ],
+   "any": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 7066,
+   "chars": 7066,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.344|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 7350,
+   "chars": 7350,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.344|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 6,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 8985,
+   "chars": 8985,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.370|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3316,
+   "chars": 3316,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.370|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3316,
+   "chars": 3316,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.370|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3316,
+   "chars": 3316,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.370|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 4198,
+   "chars": 4198,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.380|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 4,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     14
+    ],
+    [
+     22,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [
+    [
+     5,
+     19
+    ]
+   ],
+   "c": [
+    [
+     15,
+     17
+    ],
+    [
+     19,
+     24
+    ]
+   ],
+   "any": [
+    [
+     4,
+     14
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     19,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 19742,
+   "chars": 19742,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 41,
+   "survived": 41
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "c91e043435c7adba",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/search?query=Carnegie%20Music%20Hall#map=19/40.44331/-79.95097",
+    "first": 2,
+    "last": 10,
+    "visits": 2,
+    "appeared": [
+     "[textbox Search] = 'bar near Carnegie Music Hall'",
+     "bar near Carnegie Music Hall"
+    ],
+    "gone": [
+     "[textbox Search] = 'Carnegie Music Hall'",
+     "Carnegie Music Hall"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   },
+   {
+    "kind": "page",
+    "page": "cb904279c0a9c749",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/search?query=Carnegie%20Music%20Hall#map=19/40.44331/-79.95097",
+    "first": 3,
+    "last": 11,
+    "visits": 2,
+    "appeared": [
+     "[textbox Search] = 'bar near Carnegie Music Hall'",
+     "bar near Carnegie Music Hall"
+    ],
+    "gone": [
+     "[textbox Search] = 'Carnegie Music Hall'",
+     "Carnegie Music Hall"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   },
+   {
+    "kind": "page",
+    "page": "1cc0847cebb8a58d",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/way/154257484",
+    "first": 5,
+    "last": 19,
+    "visits": 2,
+    "appeared": [
+     "[textbox Search] = 'bar'",
+     "bar"
+    ],
+    "gone": [
+     "[textbox Search] = 'bar near Carnegie Music Hall'",
+     "bar near Carnegie Music Hall"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   },
+   {
+    "kind": "page",
+    "page": "a5410e7a1c39880c",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/search?query=bar#map=19/42.09319/-73.94475",
+    "first": 20,
+    "last": 30,
+    "visits": 2,
+    "appeared": [
+     "[textbox Search] = 'bar near Carnegie Music Hall'",
+     "bar near Carnegie Music Hall",
+     "[link] Bar, Washington Avenue, Village of Saugerties, Town of Saugerties, Ulster County, New York, 12477, United States",
+     "[link] Bar, Doe Mountain Lane, Longswamp Township, Berks County, 18062, United States",
+     "[link] BAR, Sun Beau Court, Society Hill, Tinton Falls, Monmouth County, New Jersey, 07724, United States",
+     "[link] Bar, Coldspring Road, East Hanover Township, Lebanon County, United States",
+     "No results found"
+    ],
+    "gone": [
+     "[textbox Search] = 'bar'",
+     "bar"
+    ],
+    "n_appeared": 7,
+    "n_gone": 2
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.380|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 14,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   "any": [
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     11
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 13743,
+   "chars": 13743,
+   "masked": 0,
+   "maskable": 12,
+   "overflow": false,
+   "must_keep": 19,
+   "survived": 19
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.380|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 10,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     5,
+     8
+    ]
+   ],
+   "any": [
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 9406,
+   "chars": 9406,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 14,
+   "survived": 14
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.380|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 14,
+  "commit": 0,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     7,
+     10
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     5,
+     11
+    ]
+   ],
+   "any": [
+    [
+     5,
+     11
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 17011,
+   "chars": 17011,
+   "masked": 0,
+   "maskable": 9,
+   "overflow": false,
+   "must_keep": 22,
+   "survived": 22
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "b9e3a553f0a622c8",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/search?query=Carnegie%20Music%20Hall#map=6/42.884/-75.916",
+    "first": 5,
+    "last": 10,
+    "visits": 3,
+    "appeared": [
+     "100 km",
+     "100 mi"
+    ],
+    "gone": [
+     "300 km",
+     "200 mi",
+     "Zoom Out"
+    ],
+    "n_appeared": 2,
+    "n_gone": 3
+   },
+   {
+    "kind": "page",
+    "page": "d9edec775dbd125e",
+    "url": "https://wa-openstreetmap-xl-2.mcgill-nlp.org/search?query=Carnegie%20Music%20Hall#map=7/42.880/-78.662",
+    "first": 7,
+    "last": 13,
+    "visits": 3,
+    "appeared": [
+     "[textbox Search] = 'bars near Carnegie Music Hall'",
+     "bars near Carnegie Music Hall",
+     "Map Notes",
+     "Map Data",
+     "Public GPS Traces",
+     "50 km",
+     "50 mi"
+    ],
+    "gone": [
+     "[textbox Search] = 'Carnegie Music Hall'",
+     "Carnegie Music Hall",
+     "100 km",
+     "100 mi"
+    ],
+    "n_appeared": 7,
+    "n_gone": 4
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.416|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 13,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     7
+    ]
+   ],
+   "any": [
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 62510,
+   "chars": 62510,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 40,
+   "survived": 40
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.416|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     12,
+     20
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     28
+    ]
+   ],
+   "any": [
+    [
+     3,
+     28
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 28963,
+   "chars": 28963,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.416|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 4,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     5
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     10
+    ]
+   ],
+   "any": [
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 45962,
+   "chars": 45962,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 41,
+   "survived": 41
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.416|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 22,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     4
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     4
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     14
+    ],
+    [
+     15,
+     20
+    ]
+   ],
+   "any": [
+    [
+     0,
+     4
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     15,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 72543,
+   "chars": 72543,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 58,
+   "survived": 58
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.427|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3459,
+   "chars": 3459,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.427|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 2,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 2964,
+   "chars": 2964,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 5,
+   "survived": 5
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.427|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 3,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 3964,
+   "chars": 3964,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 6,
+   "survived": 6
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.427|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 8,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     6
+    ]
+   ],
+   "any": [
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 7921,
+   "chars": 7921,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 13,
+   "survived": 13
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.430|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 17,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     15
+    ]
+   ],
+   "any": [
+    [
+     2,
+     15
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 11978,
+   "chars": 11978,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 21,
+   "survived": 21
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.430|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 22,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     14
+    ],
+    [
+     15,
+     20
+    ]
+   ],
+   "any": [
+    [
+     2,
+     14
+    ],
+    [
+     15,
+     20
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 20494,
+   "chars": 20494,
+   "masked": 0,
+   "maskable": 20,
+   "overflow": false,
+   "must_keep": 27,
+   "survived": 27
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.430|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     5,
+     7
+    ],
+    [
+     11,
+     15
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     29
+    ]
+   ],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 14288,
+   "chars": 14288,
+   "masked": 0,
+   "maskable": 12,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.430|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 24,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     4
+    ],
+    [
+     10,
+     12
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     4
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     5
+    ],
+    [
+     9,
+     22
+    ]
+   ],
+   "any": [
+    [
+     2,
+     5
+    ],
+    [
+     9,
+     22
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 15057,
+   "chars": 15057,
+   "masked": 0,
+   "maskable": 12,
+   "overflow": false,
+   "must_keep": 31,
+   "survived": 31
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.578|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 6,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     5,
+     19
+    ]
+   ],
+   "b_l1": [
+    [
+     5,
+     19
+    ]
+   ],
+   "b_l2": [
+    [
+     5,
+     19
+    ]
+   ],
+   "c": [
+    [
+     1,
+     22
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 30171,
+   "chars": 30171,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 47,
+   "survived": 47
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to ",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to enable i",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Dismiss On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.578|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 7,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     15,
+     27
+    ]
+   ],
+   "b_l0": [
+    [
+     22,
+     25
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     29
+    ]
+   ],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 54411,
+   "chars": 54411,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 49,
+   "survived": 49
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to ",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to enable i",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Dismiss On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 10,
+    "text": "Please add members to invite",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 10,
+    "text": "Select members or type email addresses",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.578|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 28,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     5,
+     29
+    ]
+   ],
+   "c": [
+    [
+     1,
+     7
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 46147,
+   "chars": 46147,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 71,
+   "survived": 71
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to ",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to enable i",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Dismiss On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "This project has no active access tokens.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.578|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 4,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     20,
+     22
+    ]
+   ],
+   "b_l1": [
+    [
+     20,
+     22
+    ]
+   ],
+   "b_l2": [
+    [
+     20,
+     22
+    ]
+   ],
+   "c": [
+    [
+     1,
+     6
+    ],
+    [
+     15,
+     27
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 30681,
+   "chars": 30681,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 46,
+   "survived": 46
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to ",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "The Auto DevOps pipeline has been enabled and will be used if no alternative CI configuration file is found. Container registry is not enabled on this GitLab instance. Ask an administrator to enable i",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 1,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Dismiss On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "On the left sidebar, select Settings > Merge requests to view them.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.583|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 10,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 12007,
+   "chars": 12007,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 15,
+   "survived": 15
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.583|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     3
+    ]
+   ],
+   "any": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 10650,
+   "chars": 10650,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 12,
+   "survived": 12
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.583|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 8,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 10973,
+   "chars": 10973,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 12,
+   "survived": 12
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.583|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 19,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     11,
+     13
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     5
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     21
+    ]
+   ],
+   "any": [
+    [
+     4,
+     5
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23856,
+   "chars": 23856,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 55,
+   "survived": 55
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 17,
+    "text": "The changes have been saved. Dismiss Dismiss",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.586|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 25,
+  "commit": 2,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     10
+    ],
+    [
+     14,
+     23
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     11
+    ]
+   ],
+   "any": [
+    [
+     3,
+     11
+    ],
+    [
+     14,
+     23
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 68685,
+   "chars": 68685,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "a75600cb91b877be",
+    "url": "https://wa-shopping-xl-2.mcgill-nlp.org/jiffy-corn-muffin-cornbread-mix-40-ounce-box.html",
+    "first": 3,
+    "last": 25,
+    "visits": 2,
+    "appeared": [
+     "You submitted your review for moderation."
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 12,
+    "text": "This is a required field.",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 14,
+    "text": "You submitted your review for moderation.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.586|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 12,
+  "commit": 1,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     8,
+     9
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     10
+    ]
+   ],
+   "any": [
+    [
+     4,
+     10
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 76997,
+   "chars": 76997,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 21,
+   "survived": 21
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "5d38d22ae7da8533",
+    "url": "https://wa-shopping-xl-1.mcgill-nlp.org/jiffy-corn-muffin-cornbread-mix-40-ounce-box.html",
+    "first": 3,
+    "last": 9,
+    "visits": 2,
+    "appeared": [
+     "You submitted your review for moderation."
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   },
+   {
+    "kind": "page",
+    "page": "096efd2d512fa26d",
+    "url": "https://wa-shopping-xl-1.mcgill-nlp.org/jiffy-corn-muffin-cornbread-mix-40-ounce-box.html",
+    "first": 8,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "You submitted your review for moderation.",
+     "[radio Rating 1 star] checked",
+     "[textbox Nickname*] = 'Emma'",
+     "Emma"
+    ],
+    "gone": [
+     "[radio Rating 3 stars] checked",
+     "[textbox Nickname*] = 'ShoppingEmma'",
+     "ShoppingEmma",
+     "[textbox Summary*] = 'Great cornbread mix for quick meals'",
+     "Great cornbread mix for quick meals",
+     "[textbox Review*] = \"This Jiffy Corn Muffin Mix is a staple in my pantry. It makes delicious cornbread that is slightly sweet and has a great texture. The 40 ounce box is convenient and lasts a long time. It's very easy to prepare - just add milk and egg. Perfect side for chili or soups!\"",
+     "This Jiffy Corn Muffin Mix is a staple in my pantry. It makes delicious cornbread that is slightly sweet and has a great texture. The 40 ounce box is convenient and lasts a long time. It's very easy to prepare - just add milk and egg. Perfect side for chili or soups!"
+    ],
+    "n_appeared": 4,
+    "n_gone": 7
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 9,
+    "text": "You submitted your review for moderation.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.586|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     8
+    ]
+   ],
+   "any": [
+    [
+     3,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 18012,
+   "chars": 18012,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.586|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 2,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     12,
+     13
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     18
+    ]
+   ],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 99958,
+   "chars": 92640,
+   "masked": 1,
+   "maskable": 9,
+   "overflow": false,
+   "must_keep": 42,
+   "survived": 42
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "a75600cb91b877be",
+    "url": "https://wa-shopping-xl-2.mcgill-nlp.org/jiffy-corn-muffin-cornbread-mix-40-ounce-box.html",
+    "first": 4,
+    "last": 13,
+    "visits": 2,
+    "appeared": [
+     "You submitted your review for moderation."
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   },
+   {
+    "kind": "page",
+    "page": "5f8eb85793a03a20",
+    "url": "https://wa-shopping-xl-2.mcgill-nlp.org/jiffy-corn-muffin-cornbread-mix-40-ounce-box.html",
+    "first": 12,
+    "last": 30,
+    "visits": 2,
+    "appeared": [
+     "You submitted your review for moderation."
+    ],
+    "gone": [
+     "[textbox Summary*] = 'Great product",
+     "Great product, easy to use",
+     "[textbox Review*] = 'I recently purchased Jiffy Corn Muffin Cornbread Mix and I am very satisfied with the product. It is easy to use and the results are delicious.'",
+     "I recently purchased Jiffy Corn Muffin Cornbread Mix and I am very satisfied with the product. It is easy to use and the results are delicious.",
+     "This is a required field."
+    ],
+    "n_appeared": 1,
+    "n_gone": 5
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 11,
+    "text": "This is a required field.",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 13,
+    "text": "You submitted your review for moderation.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.604|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 5,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     2
+    ]
+   ],
+   "any": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 15147,
+   "chars": 15147,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.604|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 6,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 9817,
+   "chars": 9817,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.604|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 6,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6444,
+   "chars": 6444,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.604|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 3,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     6,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     6,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     5,
+     29
+    ]
+   ],
+   "c": [
+    [
+     6,
+     7
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 19237,
+   "chars": 19237,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 40,
+   "survived": 40
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "f316e81a4a42e324",
+    "url": "https://wa-forum-xl-2.mcgill-nlp.org/submit/technology",
+    "first": 4,
+    "last": 29,
+    "visits": 4,
+    "appeared": [],
+    "gone": [
+     "[textbox Title This field is required.] = 'SOTA web navigation agent repo'",
+     "SOTA web navigation agent repo"
+    ],
+    "n_appeared": 0,
+    "n_gone": 2
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.629|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 29,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     22
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     1
+    ]
+   ],
+   "any": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     22
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 30523,
+   "chars": 30523,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.629|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6865,
+   "chars": 6865,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.629|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6616,
+   "chars": 6616,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.629|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 15,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     10
+    ],
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     2,
+     10
+    ],
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 10929,
+   "chars": 10929,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.666|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 6,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     26
+    ]
+   ],
+   "b_l0": [
+    [
+     12,
+     13
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     7,
+     17
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "any": [
+    [
+     7,
+     26
+    ],
+    [
+     27,
+     28
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 46116,
+   "chars": 46116,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 44,
+   "survived": 44
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.666|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 24,
+  "commit": 15,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     22
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     1,
+     22
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 63513,
+   "chars": 63513,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 49,
+   "survived": 49
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "86a083471b575358",
+    "url": "https://wa-gitlab-xl-1.mcgill-nlp.org/primer/design/-/merge_requests/new?merge_request%5Bsource_project_id%5D=180&merge_request%5Bsource_branch%5D=dialog-component&merge_request%5Btarget_project_id%5D=180&merge_request%5Btarget_branch%5D=dialog",
+    "first": 12,
+    "last": 24,
+    "visits": 2,
+    "appeared": [
+     "[link] Unassigned",
+     "[link] Byte Blaze @byteblaze",
+     "Byte Blaze",
+     "@byteblaze",
+     "[link] Primer @primer",
+     "Primer",
+     "@primer"
+    ],
+    "gone": [
+     "[searchbox Search users] = 'Carol'",
+     "Carol",
+     "No matching results"
+    ],
+    "n_appeared": 7,
+    "n_gone": 3
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "You must select source and target branch",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 13,
+    "text": "Dismiss Every new Google Cloud Platform (GCP) account receives $300 in credit upon sign up . In partnership with Google, GitLab is able to offer an additional $200 for both new and existing GCP accoun",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 13,
+    "text": "Every new Google Cloud Platform (GCP) account receives $300 in credit upon sign up . In partnership with Google, GitLab is able to offer an additional $200 for both new and existing GCP accounts to ge",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.666|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 8,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     13,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     14,
+     17
+    ],
+    [
+     21,
+     27
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     12,
+     29
+    ]
+   ],
+   "any": [
+    [
+     12,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 58948,
+   "chars": 58948,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 46,
+   "survived": 46
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "7deacf2e4f03a800",
+    "url": "https://wa-gitlab-xl-1.mcgill-nlp.org/primer/design/-/merge_requests/453",
+    "first": 19,
+    "last": 30,
+    "visits": 2,
+    "appeared": [
+     "[searchbox Search users] = 'Carol'",
+     "Carol",
+     "No matching results"
+    ],
+    "gone": [
+     "[link] Unassigned",
+     "[link] Byte Blaze @byteblaze",
+     "Byte Blaze",
+     "@byteblaze",
+     "[link] Primer @primer",
+     "Primer",
+     "@primer"
+    ],
+    "n_appeared": 3,
+    "n_gone": 7
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.666|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 30,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     0,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     0,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23689,
+   "chars": 23689,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 66,
+   "survived": 66
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Dismiss You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   },
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "You can't push or pull repositories using SSH until you add an SSH key to your profile. Add SSH key Don't show again",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.690|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 10,
+  "commit": 4,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     8
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     7
+    ]
+   ],
+   "any": [
+    [
+     2,
+     8
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 14880,
+   "chars": 14880,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 21,
+   "survived": 21
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 3,
+    "text": "Thanks for contacting us with your comments and questions. We'll respond to you very soon.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 4,
+    "text": "This is a required field.",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.690|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 4,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 9814,
+   "chars": 9814,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 9,
+   "survived": 9
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 3,
+    "text": "Thanks for contacting us with your comments and questions. We'll respond to you very soon.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.690|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 5,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     3
+    ]
+   ],
+   "any": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 10497,
+   "chars": 10497,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 13,
+   "survived": 13
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 3,
+    "text": "Thanks for contacting us with your comments and questions. We'll respond to you very soon.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 4,
+    "text": "This is a required field.",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.690|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 23,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     17,
+     28
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     7
+    ]
+   ],
+   "any": [
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 19251,
+   "chars": 19251,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 48,
+   "survived": 48
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 3,
+    "text": "Thanks for contacting us with your comments and questions. We'll respond to you very soon.",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 6,
+    "text": "This is a required field.",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.740|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 10,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 12073,
+   "chars": 12073,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 14,
+   "survived": 14
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 2,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.740|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6308,
+   "chars": 6308,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.740|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 4,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 6332,
+   "chars": 6332,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 7,
+   "survived": 7
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.740|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 6,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 7377,
+   "chars": 7377,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 6,
+    "text": "Loading...",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "webarena|webarena.778|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     5
+    ],
+    [
+     7,
+     29
+    ]
+   ],
+   "any": [
+    [
+     1,
+     5
+    ],
+    [
+     7,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 74559,
+   "chars": 74559,
+   "masked": 0,
+   "maskable": 28,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.778|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     5,
+     29
+    ]
+   ],
+   "any": [
+    [
+     5,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 125701,
+   "chars": 92868,
+   "masked": 12,
+   "maskable": 28,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.778|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     4
+    ],
+    [
+     6,
+     29
+    ]
+   ],
+   "any": [
+    [
+     1,
+     4
+    ],
+    [
+     6,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 155643,
+   "chars": 94793,
+   "masked": 10,
+   "maskable": 27,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "92f34df7c31c4b5e",
+    "url": "https://wa-shopping-admin-xl-1.mcgill-nlp.org/admin/catalog/product/",
+    "first": 2,
+    "last": 5,
+    "visits": 2,
+    "appeared": [
+     "Sahara",
+     "[textbox Search by keyword] = 'Sahara'",
+     "7",
+     "1847",
+     "Sahara Leggings",
+     "Configurable Product",
+     "Bottom",
+     "WP05"
+    ],
+    "gone": [
+     "378 brown Aero daily fitness tee",
+     "[textbox Search by keyword] = '378 brown Aero daily fitness tee'",
+     "0"
+    ],
+    "n_appeared": 46,
+    "n_gone": 3
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "webarena|webarena.778|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     18,
+     23
+    ]
+   ],
+   "any": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     18,
+     23
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 79611,
+   "chars": 79611,
+   "masked": 0,
+   "maskable": 30,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.create-user|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 12,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 30934,
+   "chars": 30934,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 18,
+   "survived": 18
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "d6ca33c310f91314",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_user.do",
+    "first": 1,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "Primary email device created for Jake-Rhonda Wilson-Owen",
+     "Info Message",
+     "info: To set up the User's password, save the record and then click Set Password."
+    ],
+    "gone": [
+     "[textbox Mandatory - must be populated before Submit User ID] = '2047920034903193387'",
+     "2047920034903193387"
+    ],
+    "n_appeared": 3,
+    "n_gone": 2
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Info Message To set up the User's password, save the record and then click Set Password.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.create-user|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 12,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     9,
+     10
+    ]
+   ],
+   "any": [
+    [
+     9,
+     10
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 31063,
+   "chars": 31063,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 19,
+   "survived": 19
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "94c0bd43a8a1a39d",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_user.do",
+    "first": 1,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "Primary email device created for Amy-John Smith-Anderson",
+     "Info Message",
+     "info: To set up the User's password, save the record and then click Set Password."
+    ],
+    "gone": [
+     "[textbox Mandatory - must be populated before Submit User ID] = '6677184582102810752'",
+     "6677184582102810752"
+    ],
+    "n_appeared": 3,
+    "n_gone": 2
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Info Message To set up the User's password, save the record and then click Set Password.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.create-user|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 12,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 31389,
+   "chars": 31389,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 18,
+   "survived": 18
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "c63c5fc0ac70101f",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_user.do",
+    "first": 1,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "Primary email device created for Christopher-Michael Brown-Smith",
+     "Info Message",
+     "info: To set up the User's password, save the record and then click Set Password."
+    ],
+    "gone": [
+     "[textbox Mandatory - must be populated before Submit User ID] = '4279846482020066665'",
+     "4279846482020066665"
+    ],
+    "n_appeared": 3,
+    "n_gone": 2
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Info Message To set up the User's password, save the record and then click Set Password.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.create-user|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 17,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     7,
+     8
+    ],
+    [
+     11,
+     14
+    ]
+   ],
+   "any": [
+    [
+     7,
+     8
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 37344,
+   "chars": 37344,
+   "masked": 0,
+   "maskable": 12,
+   "overflow": false,
+   "must_keep": 25,
+   "survived": 25
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "a2c55c07c1957053",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_user.do",
+    "first": 1,
+    "last": 17,
+    "visits": 2,
+    "appeared": [
+     "Primary email device created for Deborah-Thomas Garcia-Reed",
+     "Info Message",
+     "info: To set up the User's password, save the record and then click Set Password."
+    ],
+    "gone": [
+     "[textbox Mandatory - must be populated before Submit User ID] = '2223626729967751059'",
+     "2223626729967751059"
+    ],
+    "n_appeared": 3,
+    "n_gone": 2
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 0,
+    "text": "Info Message To set up the User's password, save the record and then click Set Password.",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22731,
+   "chars": 22731,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 8,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     14,
+     21
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     26,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     14,
+     25
+    ]
+   ],
+   "b_l2": [
+    [
+     12,
+     20
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     8,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 50990,
+   "chars": 50990,
+   "masked": 0,
+   "maskable": 9,
+   "overflow": false,
+   "must_keep": 45,
+   "survived": 45
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "9b30f311653b2670",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/report_home.do%3Fjvar_selected_tab%3DmyReports",
+    "first": 4,
+    "last": 20,
+    "visits": 3,
+    "appeared": [
+     "[combobox Search] = '#CAT018157808'",
+     "#CAT018157808"
+    ],
+    "gone": [],
+    "n_appeared": 2,
+    "n_gone": 0
+   },
+   {
+    "kind": "page",
+    "page": "45f44d3f5a37727b",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_report_template.do%3Fjvar_report_id%3D592372ab83331210324e7fc6feaad35f",
+    "first": 8,
+    "last": 25,
+    "visits": 6,
+    "appeared": [],
+    "gone": [
+     "[button] Catalog Administration",
+     "[link] Request Reports",
+     "Request",
+     "[button] Edit Module Request Reports",
+     "[button] Add Request Reports to favorites",
+     "Reports"
+    ],
+    "n_appeared": 0,
+    "n_gone": 6
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     5
+    ],
+    [
+     19,
+     29
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23412,
+   "chars": 23412,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 11512,
+   "chars": 11512,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-standard-laptop-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 3,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     12,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     14,
+     25
+    ]
+   ],
+   "any": [
+    [
+     12,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 68216,
+   "chars": 68216,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 40,
+   "survived": 40
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-standard-laptop-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 9,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     13,
+     15
+    ],
+    [
+     20,
+     23
+    ]
+   ],
+   "b_l1": [
+    [
+     16,
+     28
+    ]
+   ],
+   "b_l2": [
+    [
+     16,
+     26
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     3,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 61191,
+   "chars": 61191,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 46,
+   "survived": 46
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "6cdd254cd090361d",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_report_template.do%3Fjvar_report_id%3Da9d43e6f83331210324e7fc6feaad37d",
+    "first": 9,
+    "last": 27,
+    "visits": 3,
+    "appeared": [
+     "Catalog with hashtag #CAT034564720",
+     "Bar chart with 4 bars.",
+     "The chart has 1 X axis displaying .",
+     "The chart has 1 Y axis displaying",
+     ". Range: 0 to 6."
+    ],
+    "gone": [
+     "Loading report..."
+    ],
+    "n_appeared": 5,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "c7abdf97956b348d",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_report_template.do%3Fjvar_report_id%3Da9d43e6f83331210324e7fc6feaad37d",
+    "first": 16,
+    "last": 30,
+    "visits": 3,
+    "appeared": [],
+    "gone": [
+     "[button] Catalog Administration",
+     "[link] Request Reports",
+     "Request",
+     "[button] Edit Module Request Reports",
+     "[button] Add Request Reports to favorites",
+     "Reports"
+    ],
+    "n_appeared": 0,
+    "n_gone": 6
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-standard-laptop-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     10,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     10,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 61415,
+   "chars": 61415,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-catalog-and-max-order-standard-laptop-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     15
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 11530,
+   "chars": 11530,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-request-galaxy-note20-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23444,
+   "chars": 23444,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-request-galaxy-note20-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     6,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     6,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     5,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 28024,
+   "chars": 28024,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-request-galaxy-note20-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     5
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 21684,
+   "chars": 21684,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "98224cf863b81bb2",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/cmdb_ci_business_app_list.do%3Fsysparm_userpref_module%3D11133b75870003005f9f578c87cb0bfe%26sysparm_view%3Dbusiness_application_readonly",
+    "first": 2,
+    "last": 30,
+    "visits": 15,
+    "appeared": [
+     "Unfiltered Business Applications list showing 0 records"
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.dashboard-retrieve-incident-and-max-request-galaxy-note20-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 18,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     4,
+     9
+    ],
+    [
+     11,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     4,
+     9
+    ],
+    [
+     11,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     11
+    ],
+    [
+     23,
+     28
+    ]
+   ],
+   "any": [
+    [
+     1,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22839,
+   "chars": 22839,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 53,
+   "survived": 53
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 16,
+  "across": 3,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     16,
+     25
+    ]
+   ],
+   "b_l2": [
+    [
+     4,
+     8
+    ]
+   ],
+   "c": [
+    [
+     12,
+     27
+    ]
+   ],
+   "any": [
+    [
+     12,
+     27
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 154846,
+   "chars": 95136,
+   "masked": 10,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 55,
+   "survived": 55
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "6ffa29b9039d3861",
+    "url": "https://dev275972.service-now.com/now/nav/ui/home",
+    "first": 2,
+    "last": 8,
+    "visits": 2,
+    "appeared": [
+     "Showing 1 results in 1 sections",
+     "RECENTLY SEARCHED",
+     "Self-Service"
+    ],
+    "gone": [],
+    "n_appeared": 3,
+    "n_gone": 0
+   },
+   {
+    "kind": "page",
+    "page": "85312f0571a4c574",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sc_req_item_list.do%3Fsysparm_query%3Dactive%253Dtrue%26sysparm_first_row%3D1%26sysparm_view%3Dess",
+    "first": 15,
+    "last": 29,
+    "visits": 4,
+    "appeared": [
+     "New sort order condition added, 1 of 1",
+     "New sort order condition added, 2 of 2",
+     "New AND condition added, 2 of 2",
+     "[heading] Order results by the following fields",
+     "[combobox Operator For Condition 3: Active a to z] = 'a to z'",
+     "[button] Remove condition 3: Active a to z",
+     "'Delete'",
+     "[button] Remove condition 4: Active a to z"
+    ],
+    "gone": [
+     "Add AND condition"
+    ],
+    "n_appeared": 9,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "6f3a8b647c3be2da",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sc_req_item_list.do%3Fsysparm_query%3Dactive%253Dtrue%26sysparm_first_row%3D1%26sysparm_view%3Dess",
+    "first": 16,
+    "last": 25,
+    "visits": 3,
+    "appeared": [
+     "New sort order condition added, 1 of 1",
+     "New sort order condition added, 2 of 2",
+     "New AND condition added, 2 of 2",
+     "[heading] Order results by the following fields",
+     "[combobox Operator For Condition 3: Active a to z] = 'a to z'",
+     "[button] Remove condition 3: Active a to z",
+     "'Delete'",
+     "[button] Remove condition 4: Active a to z"
+    ],
+    "gone": [],
+    "n_appeared": 8,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 16,
+    "text": "84 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 23,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     6,
+     7
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [
+    [
+     15,
+     19
+    ]
+   ],
+   "c": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "any": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     7
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 70867,
+   "chars": 70867,
+   "masked": 0,
+   "maskable": 15,
+   "overflow": false,
+   "must_keep": 31,
+   "survived": 31
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 10,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     24,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     14,
+     17
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     7,
+     28
+    ]
+   ],
+   "c": [
+    [
+     11,
+     14
+    ],
+    [
+     17,
+     21
+    ]
+   ],
+   "any": [
+    [
+     8,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 122575,
+   "chars": 93572,
+   "masked": 5,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 52,
+   "survived": 52
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "b2b80b87f8975af9",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sc_req_item_list.do%3Fsysparm_query%3Dactive%253Dtrue%26sysparm_first_row%3D1%26sysparm_view%3Dess",
+    "first": 13,
+    "last": 23,
+    "visits": 4,
+    "appeared": [
+     "[searchbox Search] = 'Michele-Scott Villa-Washington'",
+     "Michele-Scott Villa-Washington"
+    ],
+    "gone": [
+     "Add AND condition"
+    ],
+    "n_appeared": 2,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "cf766c026ced3fe5",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sc_req_item_list.do%3Fsysparm_query%3Dactive%253Dtrue%26sysparm_first_row%3D1%26sysparm_view%3Dess",
+    "first": 14,
+    "last": 17,
+    "visits": 2,
+    "appeared": [
+     "1 result(s) available, use up and down arrow keys to navigate and enter to select",
+     "[combobox Choose option] = 'Requested for'",
+     "Requested for"
+    ],
+    "gone": [
+     "84 result(s) available, use up and down arrow keys to navigate and enter to select"
+    ],
+    "n_appeared": 3,
+    "n_gone": 1
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 14,
+    "text": "84 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 17,
+    "text": "1 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-requested-items-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 7,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     10,
+     26
+    ]
+   ],
+   "b_l0": [
+    [
+     12,
+     18
+    ]
+   ],
+   "b_l1": [
+    [
+     12,
+     18
+    ]
+   ],
+   "b_l2": [
+    [
+     19,
+     25
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     10,
+     26
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 73820,
+   "chars": 73820,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 43,
+   "survived": 43
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "55fa27a9b0e678d3",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sc_req_item_list.do%3Fsysparm_userpref_module%3D8e696c8cc611227801b1fd9cc4d6fa12%26sysparm_view%3Dess%26sysparm_query%3Drequest.requested_for%253Djavascript%253Ags.getUserID%2528%2529%255Eactive%253Dtrue%255EEQ",
+    "first": 8,
+    "last": 26,
+    "visits": 3,
+    "appeared": [],
+    "gone": [
+     "Filtered Requested Items list showing 0 records",
+     "[searchbox Search] = 'Requested for=Christina-Phillip Garcia-Stewart'",
+     "Requested for=Christina-Phillip Garcia-Stewart"
+    ],
+    "n_appeared": 0,
+    "n_gone": 3
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 8,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     5
+    ]
+   ],
+   "any": [
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 40241,
+   "chars": 40241,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 14,
+   "survived": 14
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 6,
+  "across": 3,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     11,
+     19
+    ],
+    [
+     23,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     28,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     8
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     23,
+     29
+    ]
+   ],
+   "any": [
+    [
+     3,
+     8
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     23,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 90640,
+   "chars": 90640,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 50,
+   "survived": 50
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "f3ff8475a6547468",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 4,
+    "last": 10,
+    "visits": 2,
+    "appeared": [
+     "[combobox Operator For Condition 1: Short description starts with #7b514110-b] = 'starts with'",
+     "[textbox Short description] = '#7b514110-b'",
+     "#7b514110-b",
+     "[button] Add AND Condition To Condition 1: Short description starts with #7b514110-b",
+     "[button] Add OR Condition To Condition 1: Short description starts with #7b514110-b",
+     "[button] Remove condition 1: Short description starts with #7b514110-b",
+     "'Delete'",
+     "Input value"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --",
+     "Show / hide filter"
+    ],
+    "n_appeared": 8,
+    "n_gone": 4
+   },
+   {
+    "kind": "page",
+    "page": "708e1c998a01fc6e",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_query%3Dshort_descriptionSTARTSWITH%25237b514110-b%26sysparm_first_row%3D1%26sysparm_view%3D",
+    "first": 13,
+    "last": 21,
+    "visits": 2,
+    "appeared": [
+     "Filtered Expense Lines list showing 0 records",
+     "[searchbox Search] = '#7b514110'",
+     "#7b514110"
+    ],
+    "gone": [],
+    "n_appeared": 3,
+    "n_gone": 0
+   },
+   {
+    "kind": "page",
+    "page": "4e4101dfa980faa5",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_query%3Dshort_descriptionSTARTSWITH%25237b514110-b%255EGOTOnumber%253E%253D%25237b514110%26sysparm_first_row%3D1%26sysparm_view%3D",
+    "first": 28,
+    "last": 30,
+    "visits": 2,
+    "appeared": [
+     "Show / hide filter"
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "37 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 3,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     8,
+     12
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "any": [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     12
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 73468,
+   "chars": 73468,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 43,
+   "survived": 43
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "efb707ef5be8f5a5",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 5,
+    "last": 30,
+    "visits": 3,
+    "appeared": [
+     "No matches found"
+    ],
+    "gone": [
+     "Add AND condition"
+    ],
+    "n_appeared": 1,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "a5f059603970d770",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 8,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "No matches found",
+     "[combobox Choose option] = '#0d71aa27-2'",
+     "#0d71aa27-2"
+    ],
+    "gone": [
+     "37 result(s) available, use up and down arrow keys to navigate and enter to select"
+    ],
+    "n_appeared": 3,
+    "n_gone": 1
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 6,
+    "text": "37 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 12,
+    "text": "No matches found",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     28
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     28
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     28
+    ]
+   ],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     1,
+     28
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 16218,
+   "chars": 16218,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-trivial-expenses-find-total-return-and-select-investments-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 3,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [
+    [
+     7,
+     10
+    ]
+   ],
+   "c": [],
+   "any": [
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 95488,
+   "chars": 81370,
+   "masked": 1,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-trivial-expenses-find-total-return-and-select-investments-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 14,
+  "commit": 3,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     10,
+     12
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     12
+    ]
+   ],
+   "any": [
+    [
+     6,
+     12
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 74888,
+   "chars": 74888,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 25,
+   "survived": 25
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "a91fd857b8293ec0",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 5,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "[combobox Operator For Condition 1: Short description starts with #26174974-2] = 'starts with'",
+     "[textbox Short description] = '#26174974-2'",
+     "#26174974-2",
+     "[button] Add AND Condition To Condition 1: Short description starts with #26174974-2",
+     "[button] Add OR Condition To Condition 1: Short description starts with #26174974-2",
+     "[button] Remove condition 1: Short description starts with #26174974-2",
+     "'Delete'"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --"
+    ],
+    "n_appeared": 7,
+    "n_gone": 3
+   },
+   {
+    "kind": "page",
+    "page": "dfcae82f411d31ce",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 10,
+    "last": 14,
+    "visits": 2,
+    "appeared": [
+     "[combobox Operator For Condition 1: Short description starts with #26174974-2] = 'starts with'",
+     "[textbox Short description] = '#26174974-2'",
+     "#26174974-2",
+     "[button] Add AND Condition To Condition 1: Short description starts with #26174974-2",
+     "[button] Add OR Condition To Condition 1: Short description starts with #26174974-2",
+     "[button] Remove condition 1: Short description starts with #26174974-2",
+     "37 result(s) available, use up and down arrow keys to navigate and enter to select"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: Short description starts with] = 'starts with'",
+     "[button] Add AND Condition To Condition 1: Short description starts with",
+     "[button] Add OR Condition To Condition 1: Short description starts with",
+     "[button] Remove condition 1: Short description starts with"
+    ],
+    "n_appeared": 7,
+    "n_gone": 4
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "37 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-trivial-expenses-find-total-return-and-select-investments-medium-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 3,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     5,
+     11
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     12,
+     17
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     8
+    ],
+    [
+     10,
+     17
+    ]
+   ],
+   "any": [
+    [
+     4,
+     17
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 84013,
+   "chars": 84013,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 43,
+   "survived": 43
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "43884e0e57eda479",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 4,
+    "last": 30,
+    "visits": 3,
+    "appeared": [
+     "New AND condition added, 2 of 2",
+     "[heading] All of these conditions must be met",
+     "[combobox Operator For Condition 1: Asset contains #10de281c-3] = 'contains'",
+     "[combobox Asset] = '#10de281c-3'",
+     "#10de281c-3",
+     "[button] Lookup using list",
+     "[button] Add AND Condition To Condition 1: Asset contains #10de281c-3",
+     "[button] Add OR Condition To Condition 1: Asset contains #10de281c-3"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "Show / hide filter"
+    ],
+    "n_appeared": 12,
+    "n_gone": 2
+   },
+   {
+    "kind": "page",
+    "page": "3801a4b58926ae15",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 12,
+    "last": 17,
+    "visits": 2,
+    "appeared": [
+     "New AND condition added, 2 of 2",
+     "[heading] All of these conditions must be met",
+     "[combobox Operator For Condition 2: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --",
+     "[button] Remove condition 2: -- choose field -- -- oper --",
+     "'Delete'"
+    ],
+    "gone": [],
+    "n_appeared": 7,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "37 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.filter-trivial-expenses-find-total-return-and-select-investments-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 2,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     9,
+     10
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     9
+    ]
+   ],
+   "any": [
+    [
+     6,
+     10
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 77980,
+   "chars": 77980,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 41,
+   "survived": 41
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "0c5822069415ec77",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 7,
+    "last": 10,
+    "visits": 2,
+    "appeared": [
+     "No matches found",
+     "Choose option",
+     "Run filter"
+    ],
+    "gone": [
+     "Show / hide filter"
+    ],
+    "n_appeared": 3,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "190b533470aa8ad7",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/fm_expense_line_list.do%3Fsysparm_userpref_module%3D267b4d52c0a8d40100e1e57daf425aa4",
+    "first": 9,
+    "last": 30,
+    "visits": 2,
+    "appeared": [
+     "[combobox Choose option] = '#4598861c-f#4598861c-f#4598861c-f#4598861c-f'",
+     "#4598861c-f#4598861c-f#4598861c-f#4598861c-f"
+    ],
+    "gone": [
+     "[combobox Choose option] = 'Short description#4598861c-f'",
+     "Short description#4598861c-f"
+    ],
+    "n_appeared": 2,
+    "n_gone": 2
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 8,
+    "text": "1 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 9,
+    "text": "No matches found",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     5,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 39377,
+   "chars": 39377,
+   "masked": 0,
+   "maskable": 3,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 22,
+  "commit": 8,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [
+    [
+     10,
+     11
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     5
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   "any": [
+    [
+     2,
+     5
+    ],
+    [
+     9,
+     11
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 154155,
+   "chars": 93079,
+   "masked": 7,
+   "maskable": 9,
+   "overflow": false,
+   "must_keep": 39,
+   "survived": 39
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "c0da916c0611a4b9",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/alm_hardware_list.do%3Fsysparm_userpref_module%3Dbfd7b20c37f3100044e0bfc8bcbe5d49",
+    "first": 9,
+    "last": 11,
+    "visits": 2,
+    "appeared": [
+     "[combobox Operator For Condition 1: Disposal reason starts with] = 'starts with'",
+     "[button] Add AND Condition To Condition 1: Disposal reason starts with",
+     "[button] Add OR Condition To Condition 1: Disposal reason starts with",
+     "[button] Remove condition 1: Disposal reason starts with",
+     "'Delete'"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --"
+    ],
+    "n_appeared": 5,
+    "n_gone": 3
+   },
+   {
+    "kind": "page",
+    "page": "34224d38b5fb99bc",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/alm_hardware_list.do%3Fsysparm_userpref_module%3Dbfd7b20c37f3100044e0bfc8bcbe5d49",
+    "first": 10,
+    "last": 16,
+    "visits": 2,
+    "appeared": [
+     "[combobox Operator For Condition 1: Disposal reason is Catherine-Greg Valdez-Swanson] = 'is'",
+     "[textbox Disposal reason] = 'Catherine-Greg Valdez-Swanson'",
+     "Catherine-Greg Valdez-Swanson",
+     "[button] Add AND Condition To Condition 1: Disposal reason is Catherine-Greg Valdez-Swanson",
+     "[button] Add OR Condition To Condition 1: Disposal reason is Catherine-Greg Valdez-Swanson",
+     "[button] Remove condition 1: Disposal reason is Catherine-Greg Valdez-Swanson",
+     "78 result(s) available, use up and down arrow keys to navigate and enter to select",
+     "Input value"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: Disposal reason starts with] = 'starts with'",
+     "[button] Add AND Condition To Condition 1: Disposal reason starts with",
+     "[button] Add OR Condition To Condition 1: Disposal reason starts with",
+     "[button] Remove condition 1: Disposal reason starts with",
+     "Choose option"
+    ],
+    "n_appeared": 8,
+    "n_gone": 5
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 9,
+    "text": "78 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 3,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     6,
+     15
+    ],
+    [
+     21,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     16,
+     18
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     16,
+     18
+    ]
+   ],
+   "any": [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     21,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 93484,
+   "chars": 93484,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 46,
+   "survived": 46
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "1b4a66547e2f3434",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/alm_hardware_list.do%3Fsysparm_userpref_module%3Dbfd7b20c37f3100044e0bfc8bcbe5d49",
+    "first": 5,
+    "last": 30,
+    "visits": 3,
+    "appeared": [
+     "[button] Choose date...",
+     "'Delete'",
+     "No matches found"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --",
+     "Add AND condition"
+    ],
+    "n_appeared": 3,
+    "n_gone": 4
+   },
+   {
+    "kind": "page",
+    "page": "010e2d413986009a",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/alm_hardware_list.do%3Fsysparm_userpref_module%3Dbfd7b20c37f3100044e0bfc8bcbe5d49",
+    "first": 16,
+    "last": 18,
+    "visits": 2,
+    "appeared": [
+     "[button] Choose date...",
+     "'Delete'",
+     "No matches found",
+     "[combobox Choose option] = 'David-Carol Ingram-Gonzalez'",
+     "David-Carol Ingram-Gonzalez"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --",
+     "78 result(s) available, use up and down arrow keys to navigate and enter to select"
+    ],
+    "n_appeared": 5,
+    "n_gone": 4
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 6,
+    "text": "78 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 18,
+    "text": "No matches found",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.get-warranty-expiration-date-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 5,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     18
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     18
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     18
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     20,
+     23
+    ],
+    [
+     25,
+     27
+    ]
+   ],
+   "any": [
+    [
+     1,
+     18
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     25,
+     27
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 68465,
+   "chars": 68465,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 42,
+   "survived": 42
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23177,
+   "chars": 23177,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 34,
+   "survived": 34
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     10
+    ],
+    [
+     14,
+     28
+    ]
+   ],
+   "b_l0": [
+    [
+     15,
+     28
+    ]
+   ],
+   "b_l1": [
+    [
+     15,
+     28
+    ]
+   ],
+   "b_l2": [
+    [
+     15,
+     28
+    ]
+   ],
+   "c": [
+    [
+     5,
+     10
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "any": [
+    [
+     5,
+     10
+    ],
+    [
+     14,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 67792,
+   "chars": 67792,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 41,
+   "survived": 41
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "58e78931f2918e53",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/problem_list.do",
+    "first": 15,
+    "last": 30,
+    "visits": 8,
+    "appeared": [
+     "Unfiltered Problems list showing 1 to 20 of 37 records"
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "96 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     6,
+     25
+    ]
+   ],
+   "b_l1": [
+    [
+     6,
+     24
+    ]
+   ],
+   "b_l2": [
+    [
+     6,
+     24
+    ]
+   ],
+   "c": [
+    [
+     3,
+     8
+    ]
+   ],
+   "any": [
+    [
+     3,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 35696,
+   "chars": 35696,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.high-priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 2,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     2,
+     4
+    ],
+    [
+     7,
+     24
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     4
+    ],
+    [
+     8,
+     24
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     4
+    ],
+    [
+     7,
+     24
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     15,
+     21
+    ]
+   ],
+   "any": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     24
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 44271,
+   "chars": 44271,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 43,
+   "survived": 43
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "0f5bcefb97a9baf5",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/incident_list.do%3Fsysparm_userpref_module%3D087800c1c0a80164004e32c8a64a97c9%26sysparm_view%3Dess%26sysparm_query%3Dcaller_id%253Djavascript%253Ags.getUserID%2528%2529%255Eactive%253Dtrue%255Euniversal_requestISEMPTY%255EEQ%26caller_id%3Djavascript%3Ags.getUserID()%5Eactive%3Dtrue%5Euniversal_requestISEMPTY",
+    "first": 6,
+    "last": 24,
+    "visits": 10,
+    "appeared": [
+     "Filtered Incidents list showing 0 records"
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 19737,
+   "chars": 19737,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     12,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     13,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     13,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     2,
+     3
+    ]
+   ],
+   "any": [
+    [
+     2,
+     3
+    ],
+    [
+     12,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 55229,
+   "chars": 55229,
+   "masked": 0,
+   "maskable": 10,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     13,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     13,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 51920,
+   "chars": 51920,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 37,
+   "survived": 37
+  },
+  "across_items": [],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 11,
+    "text": "Error Message The following mandatory fields are not filled in: Vendor, Serial number",
+    "error": true
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.infeasible-navigate-and-create-hardware-asset-with-reason-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 4,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     26,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     12,
+     13
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     24,
+     29
+    ]
+   ],
+   "any": [
+    [
+     12,
+     13
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     24,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 79055,
+   "chars": 79055,
+   "masked": 0,
+   "maskable": 16,
+   "overflow": false,
+   "must_keep": 41,
+   "survived": 41
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 18763,
+   "chars": 18763,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 6,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 19422,
+   "chars": 19422,
+   "masked": 0,
+   "maskable": 5,
+   "overflow": false,
+   "must_keep": 10,
+   "survived": 10
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 10,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 28084,
+   "chars": 28084,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 15,
+   "survived": 15
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 7,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [],
+   "any": []
+  },
+  "render": {
+   "full_chars": 20878,
+   "chars": 20878,
+   "masked": 0,
+   "maskable": 6,
+   "overflow": false,
+   "must_keep": 11,
+   "survived": 11
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-loaner-laptop-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 9,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     7
+    ]
+   ],
+   "any": [
+    [
+     6,
+     7
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 25345,
+   "chars": 25345,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 14,
+   "survived": 14
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-loaner-laptop-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 8,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     6
+    ]
+   ],
+   "any": [
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 24439,
+   "chars": 24439,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 13,
+   "survived": 13
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-loaner-laptop-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 8,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     4,
+     6
+    ]
+   ],
+   "any": [
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 23633,
+   "chars": 23633,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 13,
+   "survived": 13
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.navigate-and-order-loaner-laptop-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 14,
+  "commit": 4,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     8,
+     9
+    ]
+   ],
+   "any": [
+    [
+     8,
+     9
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 45416,
+   "chars": 45416,
+   "masked": 0,
+   "maskable": 8,
+   "overflow": false,
+   "must_keep": 22,
+   "survived": 22
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     14
+    ],
+    [
+     20,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     8,
+     14
+    ],
+    [
+     18,
+     29
+    ]
+   ],
+   "any": [
+    [
+     4,
+     14
+    ],
+    [
+     18,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 50377,
+   "chars": 50377,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 38,
+   "survived": 38
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 1,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     15,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     16,
+     29
+    ]
+   ],
+   "b_l2": [
+    [
+     15,
+     29
+    ]
+   ],
+   "c": [
+    [
+     3,
+     11
+    ]
+   ],
+   "any": [
+    [
+     3,
+     11
+    ],
+    [
+     15,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 76170,
+   "chars": 76170,
+   "masked": 0,
+   "maskable": 11,
+   "overflow": false,
+   "must_keep": 39,
+   "survived": 39
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "ef81fc1c85379600",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/problem_list.do%3Fsysparm_userpref_module%3Db55f73f8c0a800090175ace6ae472053",
+    "first": 4,
+    "last": 12,
+    "visits": 2,
+    "appeared": [
+     "[combobox Operator For Condition 1: Problem statement starts with #SERIES-85215c1f-0] = 'starts with'",
+     "[textbox Problem statement] = '#SERIES-85215c1f-0'",
+     "#SERIES-85215c1f-0",
+     "[button] Add AND Condition To Condition 1: Problem statement starts with #SERIES-85215c1f-0",
+     "[button] Add OR Condition To Condition 1: Problem statement starts with #SERIES-85215c1f-0",
+     "[button] Remove condition 1: Problem statement starts with #SERIES-85215c1f-0",
+     "'Delete'"
+    ],
+    "gone": [
+     "[combobox Operator For Condition 1: -- choose field -- -- oper --] = '-- oper --'",
+     "[textbox Input value] = '-- value --'",
+     "-- value --",
+     "Show / hide filter"
+    ],
+    "n_appeared": 7,
+    "n_gone": 4
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "96 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     29
+    ]
+   ],
+   "any": [
+    [
+     3,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 24820,
+   "chars": 24820,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 35,
+   "survived": 35
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 1,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     4
+    ],
+    [
+     13,
+     18
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     4
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     4
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     6,
+     13
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     23,
+     24
+    ]
+   ],
+   "any": [
+    [
+     1,
+     4
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     28,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 97449,
+   "chars": 90609,
+   "masked": 1,
+   "maskable": 12,
+   "overflow": false,
+   "must_keep": 43,
+   "survived": 43
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "4227c5076578a007",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/problem_list.do%3Fsysparm_userpref_module%3Db55f73f8c0a800090175ace6ae472053",
+    "first": 7,
+    "last": 11,
+    "visits": 2,
+    "appeared": [
+     "Unfiltered Problems list showing 1 to 20 of 35 records",
+     "[listbox Search a specific field of the Problems list, 11 items] = 'Resolution code'",
+     "Select record for action: PRB0000007",
+     "[button] Preview record: PRB0000007",
+     "[link] Open record: PRB0000007",
+     "Select record for action: PRB0000001",
+     "[button] Preview record: PRB0000001",
+     "[link] Open record: PRB0000001"
+    ],
+    "gone": [
+     "[listbox Search a specific field of the Problems list, 11 items] = 'Number'",
+     "Select record for action: PRB0040138",
+     "[button] Preview record: PRB0040138",
+     "[link] Open record: PRB0040138",
+     "[link] Open record: Pam Harding",
+     "Select record for action: PRB0040137",
+     "[button] Preview record: PRB0040137",
+     "[link] Open record: PRB0040137"
+    ],
+    "n_appeared": 42,
+    "n_gone": 35
+   },
+   {
+    "kind": "page",
+    "page": "21941755f7d14211",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/problem_list.do%3Fsysparm_userpref_module%3Db55f73f8c0a800090175ace6ae472053",
+    "first": 9,
+    "last": 19,
+    "visits": 2,
+    "appeared": [
+     "Unfiltered Problems list showing 1 to 20 of 35 records",
+     "[listbox Search a specific field of the Problems list, 11 items] = 'Resolution code'",
+     "Select record for action: PRB0000007",
+     "[button] Preview record: PRB0000007",
+     "[link] Open record: PRB0000007",
+     "Select record for action: PRB0000001",
+     "[button] Preview record: PRB0000001",
+     "[link] Open record: PRB0000001"
+    ],
+    "gone": [
+     "[listbox Search a specific field of the Problems list, 11 items] = 'Number'",
+     "Select record for action: PRB0040138",
+     "[button] Preview record: PRB0040138",
+     "[link] Open record: PRB0040138",
+     "[link] Open record: Pam Harding",
+     "Select record for action: PRB0040137",
+     "[button] Preview record: PRB0040137",
+     "[link] Open record: PRB0040137"
+    ],
+    "n_appeared": 41,
+    "n_gone": 35
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.sort-user-list|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 30,
+  "commit": 2,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     3,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     22,
+     23
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     19,
+     28
+    ]
+   ],
+   "any": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 31728,
+   "chars": 31728,
+   "masked": 0,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 39,
+   "survived": 39
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.sort-user-list|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 15,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     8
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     1,
+     11
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     16,
+     29
+    ]
+   ],
+   "any": [
+    [
+     1,
+     15
+    ],
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 152913,
+   "chars": 93609,
+   "masked": 9,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 56,
+   "survived": 56
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "49c5c463cae6a5bd",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_user_list.do",
+    "first": 0,
+    "last": 11,
+    "visits": 2,
+    "appeared": [
+     "Unfiltered Users list showing 1 to 20 of 810 records",
+     "Unfiltered Users list showing 1 to 20 of 811 records",
+     "Showing rows 1 to 20 of 811",
+     "811"
+    ],
+    "gone": [
+     "Showing rows 1 to 20 of 810",
+     "810"
+    ],
+    "n_appeared": 4,
+    "n_gone": 2
+   },
+   {
+    "kind": "page",
+    "page": "6703da597b85e322",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/sys_user_list.do",
+    "first": 1,
+    "last": 16,
+    "visits": 2,
+    "appeared": [
+     "Unfiltered Users list showing 1 to 20 of 811 records",
+     "Showing rows 1 to 20 of 811",
+     "811",
+     "Wrap column text",
+     "Compact rows",
+     "Active row highlighting",
+     "Modern cell coloring",
+     "Enable list edit"
+    ],
+    "gone": [
+     "Showing rows 1 to 20 of 810",
+     "810",
+     "Close"
+    ],
+    "n_appeared": 9,
+    "n_gone": 3
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.sort-user-list|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 13,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     5,
+     6
+    ],
+    [
+     10,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     7,
+     8
+    ],
+    [
+     11,
+     28
+    ]
+   ],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     29
+    ]
+   ],
+   "any": [
+    [
+     0,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 45747,
+   "chars": 45747,
+   "masked": 0,
+   "maskable": 0,
+   "overflow": false,
+   "must_keep": 43,
+   "survived": 43
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.sort-user-list|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 26,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     0,
+     14
+    ],
+    [
+     15,
+     29
+    ]
+   ],
+   "any": [
+    [
+     0,
+     14
+    ],
+    [
+     15,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 203808,
+   "chars": 91188,
+   "masked": 16,
+   "maskable": 1,
+   "overflow": false,
+   "must_keep": 61,
+   "survived": 61
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.three-changes-fix-wide-priority-uniform-risk-change-request-scheduling-l2|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+  "steps": 9,
+  "commit": 1,
+  "across": 0,
+  "cart": 0,
+  "loop": {
+   "a": [],
+   "b_l0": [],
+   "b_l1": [],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     5
+    ]
+   ],
+   "any": [
+    [
+     3,
+     5
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 47196,
+   "chars": 47196,
+   "masked": 0,
+   "maskable": 7,
+   "overflow": false,
+   "must_keep": 14,
+   "survived": 14
+  },
+  "across_items": [],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.three-changes-fix-wide-priority-uniform-risk-change-request-scheduling-l2|GenericAgent-anthropic_claude-3.7-sonnet",
+  "steps": 30,
+  "commit": 2,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     8,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     21
+    ]
+   ],
+   "b_l0": [],
+   "b_l1": [
+    [
+     6,
+     27
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     3,
+     23
+    ]
+   ],
+   "any": [
+    [
+     3,
+     27
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 104538,
+   "chars": 95118,
+   "masked": 1,
+   "maskable": 13,
+   "overflow": false,
+   "must_keep": 45,
+   "survived": 45
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "1a33ecb5ae987f96",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/change_request_list.do%3Fsysparm_userpref_module%3D3264ded3c611227a019523c8448d2d91",
+    "first": 4,
+    "last": 28,
+    "visits": 6,
+    "appeared": [
+     "No matches found",
+     "Choose option",
+     "Run filter"
+    ],
+    "gone": [
+     "Show / hide filter"
+    ],
+    "n_appeared": 3,
+    "n_gone": 1
+   },
+   {
+    "kind": "page",
+    "page": "f9dbeab619d18c3f",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/change_request_list.do%3Fsysparm_userpref_module%3D3264ded3c611227a019523c8448d2d91",
+    "first": 6,
+    "last": 27,
+    "visits": 5,
+    "appeared": [
+     "No matches found",
+     "[combobox Choose option] = '#SERIES-f46d79e5-d'",
+     "#SERIES-f46d79e5-d"
+    ],
+    "gone": [
+     "104 result(s) available, use up and down arrow keys to navigate and enter to select"
+    ],
+    "n_appeared": 3,
+    "n_gone": 1
+   }
+  ],
+  "facts": [
+   {
+    "kind": "alert",
+    "at": 5,
+    "text": "104 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 23,
+    "text": "1 result(s) available, use up and down arrow keys to navigate and enter to select",
+    "error": false
+   },
+   {
+    "kind": "alert",
+    "at": 27,
+    "text": "No matches found",
+    "error": false
+   }
+  ]
+ },
+ {
+  "key": "workarena|workarena.servicenow.three-changes-fix-wide-priority-uniform-risk-change-request-scheduling-l2|GenericAgent-gpt-4o-2024-11-20",
+  "steps": 30,
+  "commit": 0,
+  "across": 1,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     5,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     4,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [],
+   "any": [
+    [
+     4,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 22899,
+   "chars": 22899,
+   "masked": 0,
+   "maskable": 2,
+   "overflow": false,
+   "must_keep": 36,
+   "survived": 36
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "e692a45e07fd4465",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/incident_list.do%3Fsysparm_userpref_module%3D087800c1c0a80164004e32c8a64a97c9%26sysparm_view%3Dess%26sysparm_query%3Dcaller_id%253Djavascript%253Ags.getUserID%2528%2529%255Eactive%253Dtrue%255Euniversal_requestISEMPTY%255EEQ%26caller_id%3Djavascript%3Ags.getUserID()%5Eactive%3Dtrue%5Euniversal_requestISEMPTY",
+    "first": 3,
+    "last": 29,
+    "visits": 14,
+    "appeared": [
+     "Filtered Incidents list showing 0 records"
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   }
+  ],
+  "facts": []
+ },
+ {
+  "key": "workarena|workarena.servicenow.three-changes-fix-wide-priority-uniform-risk-change-request-scheduling-l2|GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+  "steps": 30,
+  "commit": 0,
+  "across": 2,
+  "cart": 0,
+  "loop": {
+   "a": [
+    [
+     1,
+     12
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "b_l0": [
+    [
+     2,
+     12
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "b_l1": [
+    [
+     2,
+     12
+    ],
+    [
+     16,
+     26
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "b_l2": [],
+   "c": [
+    [
+     1,
+     7
+    ]
+   ],
+   "any": [
+    [
+     1,
+     12
+    ],
+    [
+     16,
+     29
+    ]
+   ]
+  },
+  "render": {
+   "full_chars": 47682,
+   "chars": 47682,
+   "masked": 0,
+   "maskable": 4,
+   "overflow": false,
+   "must_keep": 41,
+   "survived": 41
+  },
+  "across_items": [
+   {
+    "kind": "page",
+    "page": "542bc7bc4f58ec1f",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/change_request_list.do%3Fsysparm_userpref_module%3D3264ded3c611227a019523c8448d2d91",
+    "first": 15,
+    "last": 29,
+    "visits": 8,
+    "appeared": [
+     "Unfiltered Change Requests list showing 1 to 20 of 117 records"
+    ],
+    "gone": [],
+    "n_appeared": 1,
+    "n_gone": 0
+   },
+   {
+    "kind": "page",
+    "page": "656495f26a00c796",
+    "url": "https://dev275972.service-now.com/now/nav/ui/classic/params/target/change_request_list.do%3Fsysparm_userpref_module%3D3264ded3c611227a019523c8448d2d91",
+    "first": 16,
+    "last": 26,
+    "visits": 6,
+    "appeared": [],
+    "gone": [
+     "Show / hide filter"
+    ],
+    "n_appeared": 0,
+    "n_gone": 1
+   }
+  ],
+  "facts": []
+ }
+]

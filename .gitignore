@@ -2,7 +2,27 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
-outputs/
+outputs/*
+# graph answers and scores are committed; the two embedding files are committed gzipped
+!outputs/graph/
+outputs/graph/page_embeddings.jsonl
+outputs/graph/embeddings.jsonl
+# kept local, not committed: they hold page text, agent reasoning, screenshot descriptions or real email addresses
+# (rebuild the graphs from the trajectories; graph_hashes.json checks them)
+outputs/graph/graphs_*.jsonl
+outputs/graph/graphs_*.jsonl.gz
+outputs/graph/reasoning_*.jsonl
+outputs/graph/vision_*.jsonl
+outputs/graph/examples/
+outputs/graph/render_examples/
+outputs/graph/labels/**/*.md
+# WebRewardBench has no stated license, so its text and our answers on it stay local
+outputs/graph/jev_responses_wrb*.jsonl
+outputs/graph/requirements_wrb.jsonl
+scripts/graph/webshepherd/
+# Overleaf exports (rebuild from paper/icml)
+paper/*.zip
+!outputs/EVAT-reliability-audit.md
 # AgentRewardBench trajectories (large; the dev copy lives on the D: drive)
 trajectories/
 # prepared inputs hold benchmark page content

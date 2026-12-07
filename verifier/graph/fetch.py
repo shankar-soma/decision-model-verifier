@@ -15,7 +15,7 @@ import time
 from urllib.parse import quote
 from urllib.request import urlopen
 
-from verifier.data import ROOT, official, read_jsonl
+from verifier.data import ROOT, official, read_jsonl, open_append
 from verifier.graph.build import build_graph
 from verifier.models import JEV_MODEL
 from verifier.questions import PROMPTS
@@ -56,8 +56,15 @@ def _download(path: str, size: int, tmp: Path) -> bytes:
     raise RuntimeError(f"download failed: {path}")
 
 
-def fetch_build(split: str, out: Path, scratch: Path) -> None:
+def fetch_build(split: str, out: Path, scratch: Path, offline: bool = False) -> None:
     keys = set(official(split))
+    built = {r["key"] for r in read_jsonl(out / f"graphs_{split}.jsonl")}
+    left = sorted(k for k in keys if "|".join(k) not in built)
+    if not left:  # checked locally first, so a finished split needs no listing request
+        print(f"{split}: all {len(keys)} graphs already built in {out}")
+        return
+    if offline:
+        sys.exit(f"{len(left)} {split} graphs are not built and --offline is set. Nothing was requested. e.g. {left[:2]}")
     files = {}
     for f in listing():
         p = f["path"].split("/")
@@ -75,7 +82,7 @@ def fetch_build(split: str, out: Path, scratch: Path) -> None:
     total = sum(files[k]["size"] for k in todo) / 1e9
     print(f"{split}: {len(keys)} runs, {len(done)} already built, {len(todo)} to fetch ({total:.1f} GB, one file at a time)")
     scratch.mkdir(parents=True, exist_ok=True)
-    with graphs_path.open("a", encoding="utf-8") as gs, check_path.open("a", encoding="utf-8") as cs:
+    with open_append(graphs_path) as gs, open_append(check_path) as cs:
         for n, key in enumerate(todo, 1):
             raw = _download(files[key]["path"], files[key]["size"], scratch / "_download.part")
             data = json.loads(raw)

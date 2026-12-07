@@ -333,14 +333,14 @@ def ask_stage(args) -> None:
 
     print("1. requirements")
     goals = sorted({run_goal(g) for g in graphs})
-    reqs = extract_all(goals, args.out / "requirements.jsonl", args.chat_model)
+    reqs = extract_all(goals, args.out / "requirements.jsonl", args.chat_model, args.offline)
     bad = [t for t in goals if not reqs[t]["ok"]]
     print(f"  {len(goals)} goals ({len({t for t, _ in goals})} tasks); passed both code checks: {len(goals) - len(bad)}; "
           f"flagged: {len(bad)}" + (f" e.g. {bad[:3]}" if bad else ""))
     _write_audit(args.out / "labels" / "requirements_audit.csv", reqs, goals)
 
     print("2. embeddings for loop detector (c)")
-    embedder = Embedder(args.out / "embeddings.jsonl")
+    embedder = Embedder(args.out / "embeddings.jsonl", args.offline)
     vectors = embedder.vectors(sorted({t for g in graphs for t in all_action_texts(g)}))
 
     print("3. Jev questions on the graph text")
@@ -478,6 +478,8 @@ def score_stage(args) -> None:
     import numpy as np
     from verifier.metrics import auroc, best_threshold, select_threshold
     split = args.split
+    if split != "dev":  # thresholds and variants are chosen on dev labels only; test labels must never reach this
+        sys.exit("graph-score fits on dev labels only; use --split dev")
     keys, names, y, labels, base, review = _variants(args, split)
     success, side_v, loop = labels["success"], labels["side"], labels["loop"]
     result, frozen = {}, {}
@@ -514,6 +516,7 @@ def score_stage(args) -> None:
         print(f"frozen: {chosen.strip()}  | cut-off {threshold:.3f} | {frozen[label]['reason']}")
 
     frozen["review"] = {"final_page_cut": review}
+    frozen["fitted_on"] = split
     frozen["percentile_reference"] = "test success mixes are normalised against the dev inputs (recomputed from answers_dev.json)"
     (args.out / f"scores_{split}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     path = args.out / "frozen_config.json"
@@ -527,7 +530,7 @@ def score_stage(args) -> None:
 def fetch_build_stage(args) -> None:
     """Phase 6 step 1: fetch, build and check one run at a time, keeping only the graph."""
     from verifier.graph.fetch import fetch_build
-    fetch_build(args.split, args.out, args.scratch)
+    fetch_build(args.split, args.out, args.scratch, args.offline)
 
 
 PRIMARY_BASELINE = {"success": "BASELINE record, whole-run (report)",
@@ -556,6 +559,8 @@ def test_stage(args) -> None:
     if not (args.out / "answers_test.json").exists():
         sys.exit("run graph-ask --split test first")
     frozen = json.loads((args.out / "frozen_config.json").read_text(encoding="utf-8"))
+    if frozen.get("fitted_on") != "dev":
+        sys.exit("frozen_config.json does not record that it was fitted on dev (fitted_on); refit it with graph-score --split dev")
     _, _, dev_y, dev_labels, dev_base, _ = _variants(args, "dev")
     keys, names, y, labels, _, review = _variants(args, "test", ref=dev_base)
     samples = task_samples(keys, args.bootstrap)

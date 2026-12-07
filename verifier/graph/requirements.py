@@ -16,7 +16,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 
 OPENAI_URL = "https://us.api.openai.com/v1"  # this key's project requires the US regional host
 CHAT_MODEL_DEFAULT = "gpt-6-luna"
@@ -119,15 +119,19 @@ def by_goal(rows: list[dict]) -> dict[tuple[str, str], dict]:
     return {(r["task"], r["task_text"]): r for r in rows}
 
 
-def extract_all(goals, path: Path, model: str) -> dict[tuple[str, str], dict]:
-    """goals: iterable of (task id, task text). Frozen: a (task, text) already in `path` is never asked again."""
+def extract_all(goals, path: Path, model: str, offline: bool = False) -> dict[tuple[str, str], dict]:
+    """goals: iterable of (task id, task text). Frozen: a (task, text) already in `path` is never asked again.
+    offline: stop before any request if a goal has no saved requirements."""
     frozen = by_goal(read_jsonl(path))
     todo = sorted({g for g in goals if g not in frozen})
+    if todo and offline:
+        sys.exit(f"{len(todo)} goals have no saved requirements in {path} and --offline is set. Nothing was sent. "
+                 f"e.g. {todo[:2]}")
     if todo:
         if not os.environ.get("OPENAI_API_KEY"):
             sys.exit("OPENAI_API_KEY is not set. Put it in decision-model-verifier/.env (never in chat).")
         print(f"  extracting requirements for {len(todo)} goals with {model} ({len(frozen)} frozen already)")
-        with path.open("a", encoding="utf-8") as stream:
+        with open_append(path) as stream:
             for n, (task_id, text) in enumerate(todo, 1):
                 row = {"task": task_id, "model": model, "task_text": text, **extract(text, model)}
                 frozen[(task_id, text)] = row
@@ -496,7 +500,7 @@ def checklists_v7(goals, path: Path, model: str, workers: int = 6) -> dict[tuple
     if todo:
         if not os.environ.get("OPENAI_API_KEY"):
             sys.exit("OPENAI_API_KEY is not set. Put it in decision-model-verifier/.env (never in chat).")
-        with ThreadPoolExecutor(workers) as pool, path.open("a", encoding="utf-8") as stream:
+        with ThreadPoolExecutor(workers) as pool, open_append(path) as stream:
             for (t, text), row in zip(todo, pool.map(lambda g: extract_checklist_v7(g[1], model), todo)):
                 frozen[(t, text)] = {"task": t, "model": model, "task_text": text, **row}
                 stream.write(json.dumps(frozen[(t, text)], ensure_ascii=False) + "\n")

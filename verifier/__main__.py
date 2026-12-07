@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import tempfile
 from pathlib import Path
 import time
 
@@ -37,7 +38,7 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--offline", action="store_true", help="never send a request; stop if a saved answer is missing")
     parser.add_argument("--mock", action="store_true", help="fake model answers, for testing the pipeline")
     parser.add_argument("--split", choices=["dev", "test"], default="dev", help="graph stages: which split to run on")
-    parser.add_argument("--scratch", type=Path, default=Path("D:/arb_tmp"), help="graph-fetch-build: where each raw file sits briefly")
+    parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()) / "arb_tmp", help="graph-fetch-build: where each raw file sits briefly")
     parser.add_argument("--chat-model", default="gpt-6-luna", help="OpenAI model for requirement extraction (graph-ask)")
     args = parser.parse_args(argv)
     if args.stage == "reproduce":

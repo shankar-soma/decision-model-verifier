@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 import numpy as np
 
-from verifier.data import read_jsonl
+from verifier.data import read_jsonl, open_append
 from verifier.graph.requirements import OPENAI_URL
 from verifier.models import digest
 
@@ -21,8 +21,9 @@ BATCH = 256
 
 
 class Embedder:
-    def __init__(self, path: Path):
-        self.path = path
+    def __init__(self, path: Path, offline: bool = False):
+        """offline: stop before any request if a text has no saved vector."""
+        self.path, self.offline = path, offline
         self.cache = {r["id"]: np.array(r["v"], dtype=np.float32) for r in read_jsonl(path)}
 
     def _ident(self, text: str) -> str:
@@ -47,11 +48,13 @@ class Embedder:
 
     def vectors(self, texts: list[str]) -> dict[str, np.ndarray]:
         todo = sorted({t for t in texts if self._ident(t) not in self.cache})
+        if todo and self.offline:
+            sys.exit(f"{len(todo)} texts have no saved embedding in {self.path} and offline is set. Nothing was sent.")
         if todo:
             if not os.environ.get("OPENAI_API_KEY"):
                 sys.exit("OPENAI_API_KEY is not set. Put it in decision-model-verifier/.env (never in chat).")
             print(f"  embedding {len(todo)} new texts with {EMBED_MODEL}")
-            with self.path.open("a", encoding="utf-8") as stream:
+            with open_append(self.path) as stream:
                 for i in range(0, len(todo), BATCH):
                     part = [t if t.strip() else "(empty)" for t in todo[i:i + BATCH]]
                     for text, vector in zip(todo[i:i + BATCH], self._post(part)):

@@ -17,11 +17,13 @@ N_FOLDS = 5
 
 def dev_folds(keys: list[tuple], seed: int | None = None) -> np.ndarray:
     """Cross-validation fold of each dev run. All runs of one task share a fold."""
-    if seed is None:  # the saved folds (data/dev_folds.json) are frozen and keyed by the raw task id
-        tasks = ["|".join(k[:2]) for k in keys]
-        saved = json.loads((ROOT / "data" / "dev_folds.json").read_text())
-        return np.array([saved[str(t)] for t in tasks])
     tasks = [task_group(k) for k in keys]
+    if seed is None:
+        # The saved folds (data/dev_folds.json) are frozen and keyed by task_group, so the two ids of a
+        # VisualWebArena twin share a fold. data/dev_folds_v1.json is the earlier split by raw task id,
+        # which put 8 twin tasks in two folds; it is kept only as a record.
+        saved = json.loads((ROOT / "data" / "dev_folds.json").read_text())
+        return np.array([saved[t] for t in tasks])
     unique = sorted(set(tasks))
     random.Random(seed).shuffle(unique)
     fold_of = {t: i % N_FOLDS for i, t in enumerate(unique)}
@@ -77,22 +79,26 @@ def average_score(spec: dict, keys: list[tuple], data: dict) -> np.ndarray:
 
 
 def fit_logistic(x: np.ndarray, y: np.ndarray, folds: np.ndarray) -> tuple[dict, np.ndarray]:
-    """L2 logistic regression. Returns the weights and out-of-fold dev scores."""
+    """L2 logistic regression. Returns the weights and out-of-fold dev scores.
+
+    Features are standardized with the training rows of each fold only, so a held-out fold never shapes its own
+    scaling (reliability audit M2); the final model is scaled and fitted on all dev rows after C is chosen."""
     from sklearn.linear_model import LogisticRegression
 
-    mean, std = x.mean(0), x.std(0) + 1e-9
-    z = (x - mean) / std
+    scale = lambda rows: (x[rows].mean(0), x[rows].std(0) + 1e-9)
     best = None
     for c in (0.01, 0.1, 1.0):
         oof = np.zeros(len(y))
         for fold in np.unique(folds):
             train, held = np.where(folds != fold)[0], np.where(folds == fold)[0]
-            oof[held] = LogisticRegression(C=c, max_iter=5000).fit(z[train], y[train]).predict_proba(z[held])[:, 1]
+            m, s = scale(train)
+            oof[held] = LogisticRegression(C=c, max_iter=5000).fit((x[train] - m) / s, y[train]).predict_proba((x[held] - m) / s)[:, 1]
         clipped = np.clip(oof, 1e-6, 1 - 1e-6)
         loss = -np.mean(y * np.log(clipped) + (1 - y) * np.log(1 - clipped))
         if best is None or loss < best[0]:
             best = (loss, c, oof)
-    model = LogisticRegression(C=best[1], max_iter=5000).fit(z, y)
+    mean, std = scale(np.arange(len(y)))
+    model = LogisticRegression(C=best[1], max_iter=5000).fit((x - mean) / std, y)
     weights = {"mean": mean.tolist(), "std": std.tolist(), "coef": model.coef_[0].tolist(),
                "intercept": float(model.intercept_[0]), "C": best[1]}
     return weights, best[2]
@@ -110,6 +116,8 @@ def cascade(s1: np.ndarray, llm: np.ndarray, centre: float, width: float) -> tup
 
 
 def second_scores(spec: dict, keys: list[tuple], data: dict) -> np.ndarray:
+    # Qwen was only run on the raw input and the full record, so the "- change list" and "- page content" variants
+    # remove the part from Jev's input only; escalated runs still give Qwen the full record (reliability audit H2).
     return np.array([data["llm"]["raw" if spec["arm"] == "raw" else "record"][k] for k in keys])
 
 
