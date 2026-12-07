@@ -50,7 +50,9 @@ re-picked.
 - 2026-12-07, before the first test shard: merged main (PR #2) into this branch, and the notebook installs vLLM from
   `requirements-gpu.txt`, where main moved it. No UV setting, converter code or backend setting changed; the Qwen
   graph scores were identical before and after the merge.
-- 2026-12-07, during shard 00: `--processes` raised from 16 to 24, and the shards split 0-6 / 7-13 across two Colab
-  sessions where available, to finish sooner (16 processes projected 16-17 hours). Speed only: UV judges each run
+- 2026-12-07, during shard 00: `--processes` raised from 16 to 24, and the shards split into disjoint ranges across
+  Colab sessions (ours and a teammate's, each a G4 with the same notebook), to finish sooner (16 processes projected 16-17 hours). Speed only: UV judges each run
   independently, and the server kept 0 requests waiting at 16. Runs in progress when UV was stopped were rerun from
   the start; finished runs were kept.
+- 2026-12-07: the repo notebook still had `--processes 4` from before the pilot (the session that ran shard 00 had
+  16); set to 24 to match the line above.
