@@ -1,0 +1,21 @@
+{
+ "split": "dev",
+ "rule": "sha256 of key, first 1 per benchmark, then the 3 with the smallest sha256",
+ "runs": [
+  [
+   "webarena",
+   "webarena.666",
+   "GenericAgent-meta-llama_Llama-3.3-70B-Instruct"
+  ],
+  [
+   "workarena",
+   "workarena.servicenow.three-changes-fix-wide-priority-uniform-risk-change-request-scheduling-l2",
+   "GenericAgent-anthropic_claude-3.7-sonnet"
+  ],
+  [
+   "visualwebarena",
+   "visualwebarena.resized.739",
+   "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct"
+  ]
+ ]
+}
