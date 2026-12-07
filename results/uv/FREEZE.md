@@ -47,4 +47,6 @@ re-picked.
 
 ## Changes after freezing
 
-None.
+- 2026-12-07, before the first test shard: merged main (PR #2) into this branch, and the notebook installs vLLM from
+  `requirements-gpu.txt`, where main moved it. No UV setting, converter code or backend setting changed; the Qwen
+  graph scores were identical before and after the merge.
