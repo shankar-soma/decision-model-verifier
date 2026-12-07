@@ -7,6 +7,7 @@ outputs/
 trajectories/
 # prepared inputs hold benchmark page content
 inputs.jsonl
+data/graph_text_*.jsonl.gz
 # LaTeX
 *.aux
 *.bbl
