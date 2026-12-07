@@ -294,9 +294,8 @@ def collect(args) -> None:
         rows.append(row)
     counts = Counter(r["outcome"] for r in rows)
     done = [r for r in rows if r["outcome"] == "completed"]
-    endpoint = json.loads((ROOT / "results" / "uv" / "endpoint" / "qwen.json").read_text())["CHAT_COMPLETION_KWARGS_JSON"]
     result = {"split": split, "run_list": args.runs.name if args.runs else "whole split", "n": len(rows),
-              "backend": {"model": endpoint["model"], "note": args.backend_note}, "evidence_inputs": EVIDENCE,
+              "backend": args.backend_note, "evidence_inputs": EVIDENCE,
               "coverage": {k: counts.get(k, 0) for k in ("completed", "model_abstention", "execution_failure", "not_run")},
               "completion_rate": len(done) / len(rows)}
     print(f"{split}: {len(done)}/{len(rows)} completed ({100 * result['completion_rate']:.1f}%)  {result['coverage']}")
@@ -341,7 +340,7 @@ def main() -> None:
     k.add_argument("--runs", type=Path, help="score against this run list instead of the whole split")
     k.add_argument("--out", type=Path, required=True, help="output folder")
     k.add_argument("--backend-note", required=True,
-                   help="GPU, precision, vLLM version and server flags, e.g. 'G4, bf16, vLLM 0.34.0, thinking off'")
+                   help="model(s) and how they were served, e.g. 'Qwen/Qwen3.8-27B, G4, bf16, vLLM 0.34.0, thinking off'")
     args = parser.parse_args()
     {"pick": pick, "shard": shard, "meter": meter, "fetch": fetch, "convert": convert, "collect": collect}[args.command](args)
 
