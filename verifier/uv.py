@@ -1,18 +1,18 @@
 """Microsoft's Universal Verifier (MMRubricAgent in ../fara) as a baseline on AgentRewardBench.
 
-convert: write one UV trajectory folder per run (web_surfer.log, screenshot_{i}.png, final answer) and an om2w task file.
-  UV gets the same evidence rules as our judges: goal, actions, pages, final answer, never the agent's reasoning
-  (the dataset has it; we leave it out on purpose). screenshot_{i} is the page after action i; the start page is not sent.
-collect: read UV's verdicts back, one row per run, and score them next to the saved Jev-record and Qwen-raw judges.
+UV itself runs via fara's verify_trajectories.py; this module prepares its inputs and scores its outputs.
+UV sees what our judges see: goal, actions, the page after each action, final answer. Never the agent's reasoning
+(the dataset has it; left out on purpose), the accessibility tree, labels or rewards. The start page is not sent.
 
   python -m verifier.uv pick    --split dev --per-benchmark 2 --out results/uv/runs/dev_pilot.json
-  python -m verifier.uv fetch   --split dev --runs results/uv/runs/dev_pilot.json --data $D
-  python -m verifier.uv convert --split dev --runs results/uv/runs/dev_pilot.json --out $UV/dev \
-      --cleaned $D/cleaned --screenshots $D/screenshots
-  python ../fara/webeval/scripts/verify_trajectories.py --input $UV/dev --task-data $UV/dev/tasks.json \
+  python -m verifier.uv shard   --split test --size 79 --out-dir results/uv/runs/test_shards
+  python -m verifier.uv fetch   --runs results/uv/runs/dev_pilot.json --data $D
+  python -m verifier.uv convert --runs results/uv/runs/dev_pilot.json --data $D --out $UV/dev_pilot
+  python -m verifier.uv meter   --label "pilot start" --out $UV/usage.jsonl
+  python ../fara/webeval/scripts/verify_trajectories.py --input $UV/dev_pilot --task-data $UV/dev_pilot/tasks.json \
       --task-data-format om2w --eval-config results/uv/endpoint/qwen.json \
       --judge-model Qwen/Qwen3.8-27B --o4mini-model Qwen/Qwen3.8-27B --processes 4
-  python -m verifier.uv collect --uv-dir $UV/dev --runs results/uv/runs/dev_pilot.json --out $UV/dev_rows.jsonl \
+  python -m verifier.uv collect --uv-dir $UV/dev_pilot --runs results/uv/runs/dev_pilot.json --out $UV/dev_pilot_scored \
       --backend-note "G4, bf16, vLLM 0.34.0, thinking off"
 """
 from __future__ import annotations
@@ -101,9 +101,13 @@ def write_run(key: tuple, data: dict, folder: Path, screenshots: Path) -> tuple[
     return {"task_id": folder.name, "confirmed_task": data["goal"].strip(), "website": raw_steps[0]["url"] or ""}, kinds
 
 
+def rank(key: tuple) -> str:
+    """Label-blind, fixed order for choosing runs."""
+    return hashlib.sha256(SEP.join(key).encode()).hexdigest()
+
+
 def pick(args) -> None:
-    """A fixed run list: per benchmark, the runs with the smallest SHA-256 of their key. Labels are never read."""
-    rank = lambda k: hashlib.sha256(SEP.join(k).encode()).hexdigest()
+    """A fixed run list: per benchmark, the first runs in rank order."""
     by_bench: dict[str, list] = {}
     for key in sorted(official(args.split), key=rank):
         by_bench.setdefault(key[0], []).append(list(key))
@@ -114,20 +118,49 @@ def pick(args) -> None:
     print(f"wrote {len(keys)} {args.split} runs to {args.out}")
 
 
-def run_list(args) -> list[tuple]:
-    if args.runs:
-        listed = json.loads(args.runs.read_text())
-        assert listed["split"] == args.split, (listed["split"], args.split)
-        keys = [tuple(k) for k in listed["runs"]]
-        assert set(keys) <= set(official(args.split)), "run list has runs outside the split"
-        return keys
-    return sorted(official(args.split))[: args.limit]
+def shard(args) -> None:
+    """The whole split as fixed shards of --size runs in rank order, so every shard mixes benchmarks and agents."""
+    keys = sorted(official(args.split), key=rank)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    chunks = [keys[i:i + args.size] for i in range(0, len(keys), args.size)]
+    for i, chunk in enumerate(chunks):
+        (args.out_dir / f"{args.split}_shard_{i:02d}.json").write_text(json.dumps(
+            {"split": args.split, "rule": f"sha256 order, shard {i} of {len(chunks)}, size {args.size}",
+             "runs": [list(k) for k in chunk]}, indent=1))
+    print(f"wrote {len(chunks)} shards ({len(keys)} {args.split} runs) to {args.out_dir}")
+
+
+def meter(args) -> None:
+    """Append one snapshot of the vLLM server's cumulative counters (tokens, requests) with a label and time.
+    Differences between snapshots give tokens and wall time per shard; UV itself does not record usage."""
+    from urllib.request import urlopen
+    import time
+    text = urlopen(args.server.rstrip("/") + "/metrics", timeout=30).read().decode()
+    wanted = {"vllm:prompt_tokens_total": "prompt_tokens", "vllm:generation_tokens_total": "generation_tokens",
+              "vllm:request_success_total": "requests_finished"}
+    row = {"label": args.label, "unix_time": time.time(), **{v: 0.0 for v in wanted.values()}}
+    for line in text.splitlines():
+        name = line.split("{")[0].split(" ")[0]
+        if name in wanted:
+            row[wanted[name]] += float(line.rsplit(" ", 1)[1])
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with args.out.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(row) + "\n")
+    print(row)
+
+
+def run_list(path: Path) -> tuple[str, list[tuple]]:
+    """(split, runs) of a run list written by pick or shard."""
+    listed = json.loads(path.read_text())
+    keys = [tuple(k) for k in listed["runs"]]
+    assert set(keys) <= set(official(listed["split"])), "run list has runs outside its split"
+    return listed["split"], keys
 
 
 def fetch(args) -> None:
     """Download only the listed runs' cleaned trajectories, then only their screenshot folders, from Hugging Face."""
     from huggingface_hub import snapshot_download
-    keys = run_list(args)
+    _, keys = run_list(args.runs)
     get = lambda patterns: snapshot_download("McGill-NLP/agent-reward-bench", repo_type="dataset",
                                              local_dir=args.data, allow_patterns=patterns, max_workers=8)
     get([f"cleaned/{b}/{a}/*/{t}.json" for b, t, a in keys])
@@ -146,16 +179,16 @@ def fetch(args) -> None:
 
 
 def convert(args) -> None:
-    keys = run_list(args)
+    _, keys = run_list(args.runs)
     names = [folder_name(k) for k in keys]
     assert len(set(names)) == len(names)
-    files = find_files(args.cleaned)
+    files = find_files(args.data / "cleaned")
     missing = [k for k in keys if k not in files]
     if missing:
         raise SystemExit(f"{len(missing)} trajectory files not found, e.g. {missing[:2]}")
     tasks, kinds = [], Counter()
     for key, name in zip(keys, names):
-        task, counts = write_run(key, json.loads(files[key].read_text(encoding="utf-8")), args.out / name, args.screenshots)
+        task, counts = write_run(key, json.loads(files[key].read_text(encoding="utf-8")), args.out / name, args.data / "screenshots")
         tasks.append(task)
         kinds += counts
     (args.out / "tasks.json").write_text(json.dumps(tasks, indent=1), encoding="utf-8")
@@ -163,23 +196,22 @@ def convert(args) -> None:
 
 
 def read_run(folder: Path) -> dict:
-    """UV's verdict and rubric score for one folder. 'abstained': UV finished and wrote a score file but gave no
-    readable outcome; that is a model abstention, not an execution failure."""
-    none = {"verdict": None, "rubric_score": None}
+    """UV's verdict and rubric score for one folder; 'scored' means UV finished it (wrote a score file)."""
     scores = list((folder / "scores").glob("mmrubric_*.json"))
-    if len(scores) != 1:
-        return {**none, "abstained": False}
+    row = {"scored": len(scores) == 1, "verdict": None, "rubric_score": None}
+    if not row["scored"]:
+        return row
     try:
         payload = json.loads(scores[0].read_text(encoding="utf-8"))
         inner = json.loads(payload["gpt_response_text"])
         earned, top = inner["rubric_total_earned_points"], inner["rubric_total_max_points"]
-        # UV writes score 0 when its outcome step returned nothing; count that as an abstention, not as a "no".
-        if inner.get("success_criterion", "outcome") == "outcome" and inner.get("outcome_success") is None:
-            return {**none, "abstained": True}
-        return {"verdict": int(payload["score"]), "rubric_score": float(earned) / float(top) if top else None,
-                "abstained": False}
     except (KeyError, TypeError, ValueError):
-        return {**none, "abstained": True}
+        return row
+    # UV writes score 0 when its outcome step returned nothing: no verdict, not a "no".
+    if inner.get("success_criterion", "outcome") == "outcome" and inner.get("outcome_success") is None:
+        return row
+    row.update(verdict=int(payload["score"]), rubric_score=float(earned) / float(top) if top else None)
+    return row
 
 
 def saved_scores(keys: list[tuple]) -> dict[str, tuple[np.ndarray, float]]:
@@ -199,12 +231,12 @@ EVIDENCE = ("task goal, every action (BrowserGym call mapped to a Fara action), 
 MIDTERM = ROOT / "results" / "uv" / "runs" / "midterm_seen.json"
 
 
-def outcome(row: dict) -> str:
-    if row["status"] == "missing":
-        return "not_run"
-    if row["verdict"] is not None and row["rubric_score"] is not None and row["status"] in ("ok", "cached"):
-        return "completed"
-    return "model_abstention" if row["abstained"] else "execution_failure"
+def outcome(row: dict, reported: bool) -> str:
+    """completed; model_abstention (UV finished, no usable verdict); execution_failure (UV gave up on the run with an
+    error); not_run. UV writes its report only when a whole invocation ends, so only score files prove a run finished."""
+    if row["scored"]:
+        return "completed" if row["verdict"] is not None and row["rubric_score"] is not None else "model_abstention"
+    return "execution_failure" if reported else "not_run"
 
 
 def score_systems(done: list[dict]) -> dict:
@@ -242,33 +274,31 @@ def show(title: str, block: dict) -> None:
 
 
 def collect(args) -> None:
-    folders = {tuple(d.name.split(SEP)): d for d in args.uv_dir.iterdir() if d.is_dir() and d.name.count(SEP) == 2}
-    split = next((s for s in ("dev", "test") if folders and set(folders) <= set(official(s))), None)
-    if split is None:
-        raise SystemExit(f"the folders in {args.uv_dir} are not all from one official split")
+    folders = {tuple(d.name.split(SEP)): d for u in args.uv_dir for d in u.iterdir() if d.is_dir() and d.name.count(SEP) == 2}
+    if args.runs:
+        split, keys = run_list(args.runs)
+    else:
+        split = next((s for s in ("dev", "test") if folders and set(folders) <= set(official(s))), None)
+        if split is None:
+            raise SystemExit("the folders are not all from one official split; pass --runs")
+        keys = list(official(split))
     labels = official(split)
-    if args.runs:  # score against the run list (e.g. the pilot), not the whole split
-        args.split = split
-        labels = {k: labels[k] for k in run_list(args)}
-    status = {Path(r["traj_dir"]).name: r["status"] for r in read_jsonl(args.uv_dir / "verify_report.jsonl")}  # last row wins
+    reported = {Path(r["traj_dir"]).name for u in args.uv_dir if (u / "verify_report.jsonl").exists()
+                for r in read_jsonl(u / "verify_report.jsonl")}
 
     rows = []
-    for key, label in labels.items():
-        row = {"key": list(key), "label": label, "status": status.get(folder_name(key), "missing")}
-        row.update(read_run(folders[key]) if key in folders else {"verdict": None, "rubric_score": None, "abstained": False})
-        row["outcome"] = outcome(row)
+    for key in keys:
+        row = {"key": list(key), "label": labels[key],
+               **(read_run(folders[key]) if key in folders else {"scored": False, "verdict": None, "rubric_score": None})}
+        row["outcome"] = outcome(row, folder_name(key) in reported)
         rows.append(row)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-
-    endpoint = json.loads(args.endpoint.read_text())["CHAT_COMPLETION_KWARGS_JSON"]
     counts = Counter(r["outcome"] for r in rows)
     done = [r for r in rows if r["outcome"] == "completed"]
-    result = {"split": split, "run_list": str(args.runs) if args.runs else "whole split", "n": len(rows),
-              "backend": {"model": endpoint["model"], "base_url": endpoint["base_url"], "note": args.backend_note},
-              "evidence_inputs": EVIDENCE,
+    endpoint = json.loads((ROOT / "results" / "uv" / "endpoint" / "qwen.json").read_text())["CHAT_COMPLETION_KWARGS_JSON"]
+    result = {"split": split, "run_list": args.runs.name if args.runs else "whole split", "n": len(rows),
+              "backend": {"model": endpoint["model"], "note": args.backend_note}, "evidence_inputs": EVIDENCE,
               "coverage": {k: counts.get(k, 0) for k in ("completed", "model_abstention", "execution_failure", "not_run")},
-              "completion_rate": len(done) / len(rows), "uv_status": dict(Counter(r["status"] for r in rows).most_common())}
+              "completion_rate": len(done) / len(rows)}
     print(f"{split}: {len(done)}/{len(rows)} completed ({100 * result['completion_rate']:.1f}%)  {result['coverage']}")
     if done:
         result["all"] = score_systems(done)
@@ -278,11 +308,10 @@ def collect(args) -> None:
         if len(clean) < len(done):
             result["without_midterm_uv_tasks"] = score_systems(clean)
             show(f"without the {len(seen)} tasks seen in the midterm UV runs", result["without_midterm_uv_tasks"])
-    name = f"{split}_report.json" if not args.runs else f"{split}_{args.runs.stem}_report.json"
-    path = ROOT / "results" / "uv" / name
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, indent=1))
-    print("\nwrote", args.out, "and", path)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (args.out / "report.json").write_text(json.dumps(result, indent=1))
+    print(f"\nwrote rows.jsonl and report.json to {args.out}")
 
 
 def main() -> None:
@@ -292,28 +321,29 @@ def main() -> None:
     p.add_argument("--split", choices=["dev", "test"], required=True)
     p.add_argument("--per-benchmark", type=int, required=True)
     p.add_argument("--out", type=Path, required=True)
+    h = sub.add_parser("shard", help="split a whole split into fixed, label-blind shards")
+    h.add_argument("--split", choices=["dev", "test"], required=True)
+    h.add_argument("--size", type=int, required=True)
+    h.add_argument("--out-dir", type=Path, required=True)
+    m = sub.add_parser("meter", help="append a snapshot of the vLLM server's token and request counters")
+    m.add_argument("--server", default="http://localhost:8000")
+    m.add_argument("--label", required=True)
+    m.add_argument("--out", type=Path, required=True)
     f = sub.add_parser("fetch", help="download only the listed runs from Hugging Face")
-    f.add_argument("--split", choices=["dev", "test"], required=True)
-    f.add_argument("--runs", type=Path)
-    f.add_argument("--limit", type=int)
+    f.add_argument("--runs", type=Path, required=True, help="a run list from pick or shard")
     f.add_argument("--data", type=Path, required=True, help="local dataset folder (gets cleaned/ and screenshots/)")
-    c = sub.add_parser("convert")
-    c.add_argument("--split", choices=["dev", "test"], required=True)
+    c = sub.add_parser("convert", help="write UV trajectory folders and tasks.json for the listed runs")
+    c.add_argument("--runs", type=Path, required=True)
+    c.add_argument("--data", type=Path, required=True, help="the folder fetch wrote")
     c.add_argument("--out", type=Path, required=True)
-    c.add_argument("--runs", type=Path, help="a run list from pick (instead of --limit)")
-    c.add_argument("--limit", type=int)
-    c.add_argument("--cleaned", type=Path, required=True, help="cleaned AgentRewardBench trajectories")
-    c.add_argument("--screenshots", type=Path, required=True, help="the dataset's screenshots/ folder")
-    k = sub.add_parser("collect")
-    k.add_argument("--uv-dir", type=Path, required=True)
-    k.add_argument("--out", type=Path, required=True)
+    k = sub.add_parser("collect", help="score UV's verdicts; writes rows.jsonl and report.json")
+    k.add_argument("--uv-dir", type=Path, nargs="+", required=True, help="one or more UV input folders (e.g. one per shard)")
     k.add_argument("--runs", type=Path, help="score against this run list instead of the whole split")
-    k.add_argument("--limit", type=int)
-    k.add_argument("--endpoint", type=Path, default=ROOT / "results" / "uv" / "endpoint" / "qwen.json")
+    k.add_argument("--out", type=Path, required=True, help="output folder")
     k.add_argument("--backend-note", required=True,
                    help="GPU, precision, vLLM version and server flags, e.g. 'G4, bf16, vLLM 0.34.0, thinking off'")
     args = parser.parse_args()
-    {"pick": pick, "fetch": fetch, "convert": convert, "collect": collect}[args.command](args)
+    {"pick": pick, "shard": shard, "meter": meter, "fetch": fetch, "convert": convert, "collect": collect}[args.command](args)
 
 
 if __name__ == "__main__":
