@@ -1,0 +1,8 @@
+test: 1106 runs, success rate 0.267; always answering the rate gives Brier 0.196
+judge                                   AUROC   Brier           95% CI     ECE           95% CI  mean p
+Qwen, raw                               0.873   0.137  [0.111, 0.163]   0.137  [0.111, 0.164]   0.228
+Qwen, record                            0.846   0.143  [0.117, 0.170]   0.143  [0.117, 0.170]   0.229
+Jev, raw                                0.911   0.111  [0.094, 0.128]   0.048  [0.037, 0.075]   0.229
+Jev, record                             0.908   0.112  [0.095, 0.131]   0.063  [0.045, 0.090]   0.218
+Ours (full system)                      0.906   0.102  [0.086, 0.119]   0.037  [0.027, 0.058]   0.262
+Jev, graph (whole-run, wording 1)       0.908   0.112  [0.093, 0.131]   0.055  [0.038, 0.085]   0.217
