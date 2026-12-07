@@ -12,7 +12,7 @@ Frozen on: 2026-12-07 · commit: the commit that adds this file
 | Model | `Qwen/Qwen3.8-27B`, bf16, no quantization |
 | Server | vLLM 0.34.0: `--max-model-len 32768 --gpu-memory-utilization 0.9 --max-num-seqs 64` |
 | Added for UV | `--limit-mm-per-prompt '{"image": 10}'` (UV sends screenshots); `--default-chat-template-kwargs '{"enable_thinking": false}'` (as the Stage 1 judge) |
-| Sampling | UV sends no temperature; the server's default for the model applies (UV as published) |
+| Sampling | UV sends no temperature; the server's default for the model applies (UV as published). vLLM takes it from the model's `generation_config.json`: temperature 1.0, top_k 20, top_p 0.95 (server log, read 2026-12-07 during the test run; not a change). The Stage 1 Qwen judge uses temperature 0. |
 | GPU | Colab G4: NVIDIA RTX PRO 6000 Blackwell Server Edition, 96 GB |
 | Both UV roles | `--judge-model` and `--o4mini-model` = `Qwen/Qwen3.8-27B` |
 
