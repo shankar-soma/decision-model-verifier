@@ -1,0 +1,57 @@
+{
+ "note": "exploratory; cut-offs chosen on dev at 90%, applied once to test",
+ "judges": {
+  "Jev, record": {
+   "low": 0.09,
+   "high": 0.94,
+   "dev": {
+    "accepted": 0.03076923076923077,
+    "rejected": 0.5794871794871795,
+    "review": 0.3897435897435897,
+    "accept_accuracy": 1.0,
+    "reject_accuracy": 0.9026548672566371
+   },
+   "test": {
+    "accepted": 0.037070524412296565,
+    "rejected": 0.6066907775768535,
+    "review": 0.35623869801084995,
+    "accept_accuracy": 0.975609756097561,
+    "reject_accuracy": 0.9538002980625931,
+    "accept_accuracy_95": [
+     0.9073966408268734,
+     1.0
+    ],
+    "reject_accuracy_95": [
+     0.9345912929125139,
+     0.9715166076267859
+    ]
+   }
+  },
+  "Qwen, raw": {
+   "low": 3.120173717724623e-05,
+   "high": 0.999981074872069,
+   "dev": {
+    "accepted": 0.20512820512820512,
+    "rejected": 0.5846153846153846,
+    "review": 0.2102564102564103,
+    "accept_accuracy": 0.9,
+    "reject_accuracy": 0.9035087719298246
+   },
+   "test": {
+    "accepted": 0.19981916817359854,
+    "rejected": 0.5795660036166366,
+    "review": 0.22061482820976486,
+    "accept_accuracy": 0.8190045248868778,
+    "reject_accuracy": 0.9297971918876755,
+    "accept_accuracy_95": [
+     0.7582591448246969,
+     0.8735662431941924
+    ],
+    "reject_accuracy_95": [
+     0.9063467261904762,
+     0.9515891122932019
+    ]
+   }
+  }
+ }
+}
