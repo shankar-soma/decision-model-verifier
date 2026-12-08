@@ -1,0 +1,11 @@
+{
+ "why": "The midterm report (Sec. 5.5) ran UV with a Gemini 3.1 Flash Lite backend on these AssistantBench GPT-4o runs. It promised that tasks examined in the preliminary UV experiments are accounted for in the split manifest. All five tasks are in the official test split, so every UV test result is also reported with all runs of these tasks removed.",
+ "identified_by": "goal text and the GPT-4o label, both matching the midterm's Table 6 and Sec. 5.5",
+ "tasks": [
+  {"task_id": "assistantbench.improved.validation.0", "midterm_name": "gyms near Tompkins Square Park (runner troubleshooting)", "gpt4o_label": 1},
+  {"task_id": "assistantbench.improved.validation.20", "midterm_name": "Museum-pass savings", "gpt4o_label": 1},
+  {"task_id": "assistantbench.improved.validation.21", "midterm_name": "Late-night eatery", "gpt4o_label": 1},
+  {"task_id": "assistantbench.improved.validation.1", "midterm_name": "Yellowstone hikes", "gpt4o_label": 0},
+  {"task_id": "assistantbench.improved.validation.10", "midterm_name": "Whale-genome file", "gpt4o_label": 0}
+ ]
+}

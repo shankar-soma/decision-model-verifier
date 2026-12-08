@@ -1,0 +1,46 @@
+{
+ "split": "dev",
+ "rule": "sha256 of key, first 2 per benchmark",
+ "runs": [
+  [
+   "assistantbench",
+   "assistantbench.improved.validation.11",
+   "GenericAgent-gpt-4o-2024-11-20"
+  ],
+  [
+   "assistantbench",
+   "assistantbench.improved.validation.3",
+   "GenericAgent-meta-llama_Llama-3.3-70B-Instruct"
+  ],
+  [
+   "visualwebarena",
+   "visualwebarena.resized.739",
+   "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct"
+  ],
+  [
+   "visualwebarena",
+   "visualwebarena.525",
+   "GenericAgent-gpt-4o-2024-11-20"
+  ],
+  [
+   "webarena",
+   "webarena.666",
+   "GenericAgent-meta-llama_Llama-3.3-70B-Instruct"
+  ],
+  [
+   "webarena",
+   "webarena.666",
+   "GenericAgent-anthropic_claude-3.7-sonnet"
+  ],
+  [
+   "workarena",
+   "workarena.servicenow.three-changes-fix-wide-priority-uniform-risk-change-request-scheduling-l2",
+   "GenericAgent-anthropic_claude-3.7-sonnet"
+  ],
+  [
+   "workarena",
+   "workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+   "GenericAgent-gpt-4o-2024-11-20"
+  ]
+ ]
+}

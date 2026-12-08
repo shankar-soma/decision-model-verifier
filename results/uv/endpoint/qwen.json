@@ -1,0 +1,8 @@
+{
+  "CHAT_COMPLETION_PROVIDER": "openai",
+  "CHAT_COMPLETION_KWARGS_JSON": {
+    "model": "Qwen/Qwen3.8-27B",
+    "base_url": "http://localhost:8000/v1",
+    "api_key": "EMPTY"
+  }
+}

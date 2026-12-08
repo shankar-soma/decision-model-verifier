@@ -234,6 +234,15 @@ python -m verifier.graph.check_hashes                                      # eve
 
 Then follow [`scripts/graph/README.md`](scripts/graph/README.md), which lists the command behind each result.
 
+## E. Baselines on the matched backend and later analyses
+
+- Universal Verifier (Microsoft fara `a675d6d`) on Qwen3.8-27B, all 1,106 test runs: `verifier/uv.py` prepares
+  UV's inputs and scores its outputs; `notebooks/uv_colab.ipynb` runs it on Colab. Settings and every change:
+  `results/uv/FREEZE.md`; results: `results/uv/test/report.json`.
+- Qwen on the graph text: `verifier/qwen_graph.py`; results: `results/uv/qwen_graph_report.json`.
+- Calibration (Brier, ECE): `python scripts/calibration.py` (needs `python -m verifier.graph.unpack` first);
+  review band: `python scripts/review_band.py`. Both read saved answers only.
+
 ## Other folders
 
 - `quality_reports/methods_review/`: the two rounds of the independent methods review (findings, what was fixed,
@@ -258,5 +267,5 @@ Then follow [`scripts/graph/README.md`](scripts/graph/README.md), which lists th
 
 # Credits 
 AgentRewardBench (data, labels, released judges), Jev by TypeSafe, Qwen3.8-27B by the Qwen team, vLLM,
-scikit-learn, NumPy, SciPy and Matplotlib. Citations are in the report. See [`DATA_TERMS.md`](DATA_TERMS.md) for terms of use.
+scikit-learn, NumPy, SciPy and Matplotlib. Universal Verifier (MMRubricAgent) from Microsoft's fara repository. Citations are in the report. See [`DATA_TERMS.md`](DATA_TERMS.md) for terms of use.
  

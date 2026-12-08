@@ -1,0 +1,7 @@
+{"label": "test_shard_00 start", "unix_time": 1796681473.5804205, "prompt_tokens": 0.0, "generation_tokens": 0.0, "requests_finished": 0.0}
+{"label": "test_shard_10 start", "unix_time": 1796685816.714799, "prompt_tokens": 9959855.0, "generation_tokens": 622077.0, "requests_finished": 2390.0}
+{"label": "test_shard_10 end", "unix_time": 1796692122.9227147, "prompt_tokens": 25068455.0, "generation_tokens": 1497708.0, "requests_finished": 5710.0}
+{"label": "test_shard_11 start", "unix_time": 1796692564.7999635, "prompt_tokens": 25068455.0, "generation_tokens": 1497708.0, "requests_finished": 5710.0}
+{"label": "test_shard_11 end", "unix_time": 1796698871.189224, "prompt_tokens": 40637742.0, "generation_tokens": 2387937.0, "requests_finished": 9164.0}
+{"label": "test_shard_12 start", "unix_time": 1796699291.375353, "prompt_tokens": 40637742.0, "generation_tokens": 2387937.0, "requests_finished": 9164.0}
+{"label": "test_shard_12 end", "unix_time": 1796705597.7742956, "prompt_tokens": 55902347.0, "generation_tokens": 3256299.0, "requests_finished": 12582.0}

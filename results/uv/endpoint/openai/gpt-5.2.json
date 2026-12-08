@@ -1,0 +1,8 @@
+{
+  "CHAT_COMPLETION_PROVIDER": "openai",
+  "CHAT_COMPLETION_KWARGS_JSON": {
+    "model": "gpt-5.2",
+    "base_url": "http://127.0.0.1:8780/v1",
+    "api_key": "relay-adds-the-real-key"
+  }
+}
