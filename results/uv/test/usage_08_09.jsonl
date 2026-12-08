@@ -1,0 +1,4 @@
+{"label": "test_shard_08 start", "unix_time": 1796687499.8757188, "prompt_tokens": 0.0, "generation_tokens": 0.0, "requests_finished": 0.0}
+{"label": "test_shard_08 end", "unix_time": 1796691102.3785636, "prompt_tokens": 14610745.0, "generation_tokens": 842606.0, "requests_finished": 3197.0}
+{"label": "test_shard_09 start", "unix_time": 1796691217.24727, "prompt_tokens": 14610745.0, "generation_tokens": 842606.0, "requests_finished": 3197.0}
+{"label": "test_shard_09 end", "unix_time": 1796694819.7272885, "prompt_tokens": 29025213.0, "generation_tokens": 1681390.0, "requests_finished": 6381.0}

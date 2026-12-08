@@ -60,3 +60,9 @@ re-picked.
 - 2026-12-07, during shard 02, before any test score was viewed (only coverage counts had been printed): reporting
   only, no UV setting changed. `uv collect` adds Qwen on the record as a comparison row, and no longer prints an AUROC
   for UV's yes/no verdict (on 0/1 values it equals balanced accuracy; P/R/F1 are kept). Sampling defaults recorded above.
+- 2026-12-08: shards 08–09 ran in a teammate's G4 session and 10–11 on a teammate's A100 80 GB, same notebook and
+  settings (speed only). Shard 12 ran twice with the same coverage; we report our copy, picked before any test
+  score was computed.
+- 2026-12-08: 5 execution failures, all "one screenshot fails to load" (`validation.13` for all four agents,
+  `webarena.730` Llama). Shard 09 was retried once and failed the same way; no further retries.
+- 2026-12-08: cost sums each reported shard's meter snapshots in `results/uv/test/` (shard 00 from its first start).
