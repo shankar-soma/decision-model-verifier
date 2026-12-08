@@ -76,7 +76,7 @@ def main() -> None:
             lines.append(f"{name + ', ' + split:18s}{pct(r['accepted']):>10s}{pct(r['rejected']):>10s}{pct(r['review']):>10s}"
                          f"{pct(r['accept_accuracy']):>17s}{ci(r.get('accept_accuracy_95')):>15s}"
                          f"{pct(r['reject_accuracy']):>17s}{ci(r.get('reject_accuracy_95')):>15s}")
-        lines.append(f"{'':18s}cut-offs: reject at or below {low:.4g}, accept at or above {high:.4g}")
+        lines.append(f"{'':18s}cut-offs: reject at or below {low:.6g}, accept at or above {high:.6g}")
     print("\n".join(lines))
     (ROOT / "results" / "review_band.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     (ROOT / "results" / "review_band.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
