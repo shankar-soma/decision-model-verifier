@@ -595,7 +595,7 @@ A repeated action sequence & 106 & 10.4\% \\
 \end{figure}
 
 \paragraph{Cost.}
-Table~\ref{tab:cost} shows what each choice costs per judged run. The record cuts Jev's input from 11{,}382 to 3{,}399 tokens. Its fee falls from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. The latency numbers describe our setup only. Jev is a remote service and Qwen ran on one GPU, so they are not a hardware matched speed test. When the test success requests were sent in batches, Qwen took 1.96 seconds per run on the raw input and 0.89 on the record. Building the inputs took a median of 1.17 seconds per run for all input variants together. We therefore make no claim about end to end speed.
+Table~\ref{tab:cost} shows what each choice costs per judged run. The latency numbers describe our setup only. Jev is a remote service and Qwen ran on one GPU, so they are not a hardware matched speed test. When the test success requests were sent in batches, Qwen took 1.96 seconds per run on the raw input and 0.84 on the record. Building the inputs took a median of 1.17 seconds per run for all input variants together. We therefore make no claim about end to end speed.
 
 \begin{table}[!htbp]
 \caption{Cost per judged run. The cascade fit on development data sends no test run to Qwen, so the full system counts are Jev's alone.}
