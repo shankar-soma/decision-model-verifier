@@ -1,0 +1,120 @@
+{
+ "note": "UV on Qwen3.8-27B, all 1,106 test runs; meter snapshots summed per reported shard (FREEZE.md rule)",
+ "shards": {
+  "00": {
+   "prompt_tokens": 17062796,
+   "generation_tokens": 982980,
+   "requests_finished": 3709,
+   "unix_time": 4478
+  },
+  "01": {
+   "prompt_tokens": 13959546,
+   "generation_tokens": 842298,
+   "requests_finished": 3109,
+   "unix_time": 3302
+  },
+  "02": {
+   "prompt_tokens": 14733183,
+   "generation_tokens": 859089,
+   "requests_finished": 3271,
+   "unix_time": 3902
+  },
+  "03": {
+   "prompt_tokens": 14802033,
+   "generation_tokens": 891768,
+   "requests_finished": 3272,
+   "unix_time": 3602
+  },
+  "04": {
+   "prompt_tokens": 14697999,
+   "generation_tokens": 857097,
+   "requests_finished": 3232,
+   "unix_time": 3602
+  },
+  "05": {
+   "prompt_tokens": 14043642,
+   "generation_tokens": 833036,
+   "requests_finished": 3073,
+   "unix_time": 3602
+  },
+  "06": {
+   "prompt_tokens": 14808502,
+   "generation_tokens": 902846,
+   "requests_finished": 3257,
+   "unix_time": 3602
+  },
+  "07": {
+   "prompt_tokens": 15295730,
+   "generation_tokens": 853144,
+   "requests_finished": 3389,
+   "unix_time": 3602
+  },
+  "08": {
+   "prompt_tokens": 14610745,
+   "generation_tokens": 842606,
+   "requests_finished": 3197,
+   "unix_time": 3603
+  },
+  "09": {
+   "prompt_tokens": 14414468,
+   "generation_tokens": 838784,
+   "requests_finished": 3184,
+   "unix_time": 3602
+  },
+  "09 retry": {
+   "prompt_tokens": 25186,
+   "generation_tokens": 3148,
+   "requests_finished": 4,
+   "unix_time": 301
+  },
+  "10": {
+   "prompt_tokens": 15108600,
+   "generation_tokens": 875631,
+   "requests_finished": 3320,
+   "unix_time": 6306
+  },
+  "11": {
+   "prompt_tokens": 15569287,
+   "generation_tokens": 890229,
+   "requests_finished": 3454,
+   "unix_time": 6306
+  },
+  "12": {
+   "prompt_tokens": 14879737,
+   "generation_tokens": 820845,
+   "requests_finished": 3374,
+   "unix_time": 3602
+  },
+  "13": {
+   "prompt_tokens": 15331634,
+   "generation_tokens": 916929,
+   "requests_finished": 3273,
+   "unix_time": 3902
+  }
+ },
+ "total": {
+  "prompt_tokens": 209343088,
+  "generation_tokens": 12210430,
+  "requests_finished": 46118,
+  "unix_time": 57318
+ },
+ "per_run": {
+  "input_tokens": 189279.46473779384,
+  "output_tokens": 11040.171790235081,
+  "requests": 41.698010849909586,
+  "wall_seconds": 51.824869642205954
+ },
+ "wall_hours": 15.921751617855495,
+ "usd_per_1000_at_qwen_list_price": 32.99550459312839,
+ "qwen_price_usd_per_m": [
+  0.06,
+  1.96
+ ],
+ "gpt52_reference": {
+  "runs": 3,
+  "requests": 129,
+  "usd": 1.7567987500000024,
+  "input_tokens": 652413,
+  "output_tokens": 43934
+ }
+}

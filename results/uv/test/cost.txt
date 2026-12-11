@@ -1,0 +1,5 @@
+UV test run (1,106 runs): 209,343,088 input and 12,210,430 output tokens, 46,118 requests
+per run: 189,279 input, 11,040 output tokens, 41.7 requests, 51.8 s wall time
+wall time summed over sessions: 15.9 h
+at the Qwen list price $0.06 / $1.96 per M tokens: $33.00 per 1,000 runs
+GPT-5.2 reference (3 dev runs): 129 requests, $1.76

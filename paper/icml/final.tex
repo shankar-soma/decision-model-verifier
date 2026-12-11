@@ -160,22 +160,33 @@ A cascade then asks Qwen about borderline runs only. If $|p_1 - c| \le \delta$, 
 
 We first studied counterfactual replay of actions, and then planned an evidence graph with requirement level decisions and abstention. Our first stage is simpler. It replaces the graph with a flat record, because the decision model reads text. We kept the checklist idea as extra questions and tested it by removal. In a second stage we built the graph and asked about it directly (Section~\ref{sec:graph}). That stage also covers looping, which our midterm studied. Midterm numbers used a different data split, so we do not compare them with the numbers here.
 
+\subsection{The Run Graph (Second Stage)}
+\label{sec:graph}
+
+In the second stage, code turns each run into a graph, and Jev answers targeted questions about it. Every page the agent saw is a state. Every action is an edge from the state before it to the state after it. Code also notes when the agent comes back to a page it saw before. An edge is a commit edge when the record's change list would list it, so the commit edges of a run are exactly its listed changes.
+
+Jev answers four kinds of questions. For each commit edge it is asked whether the action was needed and whether it changed something the task did not ask for. For each page the agent left and came back to, code lists what appeared and disappeared. Jev is asked whether this shows a change the task did not ask for. For each requirement of the task, Jev is asked whether it was met. A model, GPT-6 Luna, writes the requirements from the task text alone, and code checks that each one is an exact part of the task. Three code detectors mark stretches of steps that may be loops, and for each one Jev is asked whether the agent looped without progress. Jev also answers the success and looping questions about the whole run. Each question has three wordings, fixed before any answer was seen.
+
+The graph is written out as text for Jev. The task, the requirements, the final answer, every action, and the final page are always kept. Other page content is cut first when the text is too long. Each label is scored by a fixed rule with one threshold. The frozen success rule takes the lowest requirement score. The frozen side effect rule scores each commit edge by its harm answer times one minus its need answer. It takes the largest of these over the run, and then the larger of that and the record's whole run side effect question. The frozen looping rule takes the largest score of a loop that Jev confirmed, or the whole run looping question when no detector fired.
+
+We later built a second version of the graph text. It shows each page once and the run as one timeline. It asks the harm question only about writes. A write is a commit edge that presses Enter, has a name such as save or submit, or confirms a form that was just filled. Its side effect score is the largest harm answer over the writes, and 0 for a run with no write. Its success score averages the percentile ranks of the first version's frozen score and its own lowest requirement score.
+
 \section{Evaluation Setup}
 
 \paragraph{Data and labels.}
-We use the official AgentRewardBench development and test splits and the primary annotator's labels. Runs marked unsure are left out. The runs come from four agents based on GPT-4o \citep{openai2024gpt4o}, Claude 3.7 Sonnet \citep{anthropic2025claude}, Qwen2.5-VL \citep{bai2025qwenvl}, and Llama 3.3 \citep{grattafiori2024llama}. Table~\ref{tab:data} gives the counts.
+We use the official AgentRewardBench development and test splits and the primary annotator's labels. Runs marked unsure are left out. The looping label marks 92 of the 195 development runs and 584 of the 1{,}106 test runs. The runs come from four agents based on GPT-4o \citep{openai2024gpt4o}, Claude 3.7 Sonnet \citep{anthropic2025claude}, Qwen2.5-VL \citep{bai2025qwenvl}, and Llama 3.3 \citep{grattafiori2024llama}. Table~\ref{tab:data} gives the counts.
 
 \begin{table}[!htbp]
-\caption{Data used. Success is the positive class for success and a side effect is the positive class for side effects.}
+\caption{Data used. Success is the positive class for success, a side effect for side effects, and a loop for looping.}
 \label{tab:data}
 \centering
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Split & Runs & Successes & Runs for side effects & With a side effect \\
+Split & Runs & Successes & Runs for side effects & With a side effect & Looping \\
 \midrule
-Development & 195 & 60 & 195 & 12 \\
-Test & 1{,}106 & 295 & 1{,}105 & 72 \\
+Development & 195 & 60 & 195 & 12 & 92 \\
+Test & 1{,}106 & 295 & 1{,}105 & 72 & 584 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -183,11 +194,17 @@ Test & 1{,}106 & 295 & 1{,}105 & 72 \\
 \paragraph{Protocol.}
 Prompts, thresholds, the combiner, and the cascade width are chosen with development data only. For each model we picked the better of two success prompts by development AUROC on the raw input. Each threshold maximizes F1 on development data. The same rule applies to every method we run, except the side effect review described in the method. Both models received the same record and the same raw input.
 
+\paragraph{Protocol for the graph.}
+The graph stage froze one rule and one threshold per label on development data before it scored test. A variant replaced the main rule only if it had the higher cross validated F1 in at least 45 of the 50 development splits. After the first test run we found that 267 runs had been shown the requirements of another run of the same task. In 89 WorkArena tasks the names and values change from run to run, and the requirements had been stored by task. We fixed this, wrote requirements for each goal, and scored test a second time. The fix changed the frozen success rule from the mean to the lowest requirement score, and its test AUROC from .914 to .893. All graph numbers here are from after the fix. The second version of the graph was frozen by a rule written before any of its test requests.
+
+\paragraph{Baselines on the same backend.}
+The Universal Verifier (UV) judges a run with rubrics and screenshots \citep{rosset2026verifiers}. We ran its released code with its default options on all 1{,}106 test runs. Both of its model roles used Qwen3.8-27B, served with vLLM as for our LLM judge. Its settings were written down before the first test run. UV reads the task, every action, the screenshot after each action, and the final answer. It does not see the agent's reasoning, the accessibility trees, or any label. UV sends no temperature, so it ran at the server's default of 1.0, while our Qwen judge uses 0. UV returns a yes or no outcome verdict and a rubric score. We report precision, recall, and F1 for the verdict and AUROC for the rubric score. We also asked Qwen our success question on the graph text, so that both judges are tested on the raw input, the record, and the graph.
+
 \paragraph{Inputs compared.}
 The \emph{raw input} has the task, final answer, final URL, every action, and the accessibility trees of the final page and up to 12 earlier URLs, cut to 40{,}000 characters. It averages 29{,}919 characters. It is therefore not the whole run either. The \emph{short record} is described above.
 
 \paragraph{Metrics.}
-We report precision, recall, F1, and AUROC for the positive class. The benchmark treats precision as the main concern, so we report it throughout. Intervals are 95\% bootstrap intervals with 2{,}000 resamples. We resample tasks and not runs, because several agents attempt the same task and their runs are not independent. VisualWebArena serves 100 tasks under two ids each, \texttt{N} and \texttt{resized.N}, with the same goal, so we count each pair as one task. The test split then has \res{test.tasks} tasks. Differences between methods are paired on the same resamples. We do not correct for multiple comparisons.
+We report precision, recall, F1, and AUROC for the positive class. The benchmark treats precision as the main concern, so we report it throughout. Intervals are 95\% bootstrap intervals with 2{,}000 resamples. We resample tasks and not runs, because several agents attempt the same task and their runs are not independent. VisualWebArena serves 100 tasks under two ids each, \texttt{N} and \texttt{resized.N}, with the same goal, so we count each pair as one task. The test split then has \res{test.tasks} tasks. Differences between methods are paired on the same resamples. We do not correct for multiple comparisons. We also report the Brier score and the expected calibration error (ECE) with 10 bins of equal width. They show whether a score can be read as a probability.
 
 To test whether a method could accept successes without review, we use the false accept success rate, $\mathrm{FASR} = \text{false accepts} / \text{accepts}$. We bound it with a one sided 95\% Clopper-Pearson limit \citep{clopper1934}, testing thresholds from strict to loose on development data and stopping at the first failure \citep{angelopoulos2021ltt}. Certifying a rate of 10\% needs at least 29 accepts with no errors.
 
@@ -202,6 +219,7 @@ We state this plainly because it affects how much to trust each number.
 \item The first run cut off 98 Qwen verdicts at a 600 token limit. We re-asked those at 2{,}000 tokens, kept the chosen prompt, and refit. All numbers here are from the corrected run. One verdict is still unreadable.
 \item Earlier design work used a different split that overlaps the official test split. The test split is therefore not fully untouched.
 \item The change list was shaped by reading development runs with side effects.
+\item The graph stage, the UV run, Qwen on the graph text, the calibration, and the review band all came after the first test run. They reuse a test split we had already scored. The graph and UV settings were fixed before their own test runs. The calibration and the review band reuse saved answers.
 \item Two controls on the record were added after the test run, one for side effects and one for looping. Their questions and cuts were fixed on development data before any test request. They reuse a test split we had already scored, so we treat them as exploratory.
 \item While preparing the code release we found that the full system depends on which development runs share a fold. A newer release of scikit-learn splits them differently from the one we ran. We saved the split behind our numbers with the code and added a test over 50 random splits.
 \item Two fixes to the full system came after the test run. The saved split had put both ids of 8 development tasks in different folds, so we keyed the folds by task. The combiner also standardized its features with all development runs before cross validation, so we now standardize within each training fold. Both fixes change only the fitted system. Its test F1 moved from 69.9 to 70.4 after the first fix and to \res{full.f1} after the second. The refit also no longer sends any run to the second judge. Every single question result is unchanged.
@@ -452,11 +470,108 @@ Few parts have an F1 effect that keeps its sign across all splits. Removing the 
 \end{figure}
 
 \FloatBarrier
+\subsection{The Run Graph}
+
+Table~\ref{tab:graph} gives the test results of the graph next to the record. On success the graph did not beat the record. Asked the same whole run question, Jev scored .908 AUROC on both. The frozen rule, the lowest requirement score, reached .893, with a difference of [$-0.036$, $+0.003$] against the record. The lowest requirement falls as tasks get longer. The mean frozen score of true successes is .622 for tasks with one to three requirements and .264 for tasks with six or more. Successes on long tasks are therefore often rejected. The frozen rule also needs all three wordings of every question, about 43{,}900 Jev input tokens per run against 3{,}399 for the record.
+
+On side effects the first version scored below the record, at .684 against .726. The record's whole run question sets the run score in 93\% of test runs, and the graph's own evidence alone reaches only .646. The second version scored .753 [.676, .820], which is .069 above the first version, with an interval of [$-0.003$, $+0.142$]. Its F1 of 30.8 is still below the 36.4 of the per change questions. Its cut came from 12 development positives and was too strict for test. Neither version reaches the .798 of the definition control in Section~\ref{sec:sidectrl}.
+
+Both views give Jev the same goal, final answer, actions, and final page. The graph's commit edges are the record's listed changes. Jev gives almost the same success score on both views, with a correlation of .937 over the test runs. The graph adds more pages and the links between them, and these did not change Jev's verdicts.
+
+\begin{table}[!htbp]
+\caption{The graph on test, next to the record. Rules and cuts were frozen on development data. The graph's whole run F1 is between \res{gap.graphwhole.high} and 73.4 depending on where its cut sits between two development scores. The looping rules marked no model use only the actions.}
+\label{tab:graph}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\toprule
+Label & Method & AUROC & F1 \\
+\midrule
+Success & Jev, record, whole run & \res{jevrec.auroc} & \res{jevrec.f1} \\
+ & Graph, whole run question & .908 & 73.4 \\
+ & Graph, lowest requirement (frozen) & .893 & 71.1 \\
+ & Graph, second version (frozen) & .903 & 71.3 \\
+\midrule
+Side effect & Jev, record, per change & \res{side.jevchange.auroc} & \res{side.jevchange.f1} \\
+ & Jev, record, definition control & \res{ctrl.side.auroc} & \res{ctrl.side.f1} \\
+ & Graph (frozen) & .684 & 25.5 \\
+ & Graph, second version (frozen) & .753 & 30.8 \\
+\midrule
+Looping & One minus success, record & .832 & 74.1 \\
+ & Detector (a), no model & .839 & 86.4 \\
+ & Repeated three actions, no model & .918 & 88.6 \\
+ & Jev, record, looping question & \res{ctrl.loop.auroc} & \res{ctrl.loop.f1} \\
+ & Graph (frozen) & .927 & 88.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Looping}
+\label{sec:loop}
+
+The second stage also judged looping. The frozen graph reaches an AUROC of .927 and an F1 of 88.2. A rule from our midterm report flags a run when any sequence of three actions repeats. It uses no model, and development data picks it again on the official split. On test it reaches .918 and 88.6. Against the graph it changes AUROC by $-0.009$ [$-0.024$, $+0.006$] and F1 by $+0.4$ [$-1.0$, $+1.8$]. On the 811 failed runs alone the two reach .897 and .898. Asking Jev the graph's looping question on the record gives \res{ctrl.loop.auroc}, which changes AUROC by \res{ctrl.loop-graph.auroc} \res{ctrl.loop-graph.auroc.ci} against the graph. Many looping runs simply run out of steps. Of the 610 test runs that stop at the 30 step limit, 84.6\% loop, and step count alone reaches an AUROC of .889. Looping can mostly be read from the actions, so the decision model adds little here.
+
+\subsection{The Universal Verifier and Qwen on the Same Backend}
+\label{sec:uv}
+
+UV finished 1{,}101 of the 1{,}106 test runs. The other 5 failed because a screenshot did not load. Table~\ref{tab:uv} compares it with our judges on the same 1{,}101 runs. UV's verdict is precise but misses many successes. Its precision is 75.1, its recall 46.1, and its F1 57.1 [49.7, 64.0]. Its rubric score ranks runs with an AUROC of .785. On the same runs Jev on the record reaches 73.2 F1 and .908 AUROC. UV is also much larger. It sends about 42 requests and 189{,}000 input tokens per run. At Qwen's list price this is about \$33 per 1{,}000 runs, against \$1.09 for our Qwen judge and \$0.14 for Jev on the record. Leaving out the 5 tasks we looked at with UV in our midterm gives the same F1. These numbers describe UV on a 27B open model sampled at a temperature of 1.0. UV's options name a hosted model, o4-mini, for one of its roles, so this is not a test of UV as published. With GPT-5.2, three development runs cost \$1.76.
+
+\begin{table}[!htbp]
+\caption{UV and our judges on the 1{,}101 test runs that UV finished, all on Qwen3.8-27B except Jev. UV's verdict is yes or no, so it has no AUROC. Its rubric score has no threshold, so it has no F1. Tokens are mean input tokens per run.}
+\label{tab:uv}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrlrr}
+\toprule
+Judge & P & R & F1 95\% CI & AUROC & Tokens \\
+\midrule
+UV, verdict & 75.1 & 46.1 & 57.1 [49.7, 64.0] & & 189{,}279 \\
+UV, rubric score & & & & .785 & \\
+Jev, record & 67.7 & 79.7 & 73.2 [67.7, 78.1] & .908 & \res{jevrec.tokens} \\
+Qwen, raw & 72.5 & 74.2 & 73.4 [67.7, 78.6] & .873 & \res{qwenraw.tokens} \\
+Qwen, record & 75.2 & 67.8 & 71.3 [65.2, 76.7] & .846 & \res{qwenrec.tokens} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Qwen does not gain from the graph either. Asked our success question on the graph text, it reaches an AUROC of .831 and an F1 of 72.2. That is below its .873 on the raw input, by $-0.042$ [$-0.080$, $-0.007$], and close to its .846 on the record.
+
+\subsection{Calibration}
+
+AUROC and F1 do not show whether a score can be read as a probability. Table~\ref{tab:calib} gives the Brier score and the ECE on test. Always answering the success rate gives a Brier score of 0.196. Jev's scores are fairly well calibrated, with an ECE of 0.063 on the record and 0.048 on the raw input. Qwen's ECE is 0.137 on the raw input and on the graph. Its scores sit very close to 0 or 1, so a confident Qwen score says little more than its verdict. The full system has the lowest ECE, 0.037. Its combiner is a logistic regression fit on development labels, which may explain this. We did not test it.
+
+\begin{table}[!htbp]
+\caption{Calibration of the success scores on test, with 95\% intervals. Lower is better for Brier and ECE.}
+\label{tab:calib}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrll}
+\toprule
+Judge & AUROC & Brier & ECE \\
+\midrule
+Jev, record & .908 & .112 [.095, .131] & .063 [.045, .090] \\
+Jev, raw & .911 & .111 [.094, .128] & .048 [.037, .075] \\
+Jev, graph & .908 & .112 [.093, .131] & .055 [.038, .085] \\
+Qwen, raw & .873 & .137 [.111, .163] & .137 [.111, .164] \\
+Qwen, record & .846 & .143 [.117, .170] & .143 [.117, .170] \\
+Qwen, graph & .831 & .137 [.110, .166] & .137 [.110, .166] \\
+Full system & .906 & .102 [.086, .119] & .037 [.027, .058] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \subsection{Can Any Method Accept Successes Without Review?}
 
-A user may want to accept the runs a verifier is sure about and review the rest. On development data, no Jev method could be certified at a false accept rate of 10\%, 20\%, or 30\%. Qwen on the raw input could be certified only at 30\%. Its threshold accepted \res{fasr.qwen.accepts} test runs, of which \res{fasr.qwen.wrong} were wrong (\res{fasr.qwen.rate}\%, upper limit \res{fasr.qwen.upper}\%). No method could be certified at 10\%. The full system was fit on the development data, so a certificate computed on that data is not valid for it.
+A user may want to accept the runs a verifier is sure about and review the rest. On development data, no Jev method could be certified at a false accept rate of 10\%, 20\%, or 30\%. Qwen on the raw input could be certified only at 30\%. Its threshold accepted \res{fasr.qwen.accepts} test runs, of which \res{fasr.qwen.wrong} were wrong (\res{fasr.qwen.rate}\%, upper limit \res{fasr.qwen.upper}\%). No method could be certified at 10\%. The full system was fit on the development data, so a certificate computed on that data is not valid for it. A certificate at 10\% needs at least 29 accepted development runs with no failure. With 60 development successes no method comes close. The lowest upper bound that any method reaches on development data is 16.9\%, for Qwen on the raw input at 35 accepts with 2 failures. Jev on the record reaches 31.1\% at best, and the frozen graph 28.8\%.
 
 Table~\ref{tab:fasr} gives a fairer view by accepting the same share of test runs from each method. Even among the top 10\% of runs, about one accepted run in ten was a failure for Jev and Qwen. On the reported split the full system did better in the top 10\%, but at 20\% and 25\% it was about the same as Qwen.
+
+\paragraph{A review band.}
+A user may also accept only the clearest runs, reject the clearest failures, and review the rest. We set two cuts on development data. At least 90\% of the development runs above the upper cut succeeded, and at least 90\% of those below the lower cut failed. The rule was fixed before it was first run. On test, Jev on the record accepts only 3.7\% of runs, and 97.6\% of those are successes. It rejects 60.7\%, of which 95.4\% are failures, and leaves 35.6\% for review. Qwen on the raw input accepts 20.0\% of runs, but only 81.9\% [75.8, 87.4] of those are successes, below the 90\% it showed on development data. Qwen accepts more but is right less often, which fits its poor calibration.
 
 \begin{table}[!htbp]
 \caption{False accept success rate on test when each method accepts its highest scored share of runs. This uses only the ranking and gives no guarantee.}
