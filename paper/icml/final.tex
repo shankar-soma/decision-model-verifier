@@ -191,7 +191,7 @@ Test & 1{,}106 & 295 & 1{,}105 & 72 & 584 \\
 \end{table}
 
 \paragraph{Protocol.}
-Prompts, thresholds, the combiner, and the cascade width are chosen with development data only. For each model we picked the better of two success prompts by development AUROC on the raw input. Each threshold maximizes F1 on development data. The same rule applies to every method we run, except the side effect review described in the method. Both models received the same record and the same raw input.
+Prompts, thresholds, the combiner, and the cascade width are chosen with development data only. For each model we picked the better of two success prompts by development AUROC on the raw input. Each threshold maximizes F1 on development data. The same rule applies to every method we run, except the side effect review (Appendix~\ref{app:abl}). Both models received the same record and the same raw input.
 
 \paragraph{Protocol for the graph.}
 For the graph stage we froze one rule and one threshold per label on development data before scoring test. A variant replaced the main rule only if it had the higher cross validated F1 in at least 45 of the 50 development splits. After the first test run we found that 267 runs had been shown the requirements of another run of the same task. We fixed this and scored test a second time (Appendix~\ref{app:graph}). All graph numbers here are from after the fix.
@@ -417,7 +417,7 @@ Full system & .906 & .102 [.086, .119] & .037 [.027, .058] \\
 \FloatBarrier
 \subsection{Can Any Method Accept Successes Without Review?}
 
-A user may want to accept the runs a verifier is sure about and review the rest. On development data, no Jev method could be certified at a false accept rate of 10\%, 20\%, or 30\%. Qwen on the raw input could be certified only at 30\%. Its threshold accepted \res{fasr.qwen.accepts} test runs, of which \res{fasr.qwen.wrong} were wrong (\res{fasr.qwen.rate}\%, upper limit \res{fasr.qwen.upper}\%). No method could be certified at 10\%. That needs at least 29 accepted development runs with no failure, and with 60 development successes no method comes close. The full system was fit on the development data, so a certificate from that data is not valid for it (Appendix~\ref{app:graph}).
+A user may want to accept the runs a verifier is sure about and review the rest. On development data, no Jev method could be certified at a false accept rate of 10\%, 20\%, or 30\%. Qwen on the raw input could be certified only at 30\%. Its threshold accepted \res{fasr.qwen.accepts} test runs, of which \res{fasr.qwen.wrong} were wrong (\res{fasr.qwen.rate}\%, upper limit \res{fasr.qwen.upper}\%). No method could be certified at 10\%. That needs at least 29 accepted development runs with no failure, and with 60 development successes no method comes close (Appendix~\ref{app:graph}). The full system was fit on the development data, so a certificate from that data is not valid for it.
 
 Table~\ref{tab:fasr} gives a fairer view by accepting the same share of test runs from each method. Even among the top 10\% of runs, about one accepted run in ten was a failure for Jev and Qwen. On the reported split the full system did better in the top 10\%. At 20\% and 25\% it was about the same as Qwen.
 
@@ -469,7 +469,7 @@ The record might score as well as the raw input because the raw input is also cu
 
 \section{Conclusion}
 
-A decision model reading a short record judged web agent success about as well as an open-weights LLM judge. It used about 70\% fewer input tokens and almost no output. It stayed slightly below the best released judge and did not meet our preset margin. For side effects, stating what counts as an unwanted change helped the decision model. Asking about each change adds a pointer to the suspect action, but no accuracy. More structure did not help. A graph of the run tied the record on success and fell below it on side effects. A free rule matched it on looping. The Universal Verifier on the same open model was less accurate and far more costly. These verifiers are useful for cheap screening and for ranking runs for review. They are not yet safe to trust without review. Next steps are to hand check flagged actions, add screenshots for visual tasks, and collect more side effect labels for tuning.
+A decision model reading a short record judged web agent success about as well as an open-weights LLM judge. It used about 70\% fewer input tokens and almost no output. It stayed slightly below the best released judge and did not meet our preset margin. For side effects, stating what counts as an unwanted change helped the decision model. Asking about each change adds a pointer to the suspect action, but no accuracy. More structure did not help. A graph of the run tied the record on success and fell below its best side effect question. A free rule matched it on looping. The Universal Verifier on the same open model was less accurate and far more costly. These verifiers are useful for cheap screening and for ranking runs for review. They are not yet safe to trust without review. Next steps are to hand check flagged actions, add screenshots for visual tasks, and collect more side effect labels for tuning.
 
 \section*{Code and Artifacts}
 
@@ -786,7 +786,7 @@ In 89 WorkArena tasks the names and values change from run to run, and the requi
 The mean frozen success score of true successes is .622 for tasks with one to three requirements and .264 for tasks with six or more. The frozen rule needs all three wordings of every question. On side effects the graph's own evidence alone, without the record's whole run question, reaches an AUROC of .646. On looping, the midterm rule and the graph reach .897 and .898 on the 811 failed runs alone. Of the 610 test runs that stop at the 30 step limit, 84.6\% loop.
 
 \paragraph{The Universal Verifier.}
-UV does not see the agent's reasoning, the accessibility trees, or any label. UV sends no temperature, so the server default of 1.0 applied. Leaving out the 5 tasks we looked at with UV in our midterm gives the same F1. UV's options name a hosted model, o4-mini, for one of its roles, and we used Qwen3.8-27B in both. With GPT-5.2, three development runs cost \$1.76.
+UV does not see the agent's reasoning, the accessibility trees, or any label. UV sends no temperature, so the server default of 1.0 applied. Leaving out the 5 tasks we looked at with UV in our midterm gives the same F1. UV's options name two hosted models, GPT-5.2 and o4-mini, for its two roles. We used Qwen3.8-27B in both. OpenAI has retired o4-mini, so with GPT-5.2 in both roles three development runs cost \$1.76.
 
 \paragraph{Review without certificates.}
 On development data the lowest upper bound on the false accept rate is 16.9\%. Qwen on the raw input reaches it at 35 accepts with 2 failures. Jev on the record reaches 31.1\% at best, and the frozen graph 28.8\%.
