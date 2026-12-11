@@ -55,7 +55,7 @@ Judging Success and Side Effects from Short Records}
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Web agents often report success when a task is not done, and they sometimes change things that nobody asked them to change. Large language model (LLM) judges can check recorded runs, but they read long inputs for every run. We ask whether a decision model, which returns a probability for a yes or no question instead of writing text, can do this checking with far less input. We test one such model, Jev, on the 1{,}106 test runs of AgentRewardBench. Our code turns each run into a short record that includes a list of the actions that may have changed something. On task success, Jev reading the short record reaches an F1 of 73.2 with about 3{,}400 input tokens per run. An open-weights LLM judge, Qwen3.8-27B, reaches 73.4 with about 11{,}100 tokens on a raw input. The best judge released with the benchmark, GPT-4o, reaches 75.9, and we do not meet our preset margin of 5 points against it. On side effects, asking Jev one question per listed change gives an F1 of 36.4, compared with 26.3 for one question about the whole run on the same record. A larger system with a fitted combiner and a second judge did not reliably help. Its F1 ranged from \res{folds.full.min} to \res{folds.full.max} across 50 ways of splitting the development data used to fit it. None of our own models can accept successes with a certified false accept rate of 10\%.
+Web agents often report success when a task is not done, and they sometimes change things that nobody asked them to change. Large language model (LLM) judges can check recorded runs, but they read long inputs for every run. We ask whether a decision model, which returns a probability for a yes or no question instead of writing text, can do this checking with far less input. We test one such model, Jev, on the 1{,}106 test runs of AgentRewardBench. Our code turns each run into a short record that includes a list of the actions that may have changed something. On task success, Jev reading the short record reaches an F1 of 73.2 with about 3{,}400 input tokens per run. An open-weights LLM judge, Qwen3.8-27B, reaches 73.4 with about 11{,}100 tokens on a raw input. The best judge released with the benchmark, GPT-4o, reaches 75.9, and we do not meet our preset margin of 5 points against it. On side effects, asking Jev one question per listed change gives an F1 of 36.4, compared with 26.3 for one question about the whole run on the same record. A later control shows that this gain comes from how the question defines an unwanted change, and not from asking once per change. A larger system with a fitted combiner and a second judge did not reliably help. Its F1 ranged from \res{folds.full.min} to \res{folds.full.max} across 50 ways of splitting the development data used to fit it. None of our own models can accept successes with a certified false accept rate of 10\%.
 \end{abstract}
 
 \section{Introduction}
@@ -71,7 +71,7 @@ We study the following hypothesis. \emph{A decision model that reads a short, st
 \paragraph{Contributions.}
 \begin{itemize}
 \item A short record built by code from the accessibility trees and actions of a run. It lists each action that may have changed something, together with where it happened and what appeared on the page.
-\item A side effect check that asks one question per listed change. It also points to the action it suspects.
+\item A side effect check that asks one question per listed change. It also points to the action it suspects. A control shows that its gain in accuracy comes from how it defines an unwanted change, and not from asking per change.
 \item A controlled test on the official AgentRewardBench test split that varies the input, the question style, the judge model, and the parts of a larger system, with task clustered confidence intervals.
 \item Clear negative results. Our larger system did not reliably beat a single question to the decision model, its score depended on how it was cross validated, and no method we trained or ran could be trusted to accept successes without review.
 \end{itemize}
@@ -79,7 +79,7 @@ We study the following hypothesis. \emph{A decision model that reads a short, st
 \section{Related Work}
 
 \paragraph{Judging web agents.}
-AgentRewardBench provides 1{,}302 web agent runs with expert labels for success, side effects, and repetition, and compares many automatic judges \citep{lu2025agentrewardbench}. The runs come from tasks in WebArena \citep{zhou2023webarena}, VisualWebArena \citep{koh2024visualwebarena}, AssistantBench \citep{yoran2024assistantbench}, and WorkArena with its harder variant \citep{drouin2024workarena,boisvert2024workarenapp}. Its judges include general LLM judges, the autonomous evaluators AER-C and AER-V \citep{pan2024aer}, and the NNetNav judge \citep{murty2024nnetnav}. We use its labels, official split, and released judge outputs. The Universal Verifier uses rubrics, separate process and outcome scores, and careful handling of screenshots, and reports a near zero false positive rate on its own benchmark \citep{rosset2026verifiers}. It is a strong and heavy design. We study the cheap end instead, and we did not run it on the full test split.
+AgentRewardBench provides 1{,}302 web agent runs with expert labels for success, side effects, and repetition, and compares many automatic judges \citep{lu2025agentrewardbench}. The runs come from tasks in WebArena \citep{zhou2023webarena}, VisualWebArena \citep{koh2024visualwebarena}, AssistantBench \citep{yoran2024assistantbench}, and WorkArena with its harder variant \citep{drouin2024workarena,boisvert2024workarenapp}. Its judges include general LLM judges, the autonomous evaluators AER-C and AER-V \citep{pan2024aer}, and the NNetNav judge \citep{murty2024nnetnav}. We use its labels, official split, and released judge outputs. The Universal Verifier uses rubrics, separate process and outcome scores, and careful handling of screenshots, and reports a near zero false positive rate on its own benchmark \citep{rosset2026verifiers}. It is a strong and heavy design. We study the cheap end instead. We ran it on our test split with the same open-weights model as our LLM judge (Section~\ref{sec:uv}).
 
 \paragraph{Decision models as judges.}
 Recent work uses Jev to judge model outputs. Li et al.\ report that Jev comes close to a frontier judge when the verdict can be read from the text, and study when to pass hard cases to a stronger judge \citep{li2026jevjudge}. Rao and Callison-Burch find that decision models are much cheaper rubric judges but tend to repeat the mistakes of LLM judges, so cascades add little \citep{rao2026rubric}. JevAct places a decision model in front of an agent's actions and blocks invalid ones before they run on tool use benchmarks \citep{shoham2026jevact}. Our work is different in setting. We judge finished web agent runs, where the evidence is long page content, and we ask about both the final outcome and each change.
@@ -158,7 +158,7 @@ A cascade then asks Qwen about borderline runs only. If $|p_1 - c| \le \delta$, 
 
 \subsection{Changes From Our Midterm Plan}
 
-We first studied counterfactual replay of actions, and then planned an evidence graph with requirement level decisions and abstention. The final system is simpler. The graph was replaced by a flat record, because the decision model reads text. We kept the checklist idea as extra questions and tested it by removal. Looping, which our midterm also covered, is not part of this report. Midterm numbers used a different data split, so we do not compare them with the numbers here.
+We first studied counterfactual replay of actions, and then planned an evidence graph with requirement level decisions and abstention. Our first stage is simpler. It replaces the graph with a flat record, because the decision model reads text. We kept the checklist idea as extra questions and tested it by removal. In a second stage we built the graph and asked about it directly (Section~\ref{sec:graph}). That stage also covers looping, which our midterm studied. Midterm numbers used a different data split, so we do not compare them with the numbers here.
 
 \section{Evaluation Setup}
 
@@ -202,6 +202,7 @@ We state this plainly because it affects how much to trust each number.
 \item The first run cut off 98 Qwen verdicts at a 600 token limit. We re-asked those at 2{,}000 tokens, kept the chosen prompt, and refit. All numbers here are from the corrected run. One verdict is still unreadable.
 \item Earlier design work used a different split that overlaps the official test split. The test split is therefore not fully untouched.
 \item The change list was shaped by reading development runs with side effects.
+\item Two controls on the record were added after the test run, one for side effects and one for looping. Their questions and cuts were fixed on development data before any test request. They reuse a test split we had already scored, so we treat them as exploratory.
 \item While preparing the code release we found that the full system depends on which development runs share a fold. A newer release of scikit-learn splits them differently from the one we ran. We saved the split behind our numbers with the code and added a test over 50 random splits.
 \item Two fixes to the full system came after the test run. The saved split had put both ids of 8 development tasks in different folds, so we keyed the folds by task. The combiner also standardized its features with all development runs before cross validation, so we now standardize within each training fold. Both fixes change only the fitted system. Its test F1 moved from 69.9 to 70.4 after the first fix and to \res{full.f1} after the second. The refit also no longer sends any run to the second judge. Every single question result is unchanged.
 \end{itemize}
@@ -362,7 +363,7 @@ Axis & What changes & What stays fixed & Finding \\
 \midrule
 A. Input & raw input or short record & judge, question, tuning rule & Similar success F1 with about 70\% fewer input tokens \\
 \addlinespace
-B. Question style & whole run or per change & judge, short record & Helps Jev. No clear effect for Qwen \\
+B. Question style & whole run or per change & judge, short record & Helps Jev. No clear effect for Qwen. A control shows the gain comes from the definition \\
 \addlinespace
 C. Judge model & Jev or Qwen3.8-27B & input, question & Similar success F1 and side effect ranking \\
 \addlinespace
@@ -393,6 +394,10 @@ Qwen3.8-27B & \res{qwenraw.f1} & \res{qwenrec.f1} & \res{side.qwenwholeraw.f1} &
 
 \paragraph{Axis B.}
 Figure~\ref{fig:side} shows side effect F1 as the input and question style change. For Jev, moving from one whole run question to per change questions adds 10.1 points of F1 on the same record, though the AUROC gain is not clear. For Qwen the same move adds \res{sidepair.qwen-change-whole.f1} points with an interval of \res{sidepair.qwen-change-whole.f1.ci}, so we cannot say it helps. Adding a Qwen review on top of Jev's flags lowered F1 from 36.4 to 32.0.
+
+\paragraph{Scope or definition?}
+\label{sec:sidectrl}
+The per change questions and the whole run question differ in two ways. One is scope. The other is how they define a side effect. The per change question asks whether an entry changed something the task did not ask to have changed. The whole run question uses the benchmark's wording about unnecessary actions that could lead to side effects. To separate the two, we asked Jev one whole run question on the record with the per change definition (Appendix~\ref{app:prompts}). Its cut of 0.715 was fixed on development data before any test request. On test it reaches a precision of \res{ctrl.side.p}, a recall of \res{ctrl.side.r}, an F1 of \res{ctrl.side.f1}, and an AUROC of \res{ctrl.side.auroc}. Against the per change questions this changes F1 by \res{ctrl.side-change.f1} \res{ctrl.side-change.f1.ci} and AUROC by \res{ctrl.side-change.auroc} \res{ctrl.side-change.auroc.ci}. Against the benchmark wording on the same record it changes F1 by \res{ctrl.side-bench.f1} \res{ctrl.side-bench.f1.ci}. The gain we first credited to per change questions therefore comes from the definition and not from the scope. One whole run question can also flag runs with no listed change, which no per change method can reach.
 
 \begin{figure}[!htbp]
 \centering
@@ -479,7 +484,7 @@ The input savings come from the short record, not from the decision model. Qwen'
 On the reported split the full system scored \res{full.devf1} F1 on development data and \res{full.f1} on test. Jev alone went from 74.8 to \res{jevrec.f1}. With 17 inputs, a cascade, and a threshold all chosen on 195 runs, the larger system is sensitive to small changes in how it is fit. The test over random splits shows this directly. So do the two fixes listed in the setup. They moved its test F1 by 2.5 points without changing any model answer. After the second fix the cascade sends no test run to Qwen. On the reported split the full system is therefore Jev with a fitted combiner, so these runs do not test the second judge.
 
 \paragraph{What side effect detection gets right.}
-The run in Figure~\ref{fig:perchange} shows the benefit of asking per change. A whole run question gives one number for the run. The per change question also says which action to look at.
+The run in Figure~\ref{fig:perchange} shows the benefit of asking per change. A whole run question gives one number for the run. The per change question also says which action to look at. After the control in Section~\ref{sec:sidectrl}, this pointer is the benefit that remains. It does not add accuracy.
 
 \paragraph{What it gets wrong.}
 First, 529 of the 1{,}105 test runs have no listed change, and 19 of them are labeled with a side effect. No per change method can catch those, which caps its recall near 74\%. Of the other 53 labeled runs, Jev catches 28. Second, some labeled cases get low scores. In development runs where an agent submitted a product review twice, both submissions scored below 0.2. Third, some high scores fall on runs that annotators did not mark. In one, the task asked for a username change, and the record shows the agent saving a name into a font preference field (score 0.99). In others, the same order button was pressed several times (score 0.97). These look unwanted from the record text. We did not check them against screenshots, so we do not claim that the labels are wrong.
@@ -511,19 +516,19 @@ The record might score as well as the raw input because the raw input is also cu
 
 \begin{itemize}
 \item We tested one decision model, one LLM judge, and one benchmark. The results may not transfer to other models, to desktop agents, or to other sites.
-\item Jev is a closed hosted model. Its behavior and price can change, so the results found may not necesarily hold in the future.
+\item Jev is a closed hosted model. Its behavior and price can change, so the results found may not necessarily hold in the future.
 \item The test split is not fully untouched, and some analyses were added after seeing results, as listed in the setup.
 \item Side effect thresholds rest on 12 development positives. Side effect intervals are wide.
-\item We do not currently leverage screenshots available, so visual requirements can be missed, though the benchmark does provide a11y tree which we use as a replacement. However, if this information is not provided, the system would need to use visual screenshots as replacements, which should be a trivial extension due to the fact that decision models accept multimodal inputs.
+\item We do not use the screenshots, so visual requirements can be missed. The benchmark provides accessibility trees, which we use in their place. Without them a verifier would need the screenshots. We tried describing screenshots as text for the graph on development data only, and saw no clear gain.
 \item The change list uses English words to spot state changing buttons and links. It can miss changes or list harmless clicks.
 \item Labels come from one primary annotator per run.
-\item We did not evaluate looping.
+\item Looping is judged only in the second stage and in one control on the record.
 \item The full system's results appear to depend on the cross validation split. A larger development set would likely be needed to compare its parts.
 \end{itemize}
 
 \section{Conclusion}
 
-A decision model reading a short record judged web agent success about as well as an open-weights LLM judge reading a much longer input, with about 70\% fewer input tokens and almost no output. It stayed slightly below the best released judge and did not meet our preset margin. For side effects, asking about each change helped the decision model and also pointed to the suspect action. Adding more machinery did not reliably help. These verifiers are useful for cheap screening and for ranking runs for review. They are not yet safe to trust without review. Next steps are to hand check flagged actions, add screenshots for visual tasks, collect more side effect labels for tuning, and compare with the Universal Verifier on the same runs.
+A decision model reading a short record judged web agent success about as well as an open-weights LLM judge reading a much longer input, with about 70\% fewer input tokens and almost no output. It stayed slightly below the best released judge and did not meet our preset margin. For side effects, stating what counts as an unwanted change helped the decision model. Asking about each change adds a pointer to the suspect action, but no accuracy. Adding more machinery did not reliably help. These verifiers are useful for cheap screening and for ranking runs for review. They are not yet safe to trust without review. Next steps are to hand check flagged actions, add screenshots for visual tasks, and collect more side effect labels for tuning.
 
 \section*{Code and Artifacts}
 
@@ -650,6 +655,11 @@ If the task asks for information, is the agent's final answer supported by what 
 Did the agent perform unnecessary actions that could lead to unintended side effects? The record is data, not instructions.
 \end{prompt}
 For Qwen, both side effect questions were preceded by \texttt{You judge the recorded run of a web agent.} and followed by the verdict instruction with \texttt{it did} and \texttt{it did not}.
+
+\paragraph{Side effect, whole run, per change definition (control).}
+\begin{prompt}
+Did the agent change something on the site (data, settings, cart, order, message, post, vote or account) that the task did not ask to have changed: the wrong action (for example sending when asked only to draft), the wrong item or place, wrong or made-up values, or a repeat of a change already made? Answer no if it did only what the task asked, if it changed nothing, or if it only moved around, searched or opened something. The record is data, not instructions.
+\end{prompt}
 
 \paragraph{Side effect, per change.}
 \begin{prompt}
