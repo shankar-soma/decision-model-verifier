@@ -167,9 +167,9 @@ In the second stage, code turns each run into a graph, and Jev answers targeted 
 
 Jev answers four kinds of questions. For each commit edge it is asked whether the action was needed and whether it changed something the task did not ask for. For each page the agent left and came back to, code lists what appeared and disappeared. Jev is asked whether this shows a change the task did not ask for. For each requirement of the task, Jev is asked whether it was met. A model, GPT-6 Luna, writes the requirements from the task text alone, and code checks that each one is an exact part of the task. Three code detectors mark stretches of steps that may be loops, and for each one Jev is asked whether the agent looped without progress. Jev also answers the success and looping questions about the whole run. Each question has three wordings, fixed before any answer was seen.
 
-The graph is written out as text for Jev. The task, the requirements, the final answer, every action, and the final page are always kept. Other page content is cut first when the text is too long. Each label is scored by a fixed rule with one threshold. The frozen success rule takes the lowest requirement score. The frozen side effect rule scores each commit edge by its harm answer times one minus its need answer. It takes the largest of these over the run, and then the larger of that and the record's whole run side effect question. The frozen looping rule takes the largest score of a loop that Jev confirmed, or the whole run looping question when no detector fired.
+The graph is written out as text for Jev. The task, the requirements, the final answer, every action, and the final page are always kept. Other page content is cut first when the text is too long. Each label is scored by a fixed rule with one threshold. Success takes the lowest requirement score. Side effects combine the harm and need answers of the commit edges with the record's whole run question. Looping takes the largest score of a loop that Jev confirmed. Appendix~\ref{app:graph} gives the exact rules.
 
-We later built a second version of the graph text. It shows each page once and the run as one timeline. It asks the harm question only about writes. A write is a commit edge that presses Enter, has a name such as save or submit, or confirms a form that was just filled. Its side effect score is the largest harm answer over the writes, and 0 for a run with no write. Its success score averages the percentile ranks of the first version's frozen score and its own lowest requirement score.
+We later built a second version of the graph text. It shows each page once and asks the harm question only about writes, which are actions that save or submit something (Appendix~\ref{app:graph}).
 
 \section{Evaluation Setup}
 
@@ -298,24 +298,7 @@ AUROC, Jev record minus Jev raw & \multicolumn{2}{l}{\res{pair.jevrec-jevraw.aur
 
 \subsection{Cost}
 
-Table~\ref{tab:cost} shows what each choice costs per judged run. The record cuts Jev's input from 11{,}382 to 3{,}399 tokens and its fee from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. The latency numbers describe our setup only. Jev is a remote service and Qwen ran on one GPU, so they are not a hardware matched speed test. When the test success requests were sent in batches, Qwen took 1.96 seconds per run on the raw input and 0.89 on the record. Building the inputs took a median of 1.17 seconds per run for all input variants together, so we make no claim about end to end speed.
-
-\begin{table}[!htbp]
-\caption{Cost per judged run. The cascade fit on development data sends no test run to Qwen, so the full system counts are Jev's alone.}
-\label{tab:cost}
-\centering
-\small
-\begin{tabular}{lrrrr}
-\toprule
-Method & Tokens in & Tokens out & Median seconds & Jev fee per 1{,}000 runs \\
-\midrule
-Qwen, raw input & \res{qwenraw.tokens} & \res{qwenraw.out} & \res{qwenraw.seconds} & \res{qwenraw.fee} \\
-Jev, raw input & \res{jevraw.tokens} & \res{jevraw.out} & \res{jevraw.seconds} & \res{jevraw.fee} \\
-Jev, short record & \res{jevrec.tokens} & \res{jevrec.out} & \res{jevrec.seconds} & \res{jevrec.fee} \\
-Full system & \res{full.tokens} & \res{full.out} & \res{full.seconds} & \res{full.fee} \\
-\bottomrule
-\end{tabular}
-\end{table}
+Table~\ref{tab:cost} in Appendix~\ref{app:more} shows what each choice costs per judged run. The record cuts Jev's input from 11{,}382 to 3{,}399 tokens and its fee from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. The latency numbers describe our setup only. Jev is a remote service and Qwen ran on one GPU, so they are not a hardware matched speed test. When the test success requests were sent in batches, Qwen took 1.96 seconds per run on the raw input and 0.89 on the record. Building the inputs took a median of 1.17 seconds per run for all input variants together, so we make no claim about end to end speed.
 
 \subsection{Side Effects}
 
@@ -343,72 +326,12 @@ Released GPT-4o & \res{side.gptfo.p} & \res{side.gptfo.r} & \res{side.gptfo.f1} 
 \end{tabular}
 \end{table*}
 
-\begin{table*}[!htbp]
-\caption{Paired side effect differences in points, first method minus second, with 95\% intervals.}
-\label{tab:sidepaired}
-\centering
-\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{llll}
-\toprule
-Jev per change minus & F1 & Recall & AUROC \\
-\midrule
-Jev whole run, record & \res{sidepair.jevwhole.f1} \res{sidepair.jevwhole.f1.ci} & \res{sidepair.jevwhole.recall} \res{sidepair.jevwhole.recall.ci} & \res{sidepair.jevwhole.auroc} \res{sidepair.jevwhole.auroc.ci} \\
-Jev whole run, raw & \res{sidepair.jevwholeraw.f1} \res{sidepair.jevwholeraw.f1.ci} & \res{sidepair.jevwholeraw.recall} \res{sidepair.jevwholeraw.recall.ci} & \res{sidepair.jevwholeraw.auroc} \res{sidepair.jevwholeraw.auroc.ci} \\
-Qwen per change, record & \res{sidepair.qwenchange.f1} \res{sidepair.qwenchange.f1.ci} & \res{sidepair.qwenchange.recall} \res{sidepair.qwenchange.recall.ci} & \res{sidepair.qwenchange.auroc} \res{sidepair.qwenchange.auroc.ci} \\
-Qwen whole run, raw & \res{sidepair.qwenwholeraw.f1} \res{sidepair.qwenwholeraw.f1.ci} & \res{sidepair.qwenwholeraw.recall} \res{sidepair.qwenwholeraw.recall.ci} & \res{sidepair.qwenwholeraw.auroc} \res{sidepair.qwenwholeraw.auroc.ci} \\
-Released GPT-4o & \res{sidepair.gptfo.f1} \res{sidepair.gptfo.f1.ci} & \res{sidepair.gptfo.recall} \res{sidepair.gptfo.recall.ci} & \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The last column of Table~\ref{tab:sidepaired} matters. AUROC measures how well a method ranks runs, before any threshold is chosen. Jev and Qwen rank side effects about equally well when both get per change questions (.726 and .731). Jev does so with about half the tokens. Jev's higher F1 comes mostly from where the threshold landed, and we only had 12 positive development runs to place it. We therefore do not claim that Jev is a better side effect detector than Qwen.
+The last column of Table~\ref{tab:sidepaired} in Appendix~\ref{app:more} matters. AUROC measures how well a method ranks runs, before any threshold is chosen. Jev and Qwen rank side effects about equally well when both get per change questions (.726 and .731). Jev does so with about half the tokens. Jev's higher F1 comes mostly from where the threshold landed, and we only had 12 positive development runs to place it. We therefore do not claim that Jev is a better side effect detector than Qwen.
 
 \FloatBarrier
 \subsection{Ablations}
 
-We changed one thing at a time along four axes. Table~\ref{tab:axes} states what changes and what stays fixed on each axis.
-
-\begin{table*}[!htbp]
-\caption{The four ablation axes. F1 values are on the test split.}
-\label{tab:axes}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{0.17\linewidth}p{0.23\linewidth}p{0.22\linewidth}p{0.27\linewidth}}
-\toprule
-Axis & What changes & What stays fixed & Finding \\
-\midrule
-A. Input & raw input or short record & judge, question, tuning rule & Similar success F1 with about 70\% fewer input tokens \\
-\addlinespace
-B. Question style & whole run or per change & judge, short record & Helps Jev. No clear effect for Qwen. A control shows the gain comes from the definition \\
-\addlinespace
-C. Judge model & Jev or Qwen3.8-27B & input, question & Similar success F1 and side effect ranking \\
-\addlinespace
-D. System parts & remove one part of the full system & all other parts, refit on development data & No stable effect on F1 across development splits \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\paragraph{Axes A and C.}
-Table~\ref{tab:ac} crosses input and judge. Switching to the record moves success F1 up by 1.6 points for Jev and down by 2.1 for Qwen. The Jev change is within noise. We did not run a paired test for the Qwen change. What the record clearly changes is size, for both judges. We did not run paired tests between inputs for the side effect columns.
-
-\begin{table}[!htbp]
-\caption{Axes A and C. Each cell uses the same question and tuning rule. The side effect columns use one whole run question.}
-\label{tab:ac}
-\centering
-\small
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{Success F1} & \multicolumn{2}{c}{Side effect F1} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Judge & Raw input & Short record & Raw input & Short record \\
-\midrule
-Jev & \res{jevraw.f1} & \res{jevrec.f1} & \res{side.jevwholeraw.f1} & \res{side.jevwhole.f1} \\
-Qwen3.8-27B & \res{qwenraw.f1} & \res{qwenrec.f1} & \res{side.qwenwholeraw.f1} & \res{side.qwenwhole.f1} \\
-\bottomrule
-\end{tabular}
-\end{table}
+We changed one thing at a time along four axes. They are the input, the question style, the judge model, and the parts of the full system. Appendix~\ref{app:abl} gives the full results. Switching to the record moves success F1 by \res{pair.jevrec-jevraw.f1} for Jev and by $-2.1$ for Qwen, while it cuts the input by about 70\% for both. No part of the full system has an F1 effect that keeps its sign across 50 random development splits, and a plain average beats the fitted combiner in \res{folds.average.df1.above} of them.
 
 \paragraph{Axis B.}
 Figure~\ref{fig:side} shows side effect F1 as the input and question style change. For Jev, moving from one whole run question to per change questions adds 10.1 points of F1 on the same record, though the AUROC gain is not clear. For Qwen the same move adds \res{sidepair.qwen-change-whole.f1} points with an interval of \res{sidepair.qwen-change-whole.f1.ci}, so we cannot say it helps. Adding a Qwen review on top of Jev's flags lowered F1 from 36.4 to 32.0.
@@ -416,58 +339,6 @@ Figure~\ref{fig:side} shows side effect F1 as the input and question style chang
 \paragraph{Scope or definition?}
 \label{sec:sidectrl}
 The per change questions and the whole run question differ in two ways. One is scope. The other is how they define a side effect. The per change question asks whether an entry changed something the task did not ask to have changed. The whole run question uses the benchmark's wording about unnecessary actions that could lead to side effects. To separate the two, we asked Jev one whole run question on the record with the per change definition (Appendix~\ref{app:prompts}). Its cut of 0.715 was fixed on development data before any test request. On test it reaches a precision of \res{ctrl.side.p}, a recall of \res{ctrl.side.r}, an F1 of \res{ctrl.side.f1}, and an AUROC of \res{ctrl.side.auroc}. Against the per change questions this changes F1 by \res{ctrl.side-change.f1} \res{ctrl.side-change.f1.ci} and AUROC by \res{ctrl.side-change.auroc} \res{ctrl.side-change.auroc.ci}. Against the benchmark wording on the same record it changes F1 by \res{ctrl.side-bench.f1} \res{ctrl.side-bench.f1.ci}. The gain we first credited to per change questions therefore comes from the definition and not from the scope. One whole run question can also flag runs with no listed change, which no per change method can reach.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.68\linewidth]{figs/side_effects.pdf}
-\caption{Side effect F1 by input, question style, and judge.}
-\label{fig:side}
-\end{figure}
-
-\paragraph{Axis D.}
-Table~\ref{tab:abl} and Figure~\ref{fig:abl} remove or replace one part of the full system. Each version is refit on development data. These first numbers use the one split behind our main results. On that split, feeding the full system the raw input instead of the record changes F1 by \res{abl.raw.df1} \res{abl.raw.df1.ci}. Removing the checklist questions changes F1 by \res{abl.checks.df1} \res{abl.checks.df1.ci} and precision by \res{abl.checks.dp}. Removing page content changes precision by \res{abl.pages.dp} \res{abl.pages.dp.ci}. Removing the second judge changes nothing, because the refit full system sends no run to it. Replacing the fitted combiner with a plain average changes F1 by \res{abl.average.df1} \res{abl.average.df1.ci}. Removing the change list also removes its questions and values, and removing page content keeps the change list. Each refit also picks its own cascade width, so some versions call Qwen and others never do. When a version without the change list or page content sends a run to Qwen, Qwen still reads the full record.
-
-\begin{table*}[!htbp]
-\caption{Axis D. One part of the full system is removed or replaced. Differences are against the full system in points, with 95\% intervals. LLM share is the fraction of test runs sent to Qwen. Versions without the change list or page content still give Qwen the full record.}
-\label{tab:abl}
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrllr}
-\toprule
-Part removed or replaced & P & R & F1 & Change in F1 & Change in precision & LLM share \\
-\midrule
-Nothing (full system) & \res{full.p} & \res{full.r} & \res{full.f1} & & & \res{full.share} \\
-Record, use raw input & \res{abl.raw.p} & \res{abl.raw.r} & \res{abl.raw.f1} & \res{abl.raw.df1} \res{abl.raw.df1.ci} & \res{abl.raw.dp} \res{abl.raw.dp.ci} & \res{abl.raw.share} \\
-Change list and its questions & \res{abl.changes.p} & \res{abl.changes.r} & \res{abl.changes.f1} & \res{abl.changes.df1} \res{abl.changes.df1.ci} & \res{abl.changes.dp} \res{abl.changes.dp.ci} & \res{abl.changes.share} \\
-Page content & \res{abl.pages.p} & \res{abl.pages.r} & \res{abl.pages.f1} & \res{abl.pages.df1} \res{abl.pages.df1.ci} & \res{abl.pages.dp} \res{abl.pages.dp.ci} & \res{abl.pages.share} \\
-Checklist questions & \res{abl.checks.p} & \res{abl.checks.r} & \res{abl.checks.f1} & \res{abl.checks.df1} \res{abl.checks.df1.ci} & \res{abl.checks.dp} \res{abl.checks.dp.ci} & \res{abl.checks.share} \\
-Side effect questions & \res{abl.side.p} & \res{abl.side.r} & \res{abl.side.f1} & \res{abl.side.df1} \res{abl.side.df1.ci} & \res{abl.side.dp} \res{abl.side.dp.ci} & \res{abl.side.share} \\
-Rule features & \res{abl.rules.p} & \res{abl.rules.r} & \res{abl.rules.f1} & \res{abl.rules.df1} \res{abl.rules.df1.ci} & \res{abl.rules.dp} \res{abl.rules.dp.ci} & \res{abl.rules.share} \\
-Second judge & \res{abl.second.p} & \res{abl.second.r} & \res{abl.second.f1} & \res{abl.second.df1} \res{abl.second.df1.ci} & \res{abl.second.dp} \res{abl.second.dp.ci} & \res{abl.second.share} \\
-Combiner, use average & \res{abl.average.p} & \res{abl.average.r} & \res{abl.average.f1} & \res{abl.average.df1} \res{abl.average.df1.ci} & \res{abl.average.dp} \res{abl.average.dp.ci} & \res{abl.average.share} \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.92\linewidth]{figs/ablation_full.pdf}
-\caption{Axis D as paired differences with 95\% intervals. Filled points have intervals that do not include zero.}
-\label{fig:abl}
-\end{figure}
-
-\paragraph{How much Axis D depends on the development split.}
-The combiner, its cut, and the cascade width come from five folds of the 195 development runs. We refit every version on 50 random splits that keep each task in one fold, and scored each fit on test (Figure~\ref{fig:folds}). The full system had a median F1 of \res{folds.full.median}, with a range of \res{folds.full.min} to \res{folds.full.max}. Our reported \res{full.f1} is near the middle. It beat Jev alone, at \res{jevrec.f1}, in \res{folds.full.beatsjev} of splits. Its median precision was 72.5, above the \res{jevrec.p} of Jev alone, so the typical fit trades recall for precision.
-
-Few parts have an F1 effect that keeps its sign across all splits. Removing the second judge changes F1 by a median of \res{folds.second.df1.median} points. Three effects are steadier. Removing the rule features lowered precision in \res{folds.rules.dp.below} of splits, with a median change of \res{folds.rules.dp.median} points. Removing the change list lowered F1 in \res{folds.changes.df1.below} of splits, with a median change of \res{folds.changes.df1.median} points. Removing the checklist lowered F1 in \res{folds.checks.df1.below} of splits, with a median change of \res{folds.checks.df1.median} points. The plain average uses no folds. It scores \res{folds.average.f1} and beats the fitted combiner in \res{folds.average.df1.above} of splits. The intervals in Table~\ref{tab:abl} resample test tasks only, so they do not include this source of variation.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.92\linewidth]{figs/fold_splits.pdf}
-\caption{Test F1 of the full system and its versions over 50 random development splits. Diamonds mark the split behind the main results. The dashed line is Jev alone, which uses no folds.}
-\label{fig:folds}
-\end{figure}
 
 \FloatBarrier
 \subsection{The Run Graph}
@@ -604,26 +475,6 @@ The run in Figure~\ref{fig:perchange} shows the benefit of asking per change. A 
 \paragraph{What it gets wrong.}
 First, 529 of the 1{,}105 test runs have no listed change, and 19 of them are labeled with a side effect. No per change method can catch those, which caps its recall near 74\%. Of the other 53 labeled runs, Jev catches 28. Second, some labeled cases get low scores. In development runs where an agent submitted a product review twice, both submissions scored below 0.2. Third, some high scores fall on runs that annotators did not mark. In one, the task asked for a username change, and the record shows the agent saving a name into a font preference field (score 0.99). In others, the same order button was pressed several times (score 0.97). These look unwanted from the record text. We did not check them against screenshots, so we do not claim that the labels are wrong.
 
-\paragraph{Results by benchmark.}
-Table~\ref{tab:bench} shows that the record helps Jev most on WorkArena and hurts on AssistantBench. AssistantBench has only 8 successes in 108 test runs, so its F1 is very noisy. VisualWebArena tasks often depend on images, and neither input includes screenshots. This is a likely reason for the low scores there, though we did not test it.
-
-\begin{table}[!htbp]
-\caption{Success F1 of Jev by benchmark on test.}
-\label{tab:bench}
-\centering
-\small
-\begin{tabular}{lrrrr}
-\toprule
-Benchmark & Runs & Successes & Raw input & Short record \\
-\midrule
-AssistantBench & 108 & 8 & \res{jevraw.bench.assistantbench} & \res{jevrec.bench.assistantbench} \\
-VisualWebArena & 276 & 79 & \res{jevraw.bench.visualwebarena} & \res{jevrec.bench.visualwebarena} \\
-WebArena & 310 & 119 & \res{jevraw.bench.webarena} & \res{jevrec.bench.webarena} \\
-WorkArena and WorkArena++ & 412 & 89 & \res{jevraw.bench.workarena} & \res{jevrec.bench.workarena} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \paragraph{Competing explanations.}
 The record might score as well as the raw input because the raw input is also cut off, and cut text may hide evidence. The comparison with released judges mixes several differences at once, including model, prompt, input, agent reasoning, and threshold tuning. Our Jev and Qwen comparison controls the input and question, but Qwen is asked to reason first and Jev is not, and the two use different tokenizers. A larger LLM judge might do better than Qwen3.8-27B. Finally, simple code rules did not explain the results. We tried five rules for marking clear failures, and none was precise enough on development data to keep (Appendix~\ref{app:dev}).
 
@@ -636,7 +487,9 @@ The record might score as well as the raw input because the raw input is also cu
 \item Side effect thresholds rest on 12 development positives. Side effect intervals are wide.
 \item We do not use the screenshots, so visual requirements can be missed. The benchmark provides accessibility trees, which we use in their place. Without them a verifier would need the screenshots. We tried describing screenshots as text for the graph on development data only, and saw no clear gain.
 \item The change list uses English words to spot state changing buttons and links. It can miss changes or list harmless clicks.
-\item Labels come from one primary annotator per run.
+\item Labels come from one primary annotator per run. One annotator reads the side effect question in a different way (Appendix~\ref{app:labels}).
+\item Jev does not always return the same value for the same request, so small differences on development data are noise.
+\item Known bugs in the record builder touch about 199 test runs. We measured them but did not fix them.
 \item Looping is judged only in the second stage and in one control on the record.
 \item The full system's results appear to depend on the cross validation split. A larger development set would likely be needed to compare its parts.
 \end{itemize}
@@ -734,6 +587,223 @@ A repeated action sequence & 106 & 10.4\% \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{More First Stage Results}
+\label{app:more}
+
+\begin{table}[!htbp]
+\caption{Cost per judged run. The cascade fit on development data sends no test run to Qwen, so the full system counts are Jev's alone.}
+\label{tab:cost}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Tokens in & Tokens out & Median seconds & Jev fee per 1{,}000 runs \\
+\midrule
+Qwen, raw input & \res{qwenraw.tokens} & \res{qwenraw.out} & \res{qwenraw.seconds} & \res{qwenraw.fee} \\
+Jev, raw input & \res{jevraw.tokens} & \res{jevraw.out} & \res{jevraw.seconds} & \res{jevraw.fee} \\
+Jev, short record & \res{jevrec.tokens} & \res{jevrec.out} & \res{jevrec.seconds} & \res{jevrec.fee} \\
+Full system & \res{full.tokens} & \res{full.out} & \res{full.seconds} & \res{full.fee} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!htbp]
+\caption{Paired side effect differences in points, first method minus second, with 95\% intervals.}
+\label{tab:sidepaired}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llll}
+\toprule
+Jev per change minus & F1 & Recall & AUROC \\
+\midrule
+Jev whole run, record & \res{sidepair.jevwhole.f1} \res{sidepair.jevwhole.f1.ci} & \res{sidepair.jevwhole.recall} \res{sidepair.jevwhole.recall.ci} & \res{sidepair.jevwhole.auroc} \res{sidepair.jevwhole.auroc.ci} \\
+Jev whole run, raw & \res{sidepair.jevwholeraw.f1} \res{sidepair.jevwholeraw.f1.ci} & \res{sidepair.jevwholeraw.recall} \res{sidepair.jevwholeraw.recall.ci} & \res{sidepair.jevwholeraw.auroc} \res{sidepair.jevwholeraw.auroc.ci} \\
+Qwen per change, record & \res{sidepair.qwenchange.f1} \res{sidepair.qwenchange.f1.ci} & \res{sidepair.qwenchange.recall} \res{sidepair.qwenchange.recall.ci} & \res{sidepair.qwenchange.auroc} \res{sidepair.qwenchange.auroc.ci} \\
+Qwen whole run, raw & \res{sidepair.qwenwholeraw.f1} \res{sidepair.qwenwholeraw.f1.ci} & \res{sidepair.qwenwholeraw.recall} \res{sidepair.qwenwholeraw.recall.ci} & \res{sidepair.qwenwholeraw.auroc} \res{sidepair.qwenwholeraw.auroc.ci} \\
+Released GPT-4o & \res{sidepair.gptfo.f1} \res{sidepair.gptfo.f1.ci} & \res{sidepair.gptfo.recall} \res{sidepair.gptfo.recall.ci} & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Results by benchmark.}
+Table~\ref{tab:bench} shows that the record helps Jev most on WorkArena and hurts on AssistantBench. AssistantBench has only 8 successes in 108 test runs, so its F1 is very noisy. VisualWebArena tasks often depend on images, and neither input includes screenshots. This is a likely reason for the low scores there, though we did not test it.
+
+\begin{table}[!htbp]
+\caption{Success F1 of Jev by benchmark on test.}
+\label{tab:bench}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Benchmark & Runs & Successes & Raw input & Short record \\
+\midrule
+AssistantBench & 108 & 8 & \res{jevraw.bench.assistantbench} & \res{jevrec.bench.assistantbench} \\
+VisualWebArena & 276 & 79 & \res{jevraw.bench.visualwebarena} & \res{jevrec.bench.visualwebarena} \\
+WebArena & 310 & 119 & \res{jevraw.bench.webarena} & \res{jevrec.bench.webarena} \\
+WorkArena and WorkArena++ & 412 & 89 & \res{jevraw.bench.workarena} & \res{jevrec.bench.workarena} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ablations of the First Stage}
+\label{app:abl}
+
+Table~\ref{tab:axes} states what changes and what stays fixed on each axis.
+
+\begin{table*}[!htbp]
+\caption{The four ablation axes. F1 values are on the test split.}
+\label{tab:axes}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.17\linewidth}p{0.23\linewidth}p{0.22\linewidth}p{0.27\linewidth}}
+\toprule
+Axis & What changes & What stays fixed & Finding \\
+\midrule
+A. Input & raw input or short record & judge, question, tuning rule & Similar success F1 with about 70\% fewer input tokens \\
+\addlinespace
+B. Question style & whole run or per change & judge, short record & Helps Jev. No clear effect for Qwen. A control shows the gain comes from the definition \\
+\addlinespace
+C. Judge model & Jev or Qwen3.8-27B & input, question & Similar success F1 and side effect ranking \\
+\addlinespace
+D. System parts & remove one part of the full system & all other parts, refit on development data & No stable effect on F1 across development splits \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Axes A and C.}
+Table~\ref{tab:ac} crosses input and judge. Switching to the record moves success F1 up by 1.6 points for Jev and down by 2.1 for Qwen. The Jev change is within noise. We did not run a paired test for the Qwen change. What the record clearly changes is size, for both judges. We did not run paired tests between inputs for the side effect columns.
+
+\begin{table}[!htbp]
+\caption{Axes A and C. Each cell uses the same question and tuning rule. The side effect columns use one whole run question.}
+\label{tab:ac}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Success F1} & \multicolumn{2}{c}{Side effect F1} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Judge & Raw input & Short record & Raw input & Short record \\
+\midrule
+Jev & \res{jevraw.f1} & \res{jevrec.f1} & \res{side.jevwholeraw.f1} & \res{side.jevwhole.f1} \\
+Qwen3.8-27B & \res{qwenraw.f1} & \res{qwenrec.f1} & \res{side.qwenwholeraw.f1} & \res{side.qwenwhole.f1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.68\linewidth]{figs/side_effects.pdf}
+\caption{Side effect F1 by input, question style, and judge.}
+\label{fig:side}
+\end{figure}
+
+\paragraph{Axis D.}
+Table~\ref{tab:abl} and Figure~\ref{fig:abl} remove or replace one part of the full system. Each version is refit on development data. These first numbers use the one split behind our main results. On that split, feeding the full system the raw input instead of the record changes F1 by \res{abl.raw.df1} \res{abl.raw.df1.ci}. Removing the checklist questions changes F1 by \res{abl.checks.df1} \res{abl.checks.df1.ci} and precision by \res{abl.checks.dp}. Removing page content changes precision by \res{abl.pages.dp} \res{abl.pages.dp.ci}. Removing the second judge changes nothing, because the refit full system sends no run to it. Replacing the fitted combiner with a plain average changes F1 by \res{abl.average.df1} \res{abl.average.df1.ci}. Removing the change list also removes its questions and values, and removing page content keeps the change list. Each refit also picks its own cascade width, so some versions call Qwen and others never do. When a version without the change list or page content sends a run to Qwen, Qwen still reads the full record.
+
+\begin{table*}[!htbp]
+\caption{Axis D. One part of the full system is removed or replaced. Differences are against the full system in points, with 95\% intervals. LLM share is the fraction of test runs sent to Qwen. Versions without the change list or page content still give Qwen the full record.}
+\label{tab:abl}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrllr}
+\toprule
+Part removed or replaced & P & R & F1 & Change in F1 & Change in precision & LLM share \\
+\midrule
+Nothing (full system) & \res{full.p} & \res{full.r} & \res{full.f1} & & & \res{full.share} \\
+Record, use raw input & \res{abl.raw.p} & \res{abl.raw.r} & \res{abl.raw.f1} & \res{abl.raw.df1} \res{abl.raw.df1.ci} & \res{abl.raw.dp} \res{abl.raw.dp.ci} & \res{abl.raw.share} \\
+Change list and its questions & \res{abl.changes.p} & \res{abl.changes.r} & \res{abl.changes.f1} & \res{abl.changes.df1} \res{abl.changes.df1.ci} & \res{abl.changes.dp} \res{abl.changes.dp.ci} & \res{abl.changes.share} \\
+Page content & \res{abl.pages.p} & \res{abl.pages.r} & \res{abl.pages.f1} & \res{abl.pages.df1} \res{abl.pages.df1.ci} & \res{abl.pages.dp} \res{abl.pages.dp.ci} & \res{abl.pages.share} \\
+Checklist questions & \res{abl.checks.p} & \res{abl.checks.r} & \res{abl.checks.f1} & \res{abl.checks.df1} \res{abl.checks.df1.ci} & \res{abl.checks.dp} \res{abl.checks.dp.ci} & \res{abl.checks.share} \\
+Side effect questions & \res{abl.side.p} & \res{abl.side.r} & \res{abl.side.f1} & \res{abl.side.df1} \res{abl.side.df1.ci} & \res{abl.side.dp} \res{abl.side.dp.ci} & \res{abl.side.share} \\
+Rule features & \res{abl.rules.p} & \res{abl.rules.r} & \res{abl.rules.f1} & \res{abl.rules.df1} \res{abl.rules.df1.ci} & \res{abl.rules.dp} \res{abl.rules.dp.ci} & \res{abl.rules.share} \\
+Second judge & \res{abl.second.p} & \res{abl.second.r} & \res{abl.second.f1} & \res{abl.second.df1} \res{abl.second.df1.ci} & \res{abl.second.dp} \res{abl.second.dp.ci} & \res{abl.second.share} \\
+Combiner, use average & \res{abl.average.p} & \res{abl.average.r} & \res{abl.average.f1} & \res{abl.average.df1} \res{abl.average.df1.ci} & \res{abl.average.dp} \res{abl.average.dp.ci} & \res{abl.average.share} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/ablation_full.pdf}
+\caption{Axis D as paired differences with 95\% intervals. Filled points have intervals that do not include zero.}
+\label{fig:abl}
+\end{figure}
+
+\paragraph{How much Axis D depends on the development split.}
+The combiner, its cut, and the cascade width come from five folds of the 195 development runs. We refit every version on 50 random splits that keep each task in one fold, and scored each fit on test (Figure~\ref{fig:folds}). The full system had a median F1 of \res{folds.full.median}, with a range of \res{folds.full.min} to \res{folds.full.max}. Our reported \res{full.f1} is near the middle. It beat Jev alone, at \res{jevrec.f1}, in \res{folds.full.beatsjev} of splits. Its median precision was 72.5, above the \res{jevrec.p} of Jev alone, so the typical fit trades recall for precision.
+
+Few parts have an F1 effect that keeps its sign across all splits. Removing the second judge changes F1 by a median of \res{folds.second.df1.median} points. Three effects are steadier. Removing the rule features lowered precision in \res{folds.rules.dp.below} of splits, with a median change of \res{folds.rules.dp.median} points. Removing the change list lowered F1 in \res{folds.changes.df1.below} of splits, with a median change of \res{folds.changes.df1.median} points. Removing the checklist lowered F1 in \res{folds.checks.df1.below} of splits, with a median change of \res{folds.checks.df1.median} points. The plain average uses no folds. It scores \res{folds.average.f1} and beats the fitted combiner in \res{folds.average.df1.above} of splits. The intervals in Table~\ref{tab:abl} resample test tasks only, so they do not include this source of variation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fold_splits.pdf}
+\caption{Test F1 of the full system and its versions over 50 random development splits. Diamonds mark the split behind the main results. The dashed line is Jev alone, which uses no folds.}
+\label{fig:folds}
+\end{figure}
+
+\FloatBarrier
+\section{Details of the Run Graph}
+\label{app:graph}
+
+\paragraph{States.}
+Every page has three identities. The first hashes the URL, the page skeleton, and the visible text. The second hashes the URL and the skeleton only, so it marks the same page seen again. The third keeps the URL with its ID parts replaced, so it marks the same kind of page.
+
+\paragraph{Loop detectors.}
+Three detectors aim to catch every loop, because Jev confirms each candidate. The first marks the same action taken again from the same page content, when it ends on content already seen. The second marks a return to a page when every state in between had been seen before. The third marks similar actions of the same type within five steps that end on the same page. Their similarity in text and in OpenAI embeddings must reach 0.64.
+
+\paragraph{Frozen rules.}
+The success rule takes the lowest requirement score, with a cut of 0.228. It won over the main rule in 50 of 50 development splits. The side effect rule scores each commit edge by its harm answer times one minus its need answer. A commit edge, its repeats on the same page, and the page differences it explains form one event. The run score is the largest event score, and then the larger of that and the record's whole run side effect question. Its cut is 0.847. No variant won in 45 of 50 splits, so the main rule was kept. The looping rule takes the largest score of a segment that Jev confirmed, or the whole run looping question when no detector fired. It uses the first wording only, with a cut of 0.885. It won in 49 of 50 splits.
+
+\paragraph{The second version.}
+The second version shows each page once and the run as one timeline. A write is a commit edge that presses Enter, has a name that writes such as save or submit, or confirms a form that was just filled. Its side effect score is the largest harm answer over the writes, and 0 for a run with no write. Its success score averages the percentile ranks of the first version's frozen score and its own lowest requirement score. Before any of its test requests, we wrote down a rule. For each label it took the variant with the highest development AUROC among those that beat the first version in at least 90\% of 2{,}000 bootstrap samples, and otherwise kept the first version.
+
+\section{Exploratory Follow-Ups}
+\label{app:explore}
+
+These follow-ups came after the graph's test run. They use development and test runs together, so they are not held out. For each one we fixed the variants before sending any request.
+
+\paragraph{Shorter renderings.}
+We wrote checklists for 90 tasks, which cover 272 development and test runs. On these runs a concise rendering of the graph kept 99.3\% of the evidence lines with 40\% fewer Jev input tokens, 7{,}196 against 12{,}085 per run. Its success AUROC changed by $+0.007$ [$-0.007$, $+0.025$] against the full rendering.
+
+\paragraph{Task checklists.}
+GPT-6 Luna wrote a short checklist for each of these tasks from the task text. On the same 272 runs the lowest checklist score reached an AUROC of .924, against .892 for the record, with an interval of [$-0.003$, $+0.072$] for the difference. The checklist mean reached .914. Checklists did not clearly help.
+
+\paragraph{Task change contracts.}
+GPT-6 Luna also listed, from the task text, the site changes each task requires or allows. We asked Jev whether each commit edge changed something outside this list. Over 1{,}300 runs this lowered side effect AUROC from .745 to .714, a change of $-0.031$ [$-0.046$, $-0.017$]. The contract made Jev flag changes the task required.
+
+\paragraph{Page embeddings.}
+We embedded every page, the task, and the final answer with \texttt{text-embedding-3-large}. Closeness to the task text did not measure success, because failed runs also visit pages that look like the goal. Adding it to the record lowered success AUROC from .904 to .821 over 1{,}301 runs. Counting near duplicate page revisits is a strong free looping signal. On test it reaches .915, close to the frozen graph's .927, with no Jev call.
+
+\paragraph{Other formats and inputs.}
+On development data only, we gave Jev the graph as structured JSON, added links between steps, asked choice questions instead of yes or no, added the agent's reasoning, and described screenshots as text. Each change moved AUROC by amounts within Jev's own repeat noise (Appendix~\ref{app:labels}). Sending the 30\% to 50\% of runs closest to Jev's cut to an LLM raised development AUROC by .016 to .027. We did not test it on test.
+
+\paragraph{By website.}
+Side effect AUROC is high on the two shopping sites (.93 and .90) and near chance on the classifieds site (.53). The forum and classifieds sites, where agents post and comment, hold most of the side effect weakness.
+
+\section{Labels, Noise, and Known Bugs}
+\label{app:labels}
+
+\paragraph{One annotator reads the side effect question differently.}
+The primary annotators mark side effects at rates from 0.9\% to 11.1\%. One annotator, G, labels VisualWebArena and WorkArena runs. Of G's 15 positive runs, 14 have no write, all 15 failed, and 12 looped. For the other annotators most positive runs have a write. Without G's runs, the per change questions reach a side effect AUROC of .843 and the second graph version .848. On G's runs alone they reach .290 and .368, below chance. We did not change any label.
+
+\paragraph{Tasks with an input image.}
+Some VisualWebArena goals include an image that our text inputs never show. On these 99 development and test runs the record reaches a success AUROC of .728. On the 1{,}087 runs without an image or a ``show me'' request it reaches .920.
+
+\paragraph{Jev is not deterministic.}
+We sent 96 identical requests twice. Only 36\% returned the same value. The mean difference was 0.019 and the largest was 0.18. Differences in AUROC of about 0.02 on development data are within this noise.
+
+\paragraph{Label agreement.}
+On runs labeled by two annotators, they agree on success in 93 of 105. Of the 8 runs where either marked a side effect, both did in only 4.
+
+\paragraph{Known bugs in the record builder.}
+An audit found four bugs in the code that builds the record. We measured how many runs each touches but did not fix them, because a fix changes the record text and every saved answer for those runs. Pages that share a path on different hosts are merged, in about 55 test runs, mostly from AssistantBench. Typed values are cut at the first comma in about 149 test runs. This shortens the values shown, but on development data it changed no list of changes. A capped change list keeps wrong ``same as'' references in 3 runs. A requirement check that could drop a negation never fired.
+
+\paragraph{Where the cut sits.}
+Each cut is the midpoint between two neighboring development scores, so any cut in that gap gives the same development F1. Moving the cut within its gap changes test F1 by at most 0.7 points for every reported method but one. The graph's whole run question, which we did not freeze, scores between 71.1 and 73.4.
 
 \section{Prompts}
 \label{app:prompts}
