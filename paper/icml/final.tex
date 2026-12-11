@@ -66,7 +66,7 @@ Some benchmarks check outcomes with hand written rules, but each rule must be bu
 
 Decision models offer a different trade. A decision model reads some text and a list of questions and returns a probability for each answer without writing prose \citep{typesafe2026jev,li2026jevjudge}. Think of a clerk who stamps yes or no on a short case file, compared with a reviewer who reads the whole folder and writes a memo. The stamp is cheap and fast. The open question is whether it is accurate enough.
 
-We study the following hypothesis. \emph{A decision model that reads a short, structured record of a web agent run can verify the run nearly as well as an LLM judge, using far fewer input tokens.} We also test a second idea for side effects. Asking about each possibly state changing action on its own should find unwanted changes better than asking one question about the whole run. In a second stage we test whether more structure helps. Code builds a graph of the pages and actions of each run, and Jev answers questions about each change, each requirement of the task, and each possible loop.
+We study the following hypothesis. \emph{A decision model that reads a short, structured record of a web agent run can verify the run nearly as well as an LLM judge, using far fewer input tokens.} We also test a second idea for side effects. Asking about each possibly state changing action on its own should find unwanted changes better than asking one question about the whole run. In a second stage we test whether more structure helps. Code builds a graph of the pages and actions of each run. We then ask Jev about each change, each requirement of the task, and each possible loop.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -74,7 +74,7 @@ We study the following hypothesis. \emph{A decision model that reads a short, st
 \item A side effect check that asks one question per listed change and points to the action it suspects. A control shows that its gain comes from how it defines an unwanted change.
 \item A graph verifier built by code that asks about each change, requirement, and loop.
 \item A controlled test on the official AgentRewardBench test split with task clustered intervals. It includes the Universal Verifier on the same open-weights model as our LLM judge.
-\item Clear negative results. Neither the larger system nor the graph beat a single question on the record, and no method could be trusted to accept successes without review.
+\item Clear negative results. Neither the larger system nor the graph beat a single question on the record. No method could be trusted to accept successes without review.
 \end{itemize}
 
 \section{Related Work}
@@ -153,7 +153,7 @@ A response with no readable verdict counts as No.
 
 \subsection{The Full System We Tested}
 
-We also built a larger system, shown as the dashed part of Figure~\ref{fig:arch}. One Jev request returns the success score, three checklist scores, and the side effect scores. With 11 values computed by code, these give 17 features. A logistic regression combines them, fit with five fold cross validation grouped by task \citep{pedregosa2011sklearn}. A cascade then sends runs near the cut to Qwen and averages the two scores. For side effects we also tried a Qwen review of highly scored changes. Appendix~\ref{app:abl} gives the details.
+We also built a larger system, shown as the dashed part of Figure~\ref{fig:arch}. In one request we ask Jev for the success score, three checklist scores, and the side effect scores. With 11 values computed by code, these give 17 features. We combine them with a logistic regression, fit with five fold cross validation grouped by task \citep{pedregosa2011sklearn}. We then send runs near the cut to Qwen and average the two scores. For side effects we also tried a Qwen review of highly scored changes. Appendix~\ref{app:abl} gives the details.
 
 \subsection{Changes From Our Midterm Plan}
 
@@ -162,13 +162,13 @@ We first studied counterfactual replay of actions, and then planned an evidence 
 \subsection{The Run Graph (Second Stage)}
 \label{sec:graph}
 
-In the second stage, code turns each run into a graph, and Jev answers targeted questions about it. Every page the agent saw is a state. Every action is an edge from the state before it to the state after it. Code also notes when the agent comes back to a page it saw before. An edge is a commit edge when the record's change list would list it, so the commit edges of a run are exactly its listed changes.
+In the second stage, code turns each run into a graph and we ask Jev targeted questions about it. Every page the agent saw is a state. Every action is an edge from the state before it to the state after it. Code also notes when the agent comes back to a page it saw before. An edge is a commit edge when the record's change list would list it. The commit edges of a run are therefore exactly its listed changes.
 
-For each commit edge Jev is asked whether the action was needed and whether it changed something the task did not ask for. For each page the agent came back to, Jev is asked whether what changed on it was asked for. For each requirement of the task, Jev is asked whether it was met. GPT-6 Luna writes the requirements from the task text alone. Three code detectors mark stretches of steps that may be loops, and Jev is asked whether each one is a loop without progress. Each question has three wordings, fixed before any answer was seen.
+For each commit edge we ask Jev whether the action was needed and whether it changed something the task did not ask for. For each page the agent came back to, we ask whether what changed on it was asked for. For each requirement of the task, we ask whether it was met. GPT-6 Luna writes the requirements from the task text alone. Three code detectors mark stretches of steps that may be loops. We ask Jev whether each one is a loop without progress. Each question has three wordings, which we fixed before seeing any answer.
 
-Each label is scored by a fixed rule with one threshold. Success takes the lowest requirement score. Side effects combine the answers about commit edges with the record's whole run question. Looping takes the largest score of a loop that Jev confirmed. Appendix~\ref{app:graph} gives the text format and the exact rules.
+We score each label with a fixed rule and one threshold. Success takes the lowest requirement score. Side effects combine the answers about commit edges with the record's whole run question. Looping takes the largest score of a loop that Jev confirmed. Appendix~\ref{app:graph} gives the text format and the exact rules.
 
-We later built a second version of the graph text. It shows each page once and asks the harm question only about writes, which are actions that save or submit something (Appendix~\ref{app:graph}).
+We later built a second version of the graph text. It shows each page once. It asks the harm question only about writes, which are actions that save or submit something (Appendix~\ref{app:graph}).
 
 \section{Evaluation Setup}
 
@@ -194,10 +194,10 @@ Test & 1{,}106 & 295 & 1{,}105 & 72 & 584 \\
 Prompts, thresholds, the combiner, and the cascade width are chosen with development data only. For each model we picked the better of two success prompts by development AUROC on the raw input. Each threshold maximizes F1 on development data. The same rule applies to every method we run, except the side effect review described in the method. Both models received the same record and the same raw input.
 
 \paragraph{Protocol for the graph.}
-The graph stage froze one rule and one threshold per label on development data before it scored test. A variant replaced the main rule only if it had the higher cross validated F1 in at least 45 of the 50 development splits. After the first test run we found that 267 runs had been shown the requirements of another run of the same task. We fixed this and scored test a second time (Appendix~\ref{app:graph}). All graph numbers here are from after the fix.
+For the graph stage we froze one rule and one threshold per label on development data before scoring test. A variant replaced the main rule only if it had the higher cross validated F1 in at least 45 of the 50 development splits. After the first test run we found that 267 runs had been shown the requirements of another run of the same task. We fixed this and scored test a second time (Appendix~\ref{app:graph}). All graph numbers here are from after the fix.
 
 \paragraph{Baselines on the same backend.}
-The Universal Verifier (UV) judges a run with rubrics and screenshots \citep{rosset2026verifiers}. We ran its released code with its default options on all 1{,}106 test runs. Both of its model roles used Qwen3.8-27B, served with vLLM as for our LLM judge. Its settings were written down before the first test run. UV reads the task, every action, the screenshot after each action, and the final answer. It ran at the server's default temperature of 1.0, while our Qwen judge uses 0. UV returns a yes or no outcome verdict and a rubric score. We report precision, recall, and F1 for the verdict and AUROC for the rubric score. We also asked Qwen our success question on the graph text, so that both judges are tested on the raw input, the record, and the graph.
+The Universal Verifier (UV) judges a run with rubrics and screenshots \citep{rosset2026verifiers}. We ran its released code with its default options on all 1{,}106 test runs. Both of its model roles used Qwen3.8-27B, served with vLLM as for our LLM judge. We wrote down its settings before the first test run. UV reads the task, every action, the screenshot after each action, and the final answer. It ran at the server's default temperature of 1.0, while our Qwen judge uses 0. UV returns a yes or no outcome verdict and a rubric score. We report precision, recall, and F1 for the verdict and AUROC for the rubric score. We also asked Qwen our success question on the graph text. Both judges are then tested on the raw input, the record, and the graph.
 
 \paragraph{Inputs compared.}
 The \emph{raw input} has the task, final answer, final URL, every action, and the accessibility trees of the final page and up to 12 earlier URLs, cut to 40{,}000 characters. It averages 29{,}919 characters. It is therefore not the whole run either. The \emph{short record} is described above.
@@ -211,7 +211,7 @@ To test whether a method could accept successes without review, we use the false
 Before the test run we wrote down a pass mark. Success counts if the F1 of our full system is no more than 5 points below the best released judge, GPT-4o with accessibility trees, judged by the lower end of the 95\% interval, while using far fewer tokens.
 
 \paragraph{What was decided after seeing test results.}
-We state this plainly because it affects how much to trust each number. Our focus on Jev with the short record alone came after the planned full system scored lower. The second stage and the baselines on the same backend came after the first test run. So did the two controls, the calibration, and the review band, so we treat them as exploratory. Appendix~\ref{app:decided} lists every such decision.
+We state this plainly because it affects how much to trust each number. Our focus on Jev with the short record alone came after the planned full system scored lower. The second stage and the baselines on the same backend came after the first test run. So did the two controls, the calibration, and the review band. We treat all of them as exploratory. Appendix~\ref{app:decided} lists every such decision.
 
 \paragraph{Cost measurement.}
 Token counts and latency come from 50 random test runs sent one at a time. Jev is a hosted service priced at \$0.042 per million input tokens with free output \citep{typesafe2026jev}. Qwen ran on a single Colab GPU. Token counts of the released judges come from their saved responses on 100 random test runs.
@@ -278,7 +278,7 @@ AUROC, Jev record minus Jev raw & \multicolumn{2}{l}{\res{pair.jevrec-jevraw.aur
 \end{table}
 
 \paragraph{Cost.}
-The record cuts Jev's input from 11{,}382 to 3{,}399 tokens and its fee from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. Jev is a remote service and Qwen ran on one GPU, so our latency numbers are not a hardware matched test (Appendix~\ref{app:more}).
+The record cuts Jev's input from 11{,}382 to 3{,}399 tokens and its fee from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. Jev is a remote service and Qwen ran on one GPU. We report latency in Appendix~\ref{app:more}, but it is not a hardware matched test.
 
 \subsection{Side Effects}
 
@@ -311,7 +311,7 @@ The last column of Table~\ref{tab:sidepaired} in Appendix~\ref{app:more} matters
 \FloatBarrier
 \subsection{Ablations}
 
-We changed one thing at a time along four axes. They are the input, the question style, the judge model, and the parts of the full system. Appendix~\ref{app:abl} gives the full results. Switching to the record moves success F1 by \res{pair.jevrec-jevraw.f1} for Jev and by $-2.1$ for Qwen, while it cuts the input by about 70\% for both. No part of the full system has an F1 effect that keeps its sign across 50 random development splits, and a plain average beats the fitted combiner in \res{folds.average.df1.above} of them.
+We changed one thing at a time along four axes. They are the input, the question style, the judge model, and the parts of the full system. Appendix~\ref{app:abl} gives the full results. Switching to the record moves success F1 by \res{pair.jevrec-jevraw.f1} for Jev and by $-2.1$ for Qwen. It cuts the input by about 70\% for both. No part of the full system has an F1 effect that keeps its sign across 50 random development splits. A plain average beats the fitted combiner in \res{folds.average.df1.above} of them.
 
 \paragraph{Axis B.}
 Figure~\ref{fig:side} shows side effect F1 as the input and question style change. For Jev, moving from one whole run question to per change questions adds 10.1 points of F1 on the same record, though the AUROC gain is not clear. For Qwen the same move adds \res{sidepair.qwen-change-whole.f1} points with an interval of \res{sidepair.qwen-change-whole.f1.ci}, so we cannot say it helps. Adding a Qwen review on top of Jev's flags lowered F1 from 36.4 to 32.0.
@@ -323,11 +323,11 @@ The per change questions and the whole run question differ in two ways. One is s
 \FloatBarrier
 \subsection{The Run Graph}
 
-Table~\ref{tab:graph} gives the test results of the graph next to the record. On success the graph did not beat the record. Asked the same whole run question, Jev scored .908 AUROC on both. The frozen rule, the lowest requirement score, reached .893, with a difference of [$-0.036$, $+0.003$] against the record. It falls as tasks get longer, so successes on long tasks are often rejected. It also uses about 43{,}900 Jev input tokens per run against 3{,}399 for the record.
+Table~\ref{tab:graph} gives the test results of the graph next to the record. On success the graph did not beat the record. When we asked the same whole run question, Jev scored .908 AUROC on both. The frozen rule, the lowest requirement score, reached .893, with a difference of [$-0.036$, $+0.003$] against the record. It falls as tasks get longer, so successes on long tasks are often rejected. It also uses about 43{,}900 Jev input tokens per run against 3{,}399 for the record.
 
 On side effects the first version scored below the record, at .684 against .726. The record's whole run question sets the run score in 93\% of test runs. The second version scored .753 [.676, .820], which is .069 above the first version, with an interval of [$-0.003$, $+0.142$]. Its F1 of 30.8 is still below the 36.4 of the per change questions. Its cut came from 12 development positives and was too strict for test. Neither version reaches the .798 of the definition control in Section~\ref{sec:sidectrl}.
 
-Both views give Jev the same goal, final answer, actions, and final page, and the graph's commit edges are the record's listed changes. Jev's success scores on the two views have a correlation of .937. The extra pages and links of the graph did not change its verdicts.
+Both views give Jev the same goal, final answer, actions, and final page. The graph's commit edges are also the record's listed changes. Jev's success scores on the two views have a correlation of .937. The extra pages and links of the graph did not change its verdicts.
 
 \begin{table}[!htbp]
 \caption{The graph on test, next to the record. Rules and cuts were frozen on development data. The graph's whole run F1 is between \res{gap.graphwhole.high} and 73.4 depending on where its cut sits between two development scores. The looping rules marked no model use only the actions.}
@@ -366,7 +366,7 @@ The second stage also judged looping. The frozen graph reaches an AUROC of .927 
 \subsection{The Universal Verifier and Qwen on the Same Backend}
 \label{sec:uv}
 
-UV finished 1{,}101 of the 1{,}106 test runs. The other 5 failed because a screenshot did not load. Table~\ref{tab:uv} compares it with our judges on the same 1{,}101 runs. UV's verdict is precise but misses many successes. Its precision is 75.1, its recall 46.1, and its F1 57.1 [49.7, 64.0]. Its rubric score ranks runs with an AUROC of .785. On the same runs Jev on the record reaches 73.2 F1 and .908 AUROC. UV is also much larger. It sends about 42 requests and 189{,}000 input tokens per run. At Qwen's list price this is about \$33 per 1{,}000 runs, against \$1.09 for our Qwen judge and \$0.14 for Jev on the record. These numbers describe UV on a 27B open model sampled at a temperature of 1.0, so this is not a test of UV as published (Appendix~\ref{app:graph}).
+UV finished 1{,}101 of the 1{,}106 test runs. The other 5 failed because a screenshot did not load. Table~\ref{tab:uv} compares it with our judges on the same 1{,}101 runs. UV's verdict is precise but misses many successes. Its precision is 75.1, its recall 46.1, and its F1 57.1 [49.7, 64.0]. Its rubric score ranks runs with an AUROC of .785. On the same runs Jev on the record reaches 73.2 F1 and .908 AUROC. UV is also much larger. It sends about 42 requests and 189{,}000 input tokens per run. At Qwen's list price this is about \$33 per 1{,}000 runs. Our Qwen judge costs \$1.09 and Jev on the record \$0.14. These numbers describe UV on a 27B open model sampled at a temperature of 1.0. This is not a test of UV as published (Appendix~\ref{app:graph}).
 
 \begin{table}[!htbp]
 \caption{UV and our judges on the 1{,}101 test runs that UV finished, all on Qwen3.8-27B except Jev. UV's verdict is yes or no, so it has no AUROC. Its rubric score has no threshold, so it has no F1. Tokens are mean input tokens per run.}
@@ -419,10 +419,10 @@ Full system & .906 & .102 [.086, .119] & .037 [.027, .058] \\
 
 A user may want to accept the runs a verifier is sure about and review the rest. On development data, no Jev method could be certified at a false accept rate of 10\%, 20\%, or 30\%. Qwen on the raw input could be certified only at 30\%. Its threshold accepted \res{fasr.qwen.accepts} test runs, of which \res{fasr.qwen.wrong} were wrong (\res{fasr.qwen.rate}\%, upper limit \res{fasr.qwen.upper}\%). No method could be certified at 10\%. That needs at least 29 accepted development runs with no failure, and with 60 development successes no method comes close. The full system was fit on the development data, so a certificate from that data is not valid for it (Appendix~\ref{app:graph}).
 
-Table~\ref{tab:fasr} gives a fairer view by accepting the same share of test runs from each method. Even among the top 10\% of runs, about one accepted run in ten was a failure for Jev and Qwen. On the reported split the full system did better in the top 10\%, but at 20\% and 25\% it was about the same as Qwen.
+Table~\ref{tab:fasr} gives a fairer view by accepting the same share of test runs from each method. Even among the top 10\% of runs, about one accepted run in ten was a failure for Jev and Qwen. On the reported split the full system did better in the top 10\%. At 20\% and 25\% it was about the same as Qwen.
 
 \paragraph{A review band.}
-A user may also accept only the clearest runs, reject the clearest failures, and review the rest. We set two cuts on development data. At least 90\% of the development runs above the upper cut succeeded, and at least 90\% of those below the lower cut failed. The rule was fixed before it was first run. On test, Jev on the record accepts only 3.7\% of runs, and 97.6\% of those are successes. It rejects 60.7\%, of which 95.4\% are failures, and leaves 35.6\% for review. Qwen on the raw input accepts 20.0\% of runs, but only 81.9\% [75.8, 87.4] of those are successes, below the 90\% it showed on development data. Qwen accepts more but is right less often, which fits its poor calibration.
+A user may also accept only the clearest runs, reject the clearest failures, and review the rest. We set two cuts on development data. At least 90\% of the development runs above the upper cut succeeded, and at least 90\% of those below the lower cut failed. The rule was fixed before it was first run. On test, Jev on the record accepts only 3.7\% of runs, and 97.6\% of those are successes. It rejects 60.7\%, of which 95.4\% are failures, and leaves 35.6\% for review. Qwen on the raw input accepts 20.0\% of runs, but only 81.9\% [75.8, 87.4] of those are successes. That is below the 90\% it showed on development data. Qwen accepts more but is right less often, which fits its poor calibration.
 
 \begin{table}[!htbp]
 \caption{False accept success rate on test when each method accepts its highest scored share of runs. This uses only the ranking and gives no guarantee.}
@@ -469,7 +469,7 @@ The record might score as well as the raw input because the raw input is also cu
 
 \section{Conclusion}
 
-A decision model reading a short record judged web agent success about as well as an open-weights LLM judge. It used about 70\% fewer input tokens and almost no output. It stayed slightly below the best released judge and did not meet our preset margin. For side effects, stating what counts as an unwanted change helped the decision model. Asking about each change adds a pointer to the suspect action, but no accuracy. More structure did not help. A graph of the run tied the record on success and fell below it on side effects, and a free rule matched it on looping. The Universal Verifier on the same open model was less accurate and far more costly. These verifiers are useful for cheap screening and for ranking runs for review. They are not yet safe to trust without review. Next steps are to hand check flagged actions, add screenshots for visual tasks, and collect more side effect labels for tuning.
+A decision model reading a short record judged web agent success about as well as an open-weights LLM judge. It used about 70\% fewer input tokens and almost no output. It stayed slightly below the best released judge and did not meet our preset margin. For side effects, stating what counts as an unwanted change helped the decision model. Asking about each change adds a pointer to the suspect action, but no accuracy. More structure did not help. A graph of the run tied the record on success and fell below it on side effects. A free rule matched it on looping. The Universal Verifier on the same open model was less accurate and far more costly. These verifiers are useful for cheap screening and for ranking runs for review. They are not yet safe to trust without review. Next steps are to hand check flagged actions, add screenshots for visual tasks, and collect more side effect labels for tuning.
 
 \section*{Code and Artifacts}
 
@@ -595,7 +595,7 @@ A repeated action sequence & 106 & 10.4\% \\
 \end{figure}
 
 \paragraph{Cost.}
-Table~\ref{tab:cost} shows what each choice costs per judged run. The record cuts Jev's input from 11{,}382 to 3{,}399 tokens and its fee from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. The latency numbers describe our setup only. Jev is a remote service and Qwen ran on one GPU, so they are not a hardware matched speed test. When the test success requests were sent in batches, Qwen took 1.96 seconds per run on the raw input and 0.89 on the record. Building the inputs took a median of 1.17 seconds per run for all input variants together, so we make no claim about end to end speed.
+Table~\ref{tab:cost} shows what each choice costs per judged run. The record cuts Jev's input from 11{,}382 to 3{,}399 tokens. Its fee falls from \$0.48 to \$0.14 per 1{,}000 runs. Jev returns about 20 output tokens, while Qwen writes about 216. The latency numbers describe our setup only. Jev is a remote service and Qwen ran on one GPU, so they are not a hardware matched speed test. When the test success requests were sent in batches, Qwen took 1.96 seconds per run on the raw input and 0.89 on the record. Building the inputs took a median of 1.17 seconds per run for all input variants together. We therefore make no claim about end to end speed.
 
 \begin{table}[!htbp]
 \caption{Cost per judged run. The cascade fit on development data sends no test run to Qwen, so the full system counts are Jev's alone.}
@@ -658,7 +658,7 @@ WorkArena and WorkArena++ & 412 & 89 & \res{jevraw.bench.workarena} & \res{jevre
 
 \paragraph{The full system.}
 
-We also built a larger system, shown as the dashed part of Figure~\ref{fig:arch}. One Jev request returns the success score, three checklist scores (requirements met, change confirmed, answer supported), the whole run side effect score, and the per change scores. Together with 11 values computed by code, such as counts of changes and repeated states, these give a feature vector $z \in \mathbb{R}^{17}$. A logistic regression with an L2 penalty combines them into $p_1 = \sigma(w^\top z + b)$ on standardized features \citep{pedregosa2011sklearn}. The penalty strength is chosen by five fold cross validation grouped by task. The held out scores from these folds also set the cut and the cascade width.
+We also built a larger system, shown as the dashed part of Figure~\ref{fig:arch}. One Jev request returns the success score and three checklist scores (requirements met, change confirmed, answer supported). It also returns the whole run side effect score and the per change scores. Together with 11 values computed by code, such as counts of changes and repeated states, these give a feature vector $z \in \mathbb{R}^{17}$. A logistic regression with an L2 penalty combines them into $p_1 = \sigma(w^\top z + b)$ on standardized features \citep{pedregosa2011sklearn}. The penalty strength is chosen by five fold cross validation grouped by task. The held out scores from these folds also set the cut and the cascade width.
 
 A cascade then asks Qwen about borderline runs only. If $|p_1 - c| \le \delta$, where $c$ is the best threshold for $p_1$, the final score is $(p_1 + p_{\mathrm{LLM}})/2$. The width $\delta$ is picked on development data, choosing the cheapest option within 0.01 of the best F1. For side effects we also tried sending highly scored changes to Qwen for a second opinion. A change was sent if its score reached a cut set without labels, and the run was flagged if Qwen answered Yes.
 
@@ -758,7 +758,7 @@ Few parts have an F1 effect that keeps its sign across all splits. Removing the 
 \end{figure}
 
 \paragraph{Why the full system did not help.}
-On the reported split the full system scored \res{full.devf1} F1 on development data and \res{full.f1} on test. Jev alone went from 74.8 to \res{jevrec.f1}. With 17 inputs, a cascade, and a threshold all chosen on 195 runs, the larger system is sensitive to small changes in how it is fit. The test over random splits shows this directly. So do the two fixes listed in Appendix~\ref{app:decided}. They moved its test F1 by 2.5 points without changing any model answer. After the second fix the cascade sends no test run to Qwen. On the reported split the full system is therefore Jev with a fitted combiner, so these runs do not test the second judge.
+On the reported split the full system scored \res{full.devf1} F1 on development data and \res{full.f1} on test. Jev alone went from 74.8 to \res{jevrec.f1}. The larger system has 17 inputs, a cascade, and a threshold, all chosen on 195 runs. It is therefore sensitive to small changes in how it is fit. The test over random splits shows this directly. So do the two fixes listed in Appendix~\ref{app:decided}. They moved its test F1 by 2.5 points without changing any model answer. After the second fix the cascade sends no test run to Qwen. On the reported split the full system is therefore Jev with a fitted combiner, so these runs do not test the second judge.
 
 \FloatBarrier
 \section{Details of the Second Stage}
@@ -774,7 +774,7 @@ Three detectors aim to catch every loop, because Jev confirms each candidate. Th
 The success rule takes the lowest requirement score, with a cut of 0.228. It won over the main rule in 50 of 50 development splits. The side effect rule scores each commit edge by its harm answer times one minus its need answer. A commit edge, its repeats on the same page, and the page differences it explains form one event. The run score is the largest event score, and then the larger of that and the record's whole run side effect question. Its cut is 0.847. No variant won in 45 of 50 splits, so the main rule was kept. The looping rule takes the largest score of a segment that Jev confirmed, or the whole run looping question when no detector fired. It uses the first wording only, with a cut of 0.885. It won in 49 of 50 splits.
 
 \paragraph{The second version.}
-The second version shows each page once and the run as one timeline. A write is a commit edge that presses Enter, has a name that writes such as save or submit, or confirms a form that was just filled. Its side effect score is the largest harm answer over the writes, and 0 for a run with no write. Its success score averages the percentile ranks of the first version's frozen score and its own lowest requirement score. Before any of its test requests, we wrote down a rule. For each label it took the variant with the highest development AUROC among those that beat the first version in at least 90\% of 2{,}000 bootstrap samples, and otherwise kept the first version.
+The second version shows each page once and the run as one timeline. A write is a commit edge that presses Enter or has a name that writes, such as save or submit. A commit edge that confirms a form that was just filled is also a write. Its side effect score is the largest harm answer over the writes, and 0 for a run with no write. Its success score averages the percentile ranks of the first version's frozen score and its own lowest requirement score. Before any of its test requests, we wrote down a rule. Some variants beat the first version in at least 90\% of 2{,}000 bootstrap samples. For each label the rule took the one of these with the highest development AUROC, and otherwise kept the first version.
 
 \paragraph{Text format and questions.}
 The graph is written out as text for Jev. The task, the requirements, the final answer, every action, and the final page are always kept. Other page content is cut first when the text is too long. For each page the agent left and came back to, code lists what appeared and disappeared. Code checks that each requirement is an exact part of the task. Jev also answers the success and looping questions about the whole run.
@@ -789,7 +789,7 @@ The mean frozen success score of true successes is .622 for tasks with one to th
 UV does not see the agent's reasoning, the accessibility trees, or any label. UV sends no temperature, so the server default of 1.0 applied. Leaving out the 5 tasks we looked at with UV in our midterm gives the same F1. UV's options name a hosted model, o4-mini, for one of its roles, and we used Qwen3.8-27B in both. With GPT-5.2, three development runs cost \$1.76.
 
 \paragraph{Review without certificates.}
-The lowest upper bound on the false accept rate that any method reaches on development data is 16.9\%, for Qwen on the raw input at 35 accepts with 2 failures. Jev on the record reaches 31.1\% at best, and the frozen graph 28.8\%.
+On development data the lowest upper bound on the false accept rate is 16.9\%. Qwen on the raw input reaches it at 35 accepts with 2 failures. Jev on the record reaches 31.1\% at best, and the frozen graph 28.8\%.
 
 \section{Exploratory Follow-Ups}
 \label{app:explore}
@@ -797,10 +797,10 @@ The lowest upper bound on the false accept rate that any method reaches on devel
 These follow-ups came after the graph's test run. They use development and test runs together, so they are not held out. For each one we fixed the variants before sending any request.
 
 \paragraph{Shorter renderings.}
-We wrote checklists for 90 tasks, which cover 272 development and test runs. On these runs a concise rendering of the graph kept 99.3\% of the evidence lines with 40\% fewer Jev input tokens, 7{,}196 against 12{,}085 per run. Its success AUROC changed by $+0.007$ [$-0.007$, $+0.025$] against the full rendering.
+We wrote checklists for 90 tasks, which cover 272 development and test runs. On these runs a concise rendering of the graph kept 99.3\% of the evidence lines. It used 40\% fewer Jev input tokens, 7{,}196 against 12{,}085 per run. Its success AUROC changed by $+0.007$ [$-0.007$, $+0.025$] against the full rendering.
 
 \paragraph{Task checklists.}
-GPT-6 Luna wrote a short checklist for each of these tasks from the task text. On the same 272 runs the lowest checklist score reached an AUROC of .924, against .892 for the record, with an interval of [$-0.003$, $+0.072$] for the difference. The checklist mean reached .914. Checklists did not clearly help.
+GPT-6 Luna wrote a short checklist for each of these tasks from the task text. On the same 272 runs the lowest checklist score reached an AUROC of .924, against .892 for the record. The difference has an interval of [$-0.003$, $+0.072$]. The checklist mean reached .914. Checklists did not clearly help.
 
 \paragraph{Task change contracts.}
 GPT-6 Luna also listed, from the task text, the site changes each task requires or allows. We asked Jev whether each commit edge changed something outside this list. Over 1{,}300 runs this lowered side effect AUROC from .745 to .714, a change of $-0.031$ [$-0.046$, $-0.017$]. The contract made Jev flag changes the task required.
@@ -809,7 +809,7 @@ GPT-6 Luna also listed, from the task text, the site changes each task requires 
 We embedded every page, the task, and the final answer with \texttt{text-embedding-3-large}. Closeness to the task text did not measure success, because failed runs also visit pages that look like the goal. Adding it to the record lowered success AUROC from .904 to .821 over 1{,}301 runs. Counting near duplicate page revisits is a strong free looping signal. On test it reaches .915, close to the frozen graph's .927, with no Jev call.
 
 \paragraph{Other formats and inputs.}
-On development data only, we gave Jev the graph as structured JSON, added links between steps, asked choice questions instead of yes or no, added the agent's reasoning, and described screenshots as text. Each change moved AUROC by amounts within Jev's own repeat noise (Appendix~\ref{app:labels}). Sending the 30\% to 50\% of runs closest to Jev's cut to an LLM raised development AUROC by .016 to .027. We did not test it on test.
+On development data only, we gave Jev the graph as structured JSON and added links between steps. We also asked choice questions instead of yes or no, added the agent's reasoning, and described screenshots as text. Each change moved AUROC by amounts within Jev's own repeat noise (Appendix~\ref{app:labels}). Sending the 30\% to 50\% of runs closest to Jev's cut to an LLM raised development AUROC by .016 to .027. We did not test it on test.
 
 \paragraph{By website.}
 Side effect AUROC is high on the two shopping sites (.93 and .90) and near chance on the classifieds site (.53). The forum and classifieds sites, where agents post and comment, hold most of the side effect weakness.
@@ -830,7 +830,7 @@ We sent 96 identical requests twice. Only 36\% returned the same value. The mean
 On runs labeled by two annotators, they agree on success in 93 of 105. Of the 8 runs where either marked a side effect, both did in only 4.
 
 \paragraph{Known bugs in the record builder.}
-An audit found four bugs in the code that builds the record. We measured how many runs each touches but did not fix them, because a fix changes the record text and every saved answer for those runs. Pages that share a path on different hosts are merged, in about 55 test runs, mostly from AssistantBench. Typed values are cut at the first comma in about 149 test runs. This shortens the values shown, but on development data it changed no list of changes. A capped change list keeps wrong ``same as'' references in 3 runs. A requirement check that could drop a negation never fired.
+An audit found four bugs in the code that builds the record. We measured how many runs each touches but did not fix them. A fix changes the record text and every saved answer for those runs. Pages that share a path on different hosts are merged, in about 55 test runs, mostly from AssistantBench. Typed values are cut at the first comma in about 149 test runs. This shortens the values shown, but on development data it changed no list of changes. A capped change list keeps wrong ``same as'' references in 3 runs. A requirement check that could drop a negation never fired.
 
 \paragraph{Where the cut sits.}
 Each cut is the midpoint between two neighboring development scores, so any cut in that gap gives the same development F1. Moving the cut within its gap changes test F1 by at most 0.7 points for every reported method but one. The graph's whole run question, which we did not freeze, scores between 71.1 and 73.4.
