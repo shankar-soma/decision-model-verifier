@@ -1,22 +1,4 @@
-"""How many runs do the record and graph text bugs touch? (reliability audit M7-M10; free, no model calls)
-
-The code is left as it is, because changing how the record is built changes the text every saved answer was given.
-This measures each bug instead:
-  M7  page identity uses the path without the host, so pages on different sites with the same path are merged and a
-      page with the final page's path is dropped from the earlier pages.
-  M8  a field value is cut at its first comma ("'Boston, MA'" becomes "'Boston"), so a change to the part after the
-      comma is invisible.
-  M9  when a run has more than 12 changes, the listed ones are renumbered but "same action as C<n>" keeps the old number.
-  M10 a requirement span can drop a negation or a number from the task ("do not delete X" -> "delete X").
-The counts for test M7 and M8 come from the graphs and are estimates; the dev rows of the "Dev, exact" lines are exact.
-
-Dev is measured exactly: the dev trajectories are local, so the record is rebuilt with M8's value parsing fixed and
-compared with the text Stage 1 sent. Test trajectories are not kept, so test is measured from the saved graphs, which
-keep every page's lines and the full change list built by the same code.
-
-Usage: python scripts/group_b_prevalence.py --cleaned <cleaned trajectories folder>
-Writes results/group_b_prevalence.json and .txt.
-"""
+"""How many runs do the record and graph text bugs touch? (reliability audit M7-M10; free, no model calls)"""
 from __future__ import annotations
 
 import argparse
@@ -35,7 +17,6 @@ from verifier.trajectory import parse_ax_nodes  # noqa: E402
 
 LABELS = {"success": "trajectory_success", "side": "trajectory_side_effect", "loop": "trajectory_looping"}
 NEGATION = re.compile(r"\b(not|never|no|without|except|avoid|don't|do not|doesn't|didn't|nothing|none)\b", re.I)
-
 
 
 def field_value(raw_line: str) -> str:
@@ -131,8 +112,7 @@ def m9(changes: list[dict]) -> int:
 
 
 def m10(goal: str, requirements: list[str]) -> list[str]:
-    """The audit's case: a span that starts right after a negation it leaves out ("do not delete X" -> "delete X"),
-    or one that sits right next to a one-character number it leaves out ("1 blocks" -> "blocks")."""
+    """The audit's case: a span that starts right after a negation it leaves out ("do not delete X" -> "delete X"), or one that sits right next to a one-character number it leaves out ("1 blocks" -> "blocks")."""
     task = goal.split("Input image")[0]
     low = task.lower()
     spans, covered = [], [False] * len(low)
@@ -181,7 +161,7 @@ def main() -> None:
         for line in (ROOT / "outputs" / "graph" / f"graphs_{split}.jsonl").open(encoding="utf-8"):
             g = json.loads(line)
             key = tuple(g["key"].split("|"))
-            urls = [s["url"] for s in sorted(g["states"], key=lambda s: s["i"])]  # one state per step
+            urls = [s["url"] for s in sorted(g["states"], key=lambda s: s["i"])]
             shared, hidden = m7(urls)
             if shared:
                 hits["M7 shared path"][split].add(key)
@@ -200,7 +180,6 @@ def main() -> None:
                 if len(counts["M10 examples"]) < 40 and all(e["requirement"] != bad[0] for e in counts["M10 examples"]):
                     counts["M10 examples"].append({"goal": g["goal"][:160], "requirement": bad[0]})
 
-    # Dev, exact: rebuild the record with M8 fixed and compare with the text Stage 1 sent.
     saved = {tuple(r["key"]): r["text"] for r in read_jsonl(ROOT / "outputs" / "controls" / "record_texts_dev.jsonl")}
     files = find_files(args.cleaned)
     old_lines, old_digest = C.page_lines, R.page_digest
@@ -219,9 +198,9 @@ def main() -> None:
             changed_text.add(key)
         which = lambda cs: [(c["steps"], c["action"], c["visible"]) for c in cs]
         if which(before["changes"]) != which(after["changes"]):
-            changed_changes.add(key)  # a change appears, disappears or turns visible/invisible
+            changed_changes.add(key)
         elif [(c["appeared"], c["disappeared"]) for c in before["changes"]] != [(c["appeared"], c["disappeared"]) for c in after["changes"]]:
-            changed_evidence.add(key)  # same changes, different quoted page text
+            changed_evidence.add(key)
         steps = data["steps"]
         if record_pages(steps, R.short_url) != record_pages(steps, with_host):
             m7_exact.add(key)

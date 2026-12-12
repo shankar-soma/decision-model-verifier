@@ -52,7 +52,7 @@ re-picked.
   `requirements-gpu.txt`, where main moved it. No UV setting, converter code or backend setting changed; the Qwen
   graph scores were identical before and after the merge.
 - 2026-12-07, during shard 00: `--processes` raised from 16 to 24, and the shards split into disjoint ranges across
-  Colab sessions (ours and a teammate's, each a G4 with the same notebook), to finish sooner (16 processes projected 16-17 hours). Speed only: UV judges each run
+  Colab sessions (two sessions, each a G4 with the same notebook), to finish sooner (16 processes projected 16-17 hours). Speed only: UV judges each run
   independently, and the server kept 0 requests waiting at 16. Runs in progress when UV was stopped were rerun from
   the start; finished runs were kept.
 - 2026-12-07: the repo notebook still had `--processes 4` from before the pilot (the session that ran shard 00 had
@@ -60,7 +60,7 @@ re-picked.
 - 2026-12-07, during shard 02, before any test score was viewed (only coverage counts had been printed): reporting
   only, no UV setting changed. `uv collect` adds Qwen on the record as a comparison row, and no longer prints an AUROC
   for UV's yes/no verdict (on 0/1 values it equals balanced accuracy; P/R/F1 are kept). Sampling defaults recorded above.
-- 2026-12-08: shards 08–09 ran in a teammate's G4 session and 10–11 on a teammate's A100 80 GB, same notebook and
+- 2026-12-08: shards 08–09 ran in a second G4 session and 10–11 on an A100 80 GB, same notebook and
   settings (speed only). Shard 12 ran twice with the same coverage; we report our copy, picked before any test
   score was computed.
 - 2026-12-08: 5 execution failures, all "one screenshot fails to load" (`validation.13` for all four agents,

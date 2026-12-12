@@ -1,13 +1,4 @@
-"""Write every Stage 1 number the paper prints into a LaTeX file, so the paper cannot drift from the results.
-
-Reads only the saved result files (results/main, results/per_change); no model calls.
-
-    python -m verifier.paper_numbers            # writes paper/icml/generated/stage1_numbers.tex
-
-In the paper, load it once in the preamble with \\input{generated/stage1_numbers} and print a value with \\res{key},
-for example \\res{jevrec.f1} or \\res{abl.checks.df1}. A key that does not exist prints a bold ??key in the PDF.
-Run with --list to see every key and its value.
-"""
+"""Write every Stage 1 number the paper prints into a LaTeX file, so the paper cannot drift from the results."""
 from __future__ import annotations
 
 import argparse
@@ -17,14 +8,12 @@ from pathlib import Path
 from verifier.data import ROOT, official
 from verifier.metrics import task_group
 
-# Our success systems: key -> name in test_report.json, and the timing call that gives its input tokens.
 SYSTEMS = {"jevrec": ("Jev, record", "jev record main"), "jevraw": ("Jev, raw", "jev raw main"),
            "qwenraw": ("LLM judge, raw (baseline)", "llm raw main"), "qwenrec": ("LLM judge, record", "llm record main"),
            "full": ("Ours (full)", None)}
 ABLATIONS = {"raw": "- record (raw input)", "changes": "- change list", "pages": "- page content",
              "checks": "- checklist questions", "side": "- side-effect questions", "rules": "- rule features",
              "second": "- second judge", "average": "- fitted combiner (average)"}
-# Released judges as printed in the success table: key -> (published P/R/F1 name, released_usage name).
 RELEASED = {"gptfo": ("GPT-4o (A)", "gpt-4o-noscreen"), "qwenvl": ("Qwen2.5-VL (A)", "qwen-2.5-vl-noscreen"),
             "claude": ("Claude 3.7 Sonnet (A)", "claude-3.7-sonnet-noscreen"), "llama": ("Llama 3.3 (A)", "llama-3.3-70b-noscreen"),
             "gptmini": ("GPT-4o Mini (A)", "gpt-4o-mini-noscreen"), "aerc": ("AER-C", "aer"), "aerv": ("AER-V", "aerv"),
@@ -83,7 +72,6 @@ def collect() -> dict[str, str]:
     per_change = json.loads((change / "qwen_per_change.json").read_text())
     out: dict[str, str] = {}
 
-    # ---- success, our runs
     for key, (name, call) in SYSTEMS.items():
         s = report["systems"][name]
         out.update({f"{key}.p": pt(s["precision"]), f"{key}.r": pt(s["recall"]), f"{key}.f1": pt(s["f1"]),
@@ -104,13 +92,11 @@ def collect() -> dict[str, str]:
     out["tokens.saving"] = f"{100 * (1 - report['calls']['jev record main']['input_tokens'] / report['calls']['jev raw main']['input_tokens']):.0f}\\%"
     out["prep.seconds"] = f"{report['input_preparation_seconds_median']:.2f}"
 
-    # ---- released judges (published P/R/F1; our count of their released tokens)
     for key, (paper_name, usage) in RELEASED.items():
         p, r, f = report["paper_reported"][paper_name]
         out.update({f"rel.{key}.p": f"{p:.1f}", f"rel.{key}.r": f"{r:.1f}", f"rel.{key}.f1": f"{f:.1f}",
                     f"rel.{key}.tokens": count(report["released_usage"][usage]["input_tokens"]) if usage else "none"})
 
-    # ---- paired success differences
     pairs = {"jevrec-qwenraw": follow["paired"]["Jev, record minus LLM judge, raw (baseline)"],
              "jevrec-jevraw": follow["paired"]["Jev, record minus Jev, raw"],
              "jevrec-gptfo": follow["paired"]["Jev, record minus released: gpt-4o-noscreen"],
@@ -129,14 +115,12 @@ def collect() -> dict[str, str]:
         out[f"pair.{key}.auroc.ci"] = interval(row["ci95"], signed3)
     out["preset.passed"] = "passed" if report["preset_criterion"]["passed"] else "not passed"
 
-    # ---- ablations (axis D) on the reported split
     for key, name in ABLATIONS.items():
         s, a = report["systems"][name], report["ablations"][name]
         out.update({f"abl.{key}.p": pt(s["precision"]), f"abl.{key}.r": pt(s["recall"]), f"abl.{key}.f1": pt(s["f1"]),
                     f"abl.{key}.df1": signed(a["f1_change"]["estimate"]), f"abl.{key}.df1.ci": interval(a["f1_change"]["ci95"]),
                     f"abl.{key}.dp": signed(a["precision_change"]["estimate"]), f"abl.{key}.dp.ci": interval(a["precision_change"]["ci95"]),
                     f"abl.{key}.share": f"{100 * s['second_judge_share']:.0f}\\%"})
-        # ... and over 50 random dev splits
         f = folds["variants"][name]
         out.update({f"folds.{key}.df1.median": signed(f["f1_change"]["median"]),
                     f"folds.{key}.df1.below": f"{100 * (1 - f['f1_change']['share_above_zero']):.0f}\\%",
@@ -149,7 +133,6 @@ def collect() -> dict[str, str]:
                 "folds.full.max": pt(full["f1_max"]), "folds.full.beatsjev": f"{100 * folds['full_beats_jev_alone_share']:.0f}\\%",
                 "folds.average.f1": pt(folds["variants"]["- fitted combiner (average)"]["reported_f1"])})
 
-    # ---- FASR: dev certificates applied to test, and the same share accepted by every method
     qwen = follow["fasr"]["LLM judge, raw (baseline) @ 0.3"]
     out.update({"fasr.qwen.accepts": str(qwen["test"]["accepted"]), "fasr.qwen.wrong": str(qwen["test"]["false_accepts"]),
                 "fasr.qwen.rate": pt(qwen["test"]["fasr"]), "fasr.qwen.upper": pt(qwen["test_upper"])})
@@ -158,7 +141,6 @@ def collect() -> dict[str, str]:
         for share, value in follow["top_share_fasr"][name].items():
             out[f"topfasr.{key}.{round(100 * float(share))}"] = pt(value)
 
-    # ---- side effects
     side = report["side_effects"]
     for key, (report_name, change_name) in SIDE.items():
         if report_name:
@@ -190,20 +172,17 @@ def collect() -> dict[str, str]:
     out["sidepair.qwen-change-whole.f1"] = signed(qq["f1"][0])
     out["sidepair.qwen-change-whole.f1.ci"] = interval(qq["f1"][1])
 
-    # ---- data
     test = official("test")
     out.update({"test.runs": count(len(test)), "test.successes": str(sum(test.values())),
                 "test.tasks": str(len({task_group(k) for k in test})),
                 "dev.runs": str(len(official("dev"))), "dev.successes": str(sum(official("dev").values()))})
 
-    # ---- dollars per 1,000 runs as priced on the Pareto plot (python -m verifier.graph.pareto), if built
     pareto = ROOT / "outputs" / "graph" / "pareto.json"
     if pareto.exists():
         found = [r for r in _rows(json.loads(pareto.read_text())) if r.get("method") == "Full system"]
         if found:
             out["full.usd"] = f"{found[0]['usd_per_1000']:.2f}"
 
-    # ---- record controls from the methods audit (scripts/record_controls.py), if run
     controls = ROOT / "results" / "controls" / "report.json"
     if controls.exists():
         c = json.loads(controls.read_text())
@@ -223,7 +202,6 @@ def collect() -> dict[str, str]:
                             f"ctrl.{label}-{short}.auroc": signed3(d["auroc"][0]),
                             f"ctrl.{label}-{short}.auroc.ci": interval(d["auroc"][1], signed3)})
 
-    # ---- test F1 at both ends of each cut's dev gap (scripts/threshold_gap.py), if run
     gap = ROOT / "results" / "threshold_gap.json"
     if gap.exists():
         slugs = {"Jev, record": "jevrec", "Jev, truncated raw": "jevraw", "Qwen, truncated raw": "qwenraw",
@@ -254,7 +232,7 @@ def write(values: dict[str, str], path: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", type=Path, default=ROOT / "paper" / "icml" / "generated" / "stage1_numbers.tex")
+    ap.add_argument("--out", type=Path, default=ROOT / "outputs" / "stage1_numbers.tex")
     ap.add_argument("--list", action="store_true", help="print every key and value")
     args = ap.parse_args()
     values = collect()

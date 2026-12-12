@@ -43,7 +43,7 @@ class MockGuard(unittest.TestCase):
             args = argparse.Namespace(out=out, cleaned=None, llm_model="m", mock=False)
             with self.assertRaises(SystemExit):
                 Runner(args)
-            Runner(argparse.Namespace(out=out, cleaned=None, llm_model="m", mock=True))  # a mock run may reuse it
+            Runner(argparse.Namespace(out=out, cleaned=None, llm_model="m", mock=True))
 
 
 if __name__ == "__main__":

@@ -15,7 +15,6 @@ from verifier.pipeline import load_config, side_scores, single_judges
 from verifier.records import INPUT_ARMS
 from verifier.runner import Runner
 
-# AgentRewardBench Table 1, success, overall: precision, recall, F1 (arXiv 2504.08942). A = accessibility tree, S = screenshot.
 PAPER = {"Rule-based (official)": (83.8, 55.9, 67.1), "GPT-4o (A)": (69.8, 83.1, 75.9), "GPT-4o (S)": (68.1, 80.3, 73.7),
          "Claude 3.7 Sonnet (A)": (68.8, 81.6, 74.7), "Claude 3.7 Sonnet (S)": (69.4, 76.3, 72.7),
          "Qwen2.5-VL (A)": (64.3, 89.8, 75.0), "Qwen2.5-VL (S)": (64.5, 86.1, 73.7), "Llama 3.3 (A)": (67.7, 79.0, 72.9),
@@ -145,7 +144,7 @@ def report(runner: Runner) -> None:
     labels = official("test")
     keys = list(labels)
     y = np.array([labels[k] for k in keys])
-    data = runner.collect_all(keys, config["prompts"])  # already cached after the test stage
+    data = runner.collect_all(keys, config["prompts"])
     features = {k: runner.inputs.rows[k]["features"] for k in keys}
     benches = np.array([k[0] for k in keys])
 
@@ -183,14 +182,13 @@ def report(runner: Runner) -> None:
         for judge in (config["reference_judge"], "Rule-based (functional)"):
             have = sum(judge in votes.get(k, {}) for k in keys)
             result.setdefault("released_coverage", {})[judge] = have
-            if have < 0.95 * len(keys):  # a judge with missing votes would otherwise count as answering "no"
+            if have < 0.95 * len(keys):
                 print(f"NOTE: released votes for {judge} found for only {have} of {len(keys)} runs; comparison left out")
                 continue
             others[f"released: {judge}"] = np.array([votes.get(k, {}).get(judge, False) for k in keys])
     for name, pred in others.items():
         result["comparisons"][f"Ours minus {name}"] = {m: difference(full, pred, m) for m in ("f1", "precision")}
 
-    # Cost and speed per judged run.
     calls = per_call(args.out)
     if calls and len(calls) < 5:
         calls = {}

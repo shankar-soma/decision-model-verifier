@@ -51,7 +51,7 @@ def run(args) -> None:
         extra = ""
         if name != "Ours (full)":
             for metric, values, base in (("f1", f1, full_f1), ("precision", precision, full_precision)):
-                change = values - base  # same split for both
+                change = values - base
                 entry[f"{metric}_change"] = {"median": float(np.median(change)), "min": float(change.min()),
                                              "max": float(change.max()), "share_above_zero": float((change > 0).mean())}
             d = entry["f1_change"]

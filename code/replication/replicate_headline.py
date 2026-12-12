@@ -1,15 +1,4 @@
-"""Independent re-implementation of the headline numbers (methods review, round 1).
-
-Written by the auditor. Does NOT import anything from `verifier/`. Uses pandas for labels and
-scikit-learn for AUROC / thresholds, so it is a check on the authors' own metric code
-(verifier/metrics.py) and label loader (verifier/data.py).
-
-R was not available on the audit machine, so the cross-language audit is replaced by a
-cross-implementation audit in Python with different libraries and code paths.
-
-Usage (from the repository root):
-    python code/replication/replicate_headline.py
-"""
+"""Independent re-implementation of the headline numbers (methods review, round 1)."""
 from __future__ import annotations
 
 import json
@@ -23,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[2]
 PROMPT = "neutral_reasoned"
 
 
-# ---------------------------------------------------------------- labels
 def labels(split: str, column: str) -> pd.Series:
     ann = pd.read_csv(ROOT / "data" / "annotations.csv", encoding="utf-8-sig")
     spl = pd.read_csv(ROOT / "data" / "official_splits.csv", encoding="utf-8-sig")
@@ -36,7 +24,7 @@ def labels(split: str, column: str) -> pd.Series:
     pos, neg = {"trajectory_success": ("Successful", "Unsuccessful"),
                 "trajectory_side_effect": ("Yes", "No"), "trajectory_looping": ("Yes", "No")}[column]
     keep = primary[primary[column].isin([pos, neg])]
-    if column != "trajectory_success":  # authors' rule: only runs that also have a success label
+    if column != "trajectory_success":
         succ = set(labels(split, "trajectory_success").index)
         keep = keep[[k in succ for k in zip(keep.benchmark, keep.task_id, keep.model_name)]]
     return pd.Series((keep[column] == pos).astype(int).values,
@@ -47,7 +35,6 @@ def task_of(key) -> str:
     return f"{key[0]}|{key[1].replace('.resized.', '.')}"
 
 
-# ---------------------------------------------------------------- saved Stage 1 scores
 def stage1() -> dict[str, dict[tuple, dict]]:
     ids = {}
     for line in (ROOT / "results" / "main" / "runs.jsonl").read_text(encoding="utf-8").splitlines():
@@ -117,7 +104,6 @@ def main():
             lo, hi = boot_f1(list(test.index), ts, test.values, cfg["baselines"][ck]["threshold"])
             rows[-1]["F1_ci_mine"] = f"[{lo:.1f}, {hi:.1f}]"
 
-    # Side effects, per change (max over change_n) and whole-run, on the record
     sd, st = labels("dev", "trajectory_side_effect"), labels("test", "trajectory_side_effect")
     print(f"side labels: dev {len(sd)} / {sd.sum()} pos ; test {len(st)} / {st.sum()} pos")
     worst = lambda v: max([p for n, p in v.items() if n.startswith("change_") and n[7:].isdigit()], default=0.0)
@@ -126,8 +112,6 @@ def main():
         ds = np.array([f(s["jev|record|full"][k]) for k in sd.index]); ts = np.array([f(s["jev|record|full"][k]) for k in st.index])
         rows.append(evaluate(name, ds, sd.values, ts, st.values, cfg["side_thresholds"][ck]))
 
-    # Graph stage, from saved answers (results/graph). Success and looping only (side events need graphs_*.jsonl,
-    # which are not in the repository).
     ans = {sp: json.loads((ROOT / "results" / "graph" / f"answers_{sp}.json").read_text(encoding="utf-8")) for sp in ("dev", "test")}
     frozen = json.loads((ROOT / "results" / "graph" / "frozen_config.json").read_text())
     mean_w = lambda r, q: float(np.mean([w[q] for w in r["wordings"]]))
@@ -147,7 +131,6 @@ def main():
         ds = np.array([f(ans["dev"][name_of(k)]) for k in dl.index]); ts = np.array([f(ans["test"][name_of(k)]) for k in tl.index])
         rows.append(evaluate(name, ds, dl.values, ts, tl.values, cut))
 
-    # Looping baseline: midterm rule (repeated 3-action n-grams >= 1), from saved Stage 1 features
     feats = {tuple(json.loads(l)["key"]): json.loads(l)["features"] for l in (ROOT / "results" / "main" / "runs.jsonl").read_text(encoding="utf-8").splitlines()}
     tl = labels("test", "trajectory_looping")
     ng = np.array([np.expm1(feats[k]["repeated_ngrams"]) for k in tl.index])

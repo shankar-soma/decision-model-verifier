@@ -28,7 +28,7 @@ class ScoringTest(unittest.TestCase):
     def test_only_high_changes_are_flagged_highest_first(self):
         values = {"success": 0.9, "change_confirmed": 0.99, "change_1": 0.2, "change_2": 0.9, "change_3": 0.8}
         self.assertEqual(flagged_changes(values, 0.5), [2, 3])
-        self.assertEqual(worst_change(values), 0.9)  # "change_confirmed" is not a change question
+        self.assertEqual(worst_change(values), 0.9)
         self.assertEqual(worst_change({"success": 1.0}), 0.0)
         self.assertIn("C4", CHANGE_QUESTION.format(n=4))
 
@@ -65,16 +65,16 @@ class ScoringTest(unittest.TestCase):
         chosen = select_threshold([(0.9, 1)] * 40 + [(0.5, 0)] * 40, 0.10)
         self.assertEqual((chosen["threshold"], chosen["accepted"]), (0.9, 40))
 
-    def test_upper_bound_large_samples(self):  # reliability audit M15: the old binomial sum overflowed here
+    def test_upper_bound_large_samples(self):
         self.assertAlmostEqual(upper_bound(811, 1106), 0.7551, places=4)
         self.assertEqual(upper_bound(5, 5), 1.0)
         self.assertLess(upper_bound(0, 100000), 0.0001)
 
-    def test_logistic_scaling_ignores_the_held_out_fold(self):  # reliability audit M2
+    def test_logistic_scaling_ignores_the_held_out_fold(self):
         from verifier.combiner import fit_logistic
         rng = np.random.default_rng(0)
         x, y = rng.normal(size=(60, 3)), np.array([0, 1] * 30)
-        x[:12] += 50  # fold 0 sits far from the others, so scaling with it would change its scores
+        x[:12] += 50
         folds = np.repeat(np.arange(5), 12)
         weights, oof = fit_logistic(x, y, folds)
         from sklearn.linear_model import LogisticRegression

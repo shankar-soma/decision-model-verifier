@@ -13,10 +13,9 @@ from verifier.questions import PROMPTS
 from verifier.records import MAIN_ARMS
 from verifier.runner import REVIEW_PER_RUN, Runner, worst_change
 
-REVIEW_FRACTION = 0.15  # share of dev runs sent to review; sets the flag threshold without using any label
+REVIEW_FRACTION = 0.15
 
 
-# Stated before any test run: success means F1 no more than this below the best released LLM judge, with far fewer tokens.
 F1_MARGIN, REFERENCE_JUDGE = 0.05, "gpt-4o-noscreen"
 
 
@@ -38,7 +37,7 @@ def choose_prompt(runner: Runner, kind: str) -> str:
 
 
 def collect_stage(runner: Runner, kind: str) -> None:
-    if kind == "llm":  # the review needs Jev's answers; never send Jev requests from the GPU runtime
+    if kind == "llm":
         path = runner.args.out / "prompt_jev.json"
         if not path.exists():
             raise SystemExit("Run the jev stage first (on CPU).")
@@ -66,7 +65,6 @@ def review_stage(runner: Runner, jev_prompt: str) -> None:
     if path.exists():
         threshold = json.loads(path.read_text())["threshold"]
     else:
-        # A quantile of dev scores: no label is used.
         scores = [worst_change(v) for v in full["dev"].values()]
         threshold = max(float(np.quantile(scores, 1 - REVIEW_FRACTION)), 1e-6)
         path.write_text(json.dumps({"threshold": threshold, "fraction": REVIEW_FRACTION, "per_run": REVIEW_PER_RUN}))
@@ -115,7 +113,7 @@ def devcheck(runner: Runner) -> None:
     counts = [len(runner.inputs.rows[k]["changes"]) for k in keys]
     lines += ["", f"changes listed per run: mean {np.mean(counts):.1f}, max {max(counts)}, none in {counts.count(0)} runs", "",
               "runs annotated with a side effect (p = Jev's probability that the change was unwanted):"]
-    order = np.argsort(np.argsort(scores["Jev, per-change questions, record"]))  # rank among all dev runs
+    order = np.argsort(np.argsort(scores["Jev, per-change questions, record"]))
     for k, label, rank in zip(scored, y, order):
         if not label:
             continue

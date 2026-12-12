@@ -1,6 +1,4 @@
-"""Auditor robustness check: looping AUROC among UNSUCCESSFUL test runs only.
-93% of looping runs fail, so part of any looping AUROC can come from separating failures from successes.
-Restricting to failed runs asks whether a score finds loops rather than failure. Independent of verifier/ code."""
+"""Auditor robustness check: looping AUROC among UNSUCCESSFUL test runs only."""
 import json
 from pathlib import Path
 import numpy as np, pandas as pd

@@ -1,15 +1,4 @@
-"""Calibration of every success judge on test: Brier score and expected calibration error (ECE). Free: saved answers only.
-
-The midterm plan promised calibration next to AUROC and F1. A judge is calibrated when its probabilities match how often
-it is right: of the runs given 0.8, about 80% succeed. Brier is the mean squared error of the probability (lower is
-better; always saying the success rate scores the "base rate" line). ECE splits the probabilities into 10 equal-width
-bins and averages |mean probability - success rate| over the bins, weighted by their size. 95% intervals resample whole
-tasks (`verifier.metrics.task_samples`), as everywhere else.
-
-Usage (from the repository root; needs outputs/graph unpacked: python -m verifier.graph.unpack):
-  python scripts/calibration.py [--qwen-graph DIR]   # DIR: the qwen_graph --out folder, for Qwen on the graph text
-Writes results/calibration.json and .txt.
-"""
+"""Calibration of every success judge on test: Brier score and expected calibration error (ECE)."""
 from __future__ import annotations
 
 import argparse
@@ -64,6 +53,11 @@ def main() -> None:
         saved = {tuple(r["key"]): r["p"] for r in read_jsonl(args.qwen_graph / "test_responses.jsonl")}
         systems["Qwen, graph"] = np.array([saved[k] for k in keys])
 
+    saved_file = ROOT / "results" / "calibration.json"
+    carried = None
+    if not args.qwen_graph and saved_file.exists():
+        carried = json.loads(saved_file.read_text(encoding="utf-8"))["systems"].get("Qwen, graph")
+
     samples = task_samples(keys, 2000)
     base = np.full_like(y, y.mean())
     result = {"note": "test split; Brier and ECE (10 equal-width bins) with task-bootstrap 95% intervals; saved answers only",
@@ -77,6 +71,11 @@ def main() -> None:
         result["systems"][name] = row
         lines.append(f"{name:38s}{row['auroc']:7.3f}{row['brier']:8.3f}  [{row['brier_95'][0]:.3f}, {row['brier_95'][1]:.3f}]"
                      f"{row['ece']:8.3f}  [{row['ece_95'][0]:.3f}, {row['ece_95'][1]:.3f}]")
+    if carried:
+        result["systems"]["Qwen, graph"] = carried
+        lines.append(f"{'Qwen, graph':38s}{carried['auroc']:7.3f}{carried['brier']:8.3f}  [{carried['brier_95'][0]:.3f}, "
+                     f"{carried['brier_95'][1]:.3f}]{carried['ece']:8.3f}  [{carried['ece_95'][0]:.3f}, {carried['ece_95'][1]:.3f}]")
+        print("note: the 'Qwen, graph' row is copied from the saved file, not recomputed (needs --qwen-graph)")
     print("\n".join(lines))
     (ROOT / "results" / "calibration.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     (ROOT / "results" / "calibration.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

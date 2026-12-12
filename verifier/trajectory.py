@@ -109,7 +109,7 @@ def parse_action(raw: str | None, before_tree: str) -> dict[str, Any]:
         return result
     args = result["args"]
     if len(args) >= 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in args[:2]):
-        return result  # clicked by coordinates: no named element
+        return result
     target = args[0] if args else result["kwargs"].get("bid")
     if target is None or isinstance(target, (dict, list, tuple)):
         return result

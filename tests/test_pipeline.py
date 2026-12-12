@@ -31,7 +31,7 @@ class PipelineTest(unittest.TestCase):
                 for stage in ("jev", "llm", "fit", "report", "followup"):
                     main([stage] + common)
                 first = json.loads((out / "test_report.json").read_text())
-                (out / "inputs.jsonl").unlink()  # only runs.jsonl left, as in the published results
+                (out / "inputs.jsonl").unlink()
                 (out / "config.json").unlink()
                 main(["fit", "--offline"] + common)
                 main(["report", "--offline"] + common)
