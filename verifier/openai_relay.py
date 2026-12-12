@@ -1,19 +1,4 @@
-"""A local relay between UV and the OpenAI API: logs the exact token usage of every response and stops at a dollar cap.
-
-UV keeps token usage in memory only, so this is how the GPT-5.2 reference run gets its cost. UV's endpoint configs
-point at the relay (results/uv/endpoint/openai/); the relay adds the key from OPENAI_API_KEY, so UV never holds it.
-Spend is the sum of logged responses at list price (cached-input discounts ignored, so it errs high), and the log
-is re-read at start, so the cap holds across restarts.
-
-Reference run (UV's own main model, gpt-5.2, in both roles: OpenAI retired o4-mini, UV's second model; 3 dev runs; --processes 1 runs them one after another, so each logged
-response belongs to the run that finished next in UV's log):
-  python -m verifier.uv fetch   --runs results/uv/runs/dev_reference.json --data outputs/arb
-  python -m verifier.uv convert --runs results/uv/runs/dev_reference.json --data outputs/arb --out outputs/uv/dev_reference
-  python -m verifier.openai_relay --cap 5 --log results/uv/reference/usage.jsonl &
-  R=$PWD; (cd ../fara/webeval/scripts && python verify_trajectories.py --input $R/outputs/uv/dev_reference \\
-      --task-data $R/outputs/uv/dev_reference/tasks.json --task-data-format om2w \\
-      --eval-config $R/results/uv/endpoint/openai --judge-model gpt-5.2 --o4mini-model gpt-5.2 --processes 1)
-"""
+"""A local relay between UV and the OpenAI API: logs the exact token usage of every response and stops at a dollar cap."""
 from __future__ import annotations
 
 import argparse
@@ -29,8 +14,6 @@ from urllib.request import Request, urlopen
 from verifier.data import read_jsonl
 from verifier.models import load_env
 
-# USD per million tokens (input, output); reasoning tokens bill as output.
-# developers.openai.com/api/docs/pricing, Standard tier, 2026-12-07.
 PRICES = {"gpt-5.2": (1.75, 14.00)}
 
 
@@ -63,7 +46,7 @@ def main() -> None:
             model = json.loads(body).get("model")
             if model not in PRICES:
                 return self.reply(400, json.dumps({"error": {"message": f"relay: no price for {model}"}}).encode())
-            if spent[0] >= args.cap:  # 400, not 429: UV must not retry
+            if spent[0] >= args.cap:
                 return self.reply(400, json.dumps({"error": {"message": f"relay: cap ${args.cap} reached"}}).encode())
             request = Request("https://api.openai.com" + self.path, data=body, method="POST",
                               headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})

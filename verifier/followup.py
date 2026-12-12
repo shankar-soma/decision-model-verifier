@@ -44,7 +44,6 @@ def scores(data, ks, source):
     return np.array([source(data, k) for k in ks], dtype=float)
 
 
-# AUROC differences are slow to resample, so they use at most this many of the --bootstrap resamples.
 AUROC_RESAMPLES = 1000
 
 
@@ -72,7 +71,6 @@ def run(args) -> None:
                'Jev, raw': lambda d, k: d['jev']['raw'][k],
                'LLM judge, raw (baseline)': lambda d, k: d['llm']['raw'][k]}
 
-    # ---- 0. Reproduce the saved report before adding anything to it
     pred, score = {}, {}
     for name, source in SOURCES.items():
         score[name] = scores(test, keys, source)
@@ -82,9 +80,7 @@ def run(args) -> None:
     for name in pred:
         now, before = prf(pred[name], y)['f1'], saved_report['systems'][name]['f1']
         assert abs(now - before) < 1e-9, f'{name}: recomputed F1 {now:.4f} differs from the saved report {before:.4f}'
-    say('0. Recomputed F1 matches test_report.json for: ' + ', '.join(pred))
 
-    # ---- 1. Rules first: which cheap rules mark clear failures on DEV?
     RULES = {'no final answer': lambda f: not f['has_answer'] and not f['says_infeasible'],
              'an error message after an action': lambda f: f['error_messages'] > 0,
              'an action with no visible change': lambda f: f['no_visible_change'] > 0,
@@ -126,7 +122,6 @@ def run(args) -> None:
         row = prf(p, y)
         say(f'   {name:32s} {100 * row["precision"]:5.1f} {100 * row["recall"]:5.1f} {100 * row["f1"]:5.1f}')
 
-    # ---- 2. Paired, task-clustered differences
     say('\n2. Paired differences in points [95% CI]  (margin check: F1 lower bound at or above -5)')
     saved['paired'] = {}
     for a in dict.fromkeys(['Jev, record', GATE]):
@@ -151,7 +146,6 @@ def run(args) -> None:
         saved['auroc_paired'][f'Jev, record minus {b}'] = {'estimate': estimate, 'ci95': ci}
         say(f'   AUROC, Jev record minus {b}: {estimate:+.3f} ' '[{:+.3f}, {:+.3f}]'.format(*ci))
 
-    # ---- 3. Accepting successes with a bounded false-success rate (thresholds chosen on dev only)
     dev_score = {name: scores(dev, dev_keys, source) for name, source in SOURCES.items()}
     dev_score[GATE] = np.where(gated(dev_keys), -1.0, dev_score['Jev, record'])
     dev_score['Ours (full)'] = score_variant(VARIANTS['Ours (full)'], config['variants']['Ours (full)'],
@@ -189,7 +183,6 @@ def run(args) -> None:
     for name in dev_score:
         say(f'   {name:28s}' + ''.join(f'{fasr_at(score[name], s):10.1%}' for s in shares))
 
-    # ---- 4. Side effects: is per-change really better? (paired)
     side_labels = official('test', 'trajectory_side_effect')
     side_keys = list(side_labels)
     side_y = np.array([side_labels[k] for k in side_keys])
@@ -218,7 +211,6 @@ def run(args) -> None:
         extra = '' if 'auroc' not in row else '   AUROC {:+.3f} [{:+.3f}, {:+.3f}]'.format(row['auroc'][0], *row['auroc'][1])
         say(f'   vs {name}\n        F1 {pct_diff(*row["f1"])}   recall {pct_diff(*row["recall"])}{extra}')
 
-    # ---- 5. The unreadable LLM verdicts
     say('\n5. Unreadable LLM verdicts (counted as "no")')
     table = {}
     for r in runner.cache['llm'].values():
@@ -228,7 +220,7 @@ def run(args) -> None:
         row[0] += 1
         if not r.get('parsed', True):
             row[1] += 1
-            row[2] += (r.get('usage') or {}).get('completion_tokens', 0) >= 600  # 600 was the first run's output limit
+            row[2] += (r.get('usage') or {}).get('completion_tokens', 0) >= 600
     for group, (total, bad, cut) in sorted(table.items()):
         say(f'   {" / ".join(group):28s} {bad:3d} of {total:5d} unreadable ({cut} hit the 600-token limit)')
     for arm in MAIN_ARMS:

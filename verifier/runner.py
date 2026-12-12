@@ -6,10 +6,10 @@ import time
 
 from verifier.data import Inputs, read_jsonl, open_append
 from verifier.models import JEV_MODEL, JEV_USD_PER_M, jev_request, llm_request, mock_request
+from verifier.progress import Progress
 from verifier.records import INPUT_ARMS, MAIN_ARMS
 from verifier.requests import questions_for, request_content, request_id, request_name, system_prompt
 
-# At most this many changes per run go to the LLM review.
 REVIEW_PER_RUN = 3
 
 
@@ -19,22 +19,21 @@ class Runner:
     def __init__(self, args):
         self.args = args
         args.out.mkdir(parents=True, exist_ok=True)
-        self.inputs = Inputs(args.cleaned, args.out, args.llm_model)
+        self.inputs = Inputs(args.cleaned, args.out, args.llm_model,
+                             args.scratch if getattr(args, "stream", False) else None)
         self.paths = {"jev": args.out / "jev_responses.jsonl", "llm": args.out / "llm_responses.jsonl"}
         self.cache = {kind: {r["id"]: r for r in read_jsonl(p)} for kind, p in self.paths.items()}
-        # Mock answers share request ids with real ones, so a real run must never read a folder that holds any.
         mocked = sum(bool(r.get("mock")) or r.get("text") == "mock" for c in self.cache.values() for r in c.values())
         if mocked and not getattr(args, "mock", False):
             raise SystemExit(f"{args.out} holds {mocked} mock answers. Use a new --out folder for real model answers.")
 
-    # one "job" = (cache id, key, input arm, question set, instructions name, questions, text sent or None)
     def job(self, kind: str, key: tuple, arm: str, qset: str, prompt: str):
         row = self.inputs.rows[key]
         if "texts" in row:
             text, questions = request_content(row, arm, qset, prompt)
             model = JEV_MODEL if kind == "jev" else self.args.llm_model
             ident = request_id(model, key, arm, qset, questions, text)
-        else:  # published results: the id was stored when the text was built
+        else:
             text, questions = None, questions_for(row["n_changes"], arm, qset, prompt)
             ident = row["ids"][request_name(kind, arm, qset, prompt)]
         return ident, key, arm, qset, prompt, questions, text
@@ -56,7 +55,7 @@ class Runner:
             result = jev_request(text, questions)
         else:
             result = llm_request(text, system_prompt(qset, questions), self.args.llm_model, self.args.llm_url)
-        if kind == "llm":  # name the single probability after the question that was asked
+        if kind == "llm":
             result["values"] = {names[0]: result["values"]["p"]}
         return result
 
@@ -64,6 +63,12 @@ class Runner:
         self.inputs.load(keys)
         jobs = [self.job(kind, k, arm, qset, prompt) for k in keys]
         todo = [j for j in jobs if self.cached(kind, j) is None]
+        if todo and kind == "llm" and getattr(self.args, "saved_llm", False):
+            if not qset.startswith("review"):
+                raise SystemExit(f"{len(todo)} {arm} {qset} requests have no saved Qwen answer, so their input differs "
+                                 "from ours. Run with a Qwen server instead of --saved-llm.")
+            print(f"saved Qwen answers: no {qset} verdict for {len(todo)} newly flagged runs; left out")
+            jobs, todo = [j for j in jobs if self.cached(kind, j) is not None], []
         if todo and kind == "jev" and not (self.args.mock or self.args.offline):
             spent = sum(r.get("usage", {}).get("input_tokens", 0) for r in self.cache["jev"].values())
             estimate = sum(len(j[-1]) + len(json.dumps(j[5])) for j in todo) / 3.0
@@ -76,14 +81,21 @@ class Runner:
             print(f"{kind} {arm:15s} {qset:9s} {len(todo)} requests ({len(jobs) - len(todo)} cached)")
             failures, start = 0, time.perf_counter()
             workers = self.args.llm_workers if kind == "llm" else 6
-            with ThreadPoolExecutor(max_workers=workers) as pool, open_append(self.paths[kind]) as stream:
+            with ThreadPoolExecutor(max_workers=workers) as pool, open_append(self.paths[kind]) as stream, \
+                    Progress(len(todo), f"{kind} {arm} {qset}", "request", 200, leave=False) as bar:
                 futures = {pool.submit(self.send, kind, j): j for j in todo}
                 for i, future in enumerate(as_completed(futures), 1):
+                    bar.update()
                     ident, key = futures[future][:2]
                     try:
                         row = {"id": ident, "key": list(key), "arm": arm, "qset": qset, **future.result()}
                     except Exception as exc:
                         failures += 1
+                        if "HTTP 402" in str(exc) or "HTTP 401" in str(exc):
+                            pool.shutdown(cancel_futures=True)
+                            raise SystemExit("Jev refused the request (" + str(exc)[:40] + "): the key is wrong or the account "
+                                             "is out of credit. Fix that and run the same command again; every answer "
+                                             "received so far is saved and will not be paid for twice.") from None
                         if failures <= 3:
                             print("  request failed:", str(exc)[:200])
                         if failures >= 10 and failures == i:
@@ -93,8 +105,6 @@ class Runner:
                     self.cache[kind][ident] = row
                     stream.write(json.dumps(row) + "\n")
                     stream.flush()
-                    if i % 200 == 0:
-                        print(f"  {i}/{len(todo)}")
             if kind == "llm":
                 with open_append(self.args.out / "llm_throughput.jsonl") as stream:
                     stream.write(json.dumps({"arm": arm, "requests": len(todo) - failures, "workers": workers,

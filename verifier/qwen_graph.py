@@ -1,13 +1,4 @@
-"""The Qwen LLM judge on the graph text: the missing cell of "same success question, three inputs".
-
-Same model, server, system prompt, success question and P(Yes) scoring as the Stage 1 Qwen judge; only the input
-changes, to the graph text Jev read (data/graph_text_<split>.jsonl.gz, built by scripts/graph_text.py; not in git,
-because it is page content, see DATA_TERMS.md).
-
-  python -m verifier.qwen_graph run --split dev  --out $SAVE/qwen_graph    # needs the vLLM server
-  python -m verifier.qwen_graph run --split test --out $SAVE/qwen_graph
-  python -m verifier.qwen_graph score --out $SAVE/qwen_graph             # CPU; needs dev and test complete
-"""
+"""The Qwen LLM judge on the graph text: the missing cell of "same success question, three inputs"."""
 from __future__ import annotations
 
 import argparse
@@ -26,7 +17,7 @@ from verifier.questions import PROMPTS
 from verifier.requests import system_prompt
 from verifier.runner import Runner
 
-PROMPT = "neutral_reasoned"  # the Stage 1 choice for both judges (results/main/config.json)
+PROMPT = "neutral_reasoned"
 SYSTEM = system_prompt("main", {"success": PROMPTS[PROMPT]})
 
 
@@ -45,11 +36,11 @@ def run(args) -> None:
     def ask(item):
         try:
             return item[0], llm_request(item[1], SYSTEM, LLM_MODEL, args.url)
-        except Exception as error:  # a timeout or dropped connection: skip, and say so at the end
+        except Exception as error:
             return item[0], error
 
     failures = 0
-    with ThreadPoolExecutor(max_workers=32) as pool, path.open("a", encoding="utf-8") as stream:  # Stage 1 used 32
+    with ThreadPoolExecutor(max_workers=32) as pool, path.open("a", encoding="utf-8") as stream:
         for n, (key, r) in enumerate(pool.map(ask, todo), 1):
             if isinstance(r, Exception):
                 failures += 1
@@ -80,7 +71,7 @@ def score(args) -> None:
         missing = [k for k in keys if k not in saved]
         if missing:
             raise SystemExit(f"{split}: {len(missing)} graph responses missing; run `run --split {split}` again")
-        unparsed[split] = sum(not saved[k]["parsed"] for k in keys)  # counted as "no", as in Stage 1
+        unparsed[split] = sum(not saved[k]["parsed"] for k in keys)
         data[split] = {"keys": keys, "y": np.array([labels[k] for k in keys]),
                        "Qwen, raw": stage1_qwen(keys, "raw"), "Qwen, record": stage1_qwen(keys, "record"),
                        "Qwen, graph": np.array([saved[k]["p"] for k in keys])}

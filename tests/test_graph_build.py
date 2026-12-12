@@ -1,7 +1,4 @@
-"""Graph build checks on real AgentRewardBench dev runs only (no hand-made fixtures).
-
-Set ARB_CLEANED to the downloaded cleaned/ folder; the tests skip without it.
-"""
+"""Graph build checks on real AgentRewardBench dev runs only (no hand-made fixtures)."""
 import json
 import os
 from pathlib import Path
@@ -13,7 +10,6 @@ from verifier.graph.build import build_graph, url_template
 from verifier.trajectory import parse_trajectory
 
 CLEANED = Path(os.environ.get("ARB_CLEANED", "")) if os.environ.get("ARB_CLEANED") else Path("missing-ARB_CLEANED")
-# Real dev runs: a looping search run, a repeated-click run, a ServiceNow run.
 RUNS = [("visualwebarena", "visualwebarena.64", "GenericAgent-gpt-4o-2024-11-20"),
         ("webarena", "webarena.666", "GenericAgent-meta-llama_Llama-3.3-70B-Instruct"),
         ("workarena", "workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2",

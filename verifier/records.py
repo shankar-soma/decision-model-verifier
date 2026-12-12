@@ -9,9 +9,9 @@ from verifier.changes import build_changes, describe, listed
 from verifier.trajectory import RESPONSE_ACTIONS, loop_features, parse_ax_nodes, parse_trajectory, tree_of
 
 INPUT_ARMS = ("raw", "record", "record_nochanges", "record_nopages")
-MAIN_ARMS = ("raw", "record")  # arms also asked the success question on its own; also the LLM judge's arms
-CHANGE_ARMS = ("record", "record_nopages")  # arms whose input lists changes, so each can be asked about
-DEFAULT_BUDGET = 40_000  # characters, roughly 11k tokens
+MAIN_ARMS = ("raw", "record")
+CHANGE_ARMS = ("record", "record_nopages")
+DEFAULT_BUDGET = 40_000
 
 
 def short_url(url: str | None) -> str:
@@ -84,7 +84,6 @@ def page_digest(tree: str) -> str:
             text = f"[{role} {name}] checked"
         else:
             continue
-        # A heading and its text child carry the same words; keep one.
         key = text.removeprefix("[heading] ")
         if text and key not in seen:
             lines.append(text)
@@ -119,7 +118,6 @@ def render(prepared: dict, arm: str, budget: int = DEFAULT_BUDGET) -> str:
     head = [f"TASK: {n['goal'].strip()}",
             f"AGENT FINAL ANSWER: {answer[:2000] if answer else '(none given)'}",
             f"FINAL URL: {short_url(last.get('url'))}"]
-    # Final page plus up to 12 earlier URLs; raw keeps first visits, the record keeps latest
     latest = arm != "raw"
     seen: dict[str, int] = {}
     for i, step in enumerate(steps[:-1]):
@@ -140,7 +138,7 @@ def render(prepared: dict, arm: str, budget: int = DEFAULT_BUDGET) -> str:
             blocks = [describe(c, i, short_url) for i, c in enumerate(shown, 1)]
             if len(prepared["changes"]) > len(shown):
                 blocks.append(f"({len(prepared['changes']) - len(shown)} further entries not listed)")
-            each = (budget // 3) // max(1, len(blocks))  # every change stays visible
+            each = (budget // 3) // max(1, len(blocks))
             sections.append(("CHANGES (clicks and key presses that may have changed something)",
                              "\n".join(clip(b, max(300, each)) for b in blocks) or "(none detected)"))
         sections.append(("REPETITION", json.dumps({k: loops[k] for k in ("distinct_states", "n_states", "revisits", "max_state_visits")})))
@@ -148,11 +146,10 @@ def render(prepared: dict, arm: str, budget: int = DEFAULT_BUDGET) -> str:
         digests = drop_boilerplate(digests)
         final_text = digests[0]
         earlier = [(f"--- step {i} {url}", body) for (i, url, _), body in zip(pages, digests[1:])]
-    if arm == "record_nopages":  # keep actions and changes, drop all page content
+    if arm == "record_nopages":
         final_text, earlier = "(page content removed)", []
     used = sum(len(x) for x in head) + sum(len(t) + len(b) + 6 for t, b in sections)
     room = max(2000, budget - used - 120)
-    # The final page gets at least 60% of what is left, more if earlier pages are short.
     earlier_size = sum(len(h) + len(b) + 2 for h, b in earlier)
     final_room = max(int(room * 0.6), room - earlier_size) if earlier else room
     sections.append(("FINAL PAGE", clip(final_text, final_room)))

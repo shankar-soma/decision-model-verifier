@@ -11,12 +11,10 @@ COMMIT_TARGET = re.compile(
     re.I,
 )
 CLICK_ACTIONS = {"click", "double_click"}
-# Links are mostly navigation, so only unambiguous state-changing link names count.
 LINK_COMMIT = re.compile(r"\b(?:add to (?:cart|wish ?list|compare)|delete|remove|submit|publish|merge|approve|fork|unstar|star|subscribe|unsubscribe|upvote|downvote)\b", re.I)
 CART_LINK = re.compile(r"link [^\n]*?My Cart(?: (\d+))?")
 ERROR_MESSAGE = re.compile(r"required|weren.t entered|\berror\b|could not|cannot|can.t|invalid|failed|not available|please (?:enter|select|specify)", re.I)
-MAX_CHANGES = 12  # each listed change gets its own question
-# Buttons that only move around or change what is shown. Matched on the whole name, so "Close issue" still counts.
+MAX_CHANGES = 12
 UI_ONLY = re.compile(r"^(?:search|go|close|cancel|dismiss|next|previous|prev|back|menu|all|filters?|sort|more|"
                      r"exit fullscreen|zoom in|zoom out|(?:expand|collapse|show|hide|toggle|view)\b.*)$", re.I)
 CHOICE_ROLES = {"radio", "checkbox", "option", "LabelText"}
@@ -65,7 +63,7 @@ def difference(before: list[str], after: list[str]) -> list[str]:
         if remaining[line]:
             remaining[line] -= 1
             continue
-        words = line.split("] ", 1)[-1]  # a heading or button and its text child say the same thing
+        words = line.split("] ", 1)[-1]
         if words not in seen:
             out.append(line)
             seen.add(words)
@@ -112,11 +110,10 @@ def _could_change(action: dict, visible: bool, signalled: bool, fields: dict) ->
     if role == "button" and UI_ONLY.match(name):
         return False
     if role == "link" and name.lower() == "submit" and not fields:
-        return False  # a "Submit" link with nothing entered opens a form
+        return False
     if signalled or role == "switch":
         return True
     if role == "button":
-        # A submit that silently failed still counts as an attempt.
         return visible or bool(COMMIT_TARGET.search(name))
     if role in ("link", "menuitem"):
         return bool(LINK_COMMIT.search(name))
@@ -127,7 +124,7 @@ def build_changes(raw_steps: list[dict[str, Any]], normalized: dict[str, Any]) -
     trees = [tree_of(step) for step in raw_steps]
     lines = [page_lines(tree) for tree in trees]
     alerts = [messages(tree) for tree in trees]
-    pending: dict[str, dict[str, str]] = {}  # per page: values entered and not yet submitted
+    pending: dict[str, dict[str, str]] = {}
     changes: list[dict[str, Any]] = []
     for step in normalized["steps"]:
         action, url = step["action"], step["url_before"] or ""

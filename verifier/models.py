@@ -10,9 +10,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 JEV_MODEL = "jev-1.14.0"
-JEV_USD_PER_M = 0.042  # input tokens; output free. Check before reporting.
+JEV_USD_PER_M = 0.042
 LLM_MODEL = "Qwen/Qwen3.8-27B"
-# Output limit for the LLM (600 cut off some verdicts)
 LLM_MAX_TOKENS = 2000
 
 
@@ -78,7 +77,6 @@ def llm_request(text: str, system: str, model: str, url: str) -> dict:
     seconds = time.perf_counter() - start
     choice = out["choices"][0]
     p = verdict_probability((choice.get("logprobs") or {}).get("content") or [])
-    # An answer with no readable verdict counts as "no" (not successful, as in the official scorer).
     return {"values": {"p": 0.0 if p is None else p}, "parsed": p is not None,
             "usage": out.get("usage") or {}, "seconds": seconds, "text": choice["message"].get("content")}
 

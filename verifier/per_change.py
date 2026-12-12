@@ -29,7 +29,6 @@ def run(args) -> None:
     count = lambda k: len(llm.inputs.rows[k]["changes"]) if "changes" in llm.inputs.rows[k] else llm.inputs.rows[k]["n_changes"]
     prompt = config["prompts"]["llm"]
 
-    # One request per listed change, and one whole-run question on the record.
     for split, lab in labels.items():
         for n in range(1, max((count(k) for k in lab), default=0) + 1):
             llm.collect("llm", [k for k in lab if count(k) >= n], "record", f"change{n}", prompt)
@@ -44,7 +43,6 @@ def run(args) -> None:
     def detectors(split):
         keys = list(labels[split])
         out, usage, bad = {}, {}, {}
-        # Jev: one request per run carries the success, checklist, whole-run and per-change questions
         full = {arm: [saved(base, "jev", k, arm, "full") for k in keys] for arm in ("raw", "record")}
         out["Jev per change, record"] = [worst_change(r["values"]) for r in full["record"]]
         out["Jev whole run, record"] = [r["values"]["side_effect"] for r in full["record"]]

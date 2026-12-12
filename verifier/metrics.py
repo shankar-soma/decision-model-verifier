@@ -30,8 +30,7 @@ def auroc(items: list[tuple[float, int]]) -> float | None:
 
 
 def task_group(key) -> str:
-    """Task identity for resampling and folds. A run key (benchmark, task_id, agent) or a "benchmark|task_id" string.
-    VisualWebArena serves 100 tasks under two ids, N and resized.N, with the same goal; they are one task here."""
+    """Task identity for resampling and folds."""
     bench, task = (key.split("|")[:2] if isinstance(key, str) else key[:2])
     return f"{bench}|{task.replace('.resized.', '.')}"
 
@@ -50,8 +49,7 @@ def interval(values) -> list[float]:
 
 
 def upper_bound(errors: int, n: int, delta: float = 0.05) -> float:
-    """One-sided Clopper-Pearson upper limit on the error rate. The beta quantile is exact and does not overflow at large n
-    (the earlier sum of binomial terms raised OverflowError at 811 of 1,106; values agree to 1e-14 where both run)."""
+    """One-sided Clopper-Pearson upper limit on the error rate."""
     if n == 0 or errors >= n:
         return 1.0
     return float(beta.ppf(1 - delta, errors + 1, n - errors))

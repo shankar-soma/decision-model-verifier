@@ -58,12 +58,12 @@ SUCCESS_ONLY = {'Rule-based (functional)': ('functional', parse_functional), 'AE
 def _read(path: Path, parser):
     try:
         return parser(json.loads(path.read_text(encoding="utf-8")))
-    except Exception:  # an unreadable judgment file counts as no verdict
+    except Exception:
         return None
 
 
 def build(judgments: Path, out: Path) -> None:
-    folders: dict[str, list] = defaultdict(list)  # judge name -> (benchmark, agent, folder)
+    folders: dict[str, list] = defaultdict(list)
     for benchmark in sorted(p for p in judgments.iterdir() if p.is_dir()):
         for experiment in sorted(p for p in benchmark.iterdir() if p.is_dir()):
             for judge in sorted(p for p in experiment.iterdir() if p.is_dir()):
@@ -74,7 +74,7 @@ def build(judgments: Path, out: Path) -> None:
             sample = next(iter(places[0][2].glob("*.json")), None)
             parsed = _read(sample, parse_generic) if sample else None
             if not parsed or not {"success", "side", "loop"} <= set(parsed):
-                continue  # not an LLM judge with the benchmark's tagged format
+                continue
             for benchmark, agent, folder in places:
                 for path in folder.glob("*.json"):
                     row = {"judge": name, "benchmark": benchmark, "model_name": agent, "task_id": path.stem}

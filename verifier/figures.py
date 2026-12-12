@@ -18,12 +18,12 @@ STYLE = {"font.family": "serif", "mathtext.fontset": "cm", "font.size": 8, "pdf.
 def tokens_f1(report: dict, out: Path) -> None:
     """Success F1 against mean input tokens per run."""
     fig, ax = plt.subplots(figsize=(5.5, 2.9))
-    ours = [  # label, system in the report, cost row, colour, marker, label offset
+    ours = [
         ("Jev, short record", "Jev, record", "Jev, record", BLUE, "o", (-8, 9)),
         ("Jev, raw input", "Jev, raw", "Jev, raw", BLUE, "s", (-12, -13)),
         ("Qwen, raw input", "LLM judge, raw (baseline)", "LLM judge, raw (baseline)", ORANGE, "s", (7, -3)),
         ("Full system", "Ours (full)", "Ours (full)", BLUE, "D", (4, 8))]
-    released = [  # label, name in the benchmark paper, name of its judge files, marker, label offset
+    released = [
         ("GPT-4o", "GPT-4o (A)", "gpt-4o-noscreen", "^", (7, 0)),
         ("Qwen2.5-VL", "Qwen2.5-VL (A)", "qwen-2.5-vl-noscreen", "^", (-18, 7)),
         ("Claude 3.7", "Claude 3.7 Sonnet (A)", "claude-3.7-sonnet-noscreen", "^", (7, 3)),
@@ -124,7 +124,7 @@ def draw(results: Path, out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     read = lambda name: json.loads((results / name).read_text())
     report = read("main/test_report.json")
-    if not report.get("released_usage"):  # rebuilt without the judgment files: use our published token counts
+    if not report.get("released_usage"):
         report["released_usage"] = json.loads((ROOT / "results" / "main" / "test_report.json").read_text())["released_usage"]
     tokens_f1(report, out)
     ablation_full(report, out)
@@ -136,7 +136,7 @@ def draw(results: Path, out: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Judge recorded web agent runs for success and side effects.", formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--out", type=Path, default=ROOT / "paper" / "icml" / "figs")
+    parser.add_argument("--out", type=Path, default=ROOT / "outputs" / "figs")
     args = parser.parse_args()
     draw(args.results, args.out)
 

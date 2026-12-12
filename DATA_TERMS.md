@@ -13,7 +13,7 @@ What we changed or left out before submitting:
   `python -m verifier prepare` rebuilds them from the trajectories.
 - Email addresses in model answers and review files are replaced by `[email]`. No score or label was changed.
 
-## Graph verifier files (added later, on the `surendra` branch)
+## Graph verifier files
 
 `outputs/graph/` holds the graph verifier's model answers, scores and evaluations. Files that copy page content are
 not committed, for the same reason as `inputs.jsonl`:

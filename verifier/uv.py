@@ -1,20 +1,4 @@
-"""Microsoft's Universal Verifier (MMRubricAgent in ../fara) as a baseline on AgentRewardBench.
-
-UV itself runs via fara's verify_trajectories.py; this module prepares its inputs and scores its outputs.
-UV sees what our judges see: goal, actions, the page after each action, final answer. Never the agent's reasoning
-(the dataset has it; left out on purpose), the accessibility tree, labels or rewards. The start page is not sent.
-
-  python -m verifier.uv pick    --split dev --per-benchmark 2 --out results/uv/runs/dev_pilot.json
-  python -m verifier.uv shard   --split test --size 79 --out-dir results/uv/runs/test_shards
-  python -m verifier.uv fetch   --runs results/uv/runs/dev_pilot.json --data $D
-  python -m verifier.uv convert --runs results/uv/runs/dev_pilot.json --data $D --out $UV/dev_pilot
-  python -m verifier.uv meter   --label "pilot start" --out $UV/usage.jsonl
-  python ../fara/webeval/scripts/verify_trajectories.py --input $UV/dev_pilot --task-data $UV/dev_pilot/tasks.json \
-      --task-data-format om2w --eval-config results/uv/endpoint/qwen.json \
-      --judge-model Qwen/Qwen3.8-27B --o4mini-model Qwen/Qwen3.8-27B --processes 4
-  python -m verifier.uv collect --uv-dir $UV/dev_pilot --runs results/uv/runs/dev_pilot.json --out $UV/dev_pilot_scored \
-      --backend-note "G4, bf16, vLLM 0.34.0, thinking off"
-"""
+"""Microsoft's Universal Verifier (MMRubricAgent in ../fara) as a baseline on AgentRewardBench."""
 from __future__ import annotations
 
 import argparse
@@ -60,14 +44,14 @@ def to_fara(action: dict) -> tuple[str, dict]:
         name, out["url"] = "visit_url", args[0] if args else None
     elif kind == "go_back":
         name = "history_back"
-    elif kind == "scroll":  # BrowserGym: positive dy scrolls down; Fara: positive pixels scroll up
+    elif kind == "scroll":
         dy = args[1] if len(args) > 1 and isinstance(args[1], (int, float)) else None
         name, out["pixels"] = "scroll", -dy if dy is not None else None
     elif kind == "send_msg_to_user":
         name, out["status"] = "terminate", "success"
     elif kind == "report_infeasible":
         name, out["status"] = "terminate", "failure"
-    else:  # noop, tab operations and anything else
+    else:
         name = "wait"
     return name, {"action": name, **out}
 
@@ -81,15 +65,15 @@ def write_run(key: tuple, data: dict, folder: Path, screenshots: Path) -> tuple[
         kinds[step["action"]["type"]] += 1
         events.append({"action": name, "arguments": arguments, "url": step["url_before"]})
         said = {"send_msg_to_user": "text", "report_infeasible": "reason"}.get(step["action"]["type"])
-        if said:  # the agent's message to the user, passed by position or by name
+        if said:
             text = (step["action"]["args"] or [None])[0] or step["action"]["kwargs"].get(said)
             if text:
                 answer = str(text)
-        after = step["observation_after"]  # the page after action i is raw step i (0-based)
+        after = step["observation_after"]
         if after is None:
             if i < len(steps):
                 raise SystemExit(f"{key}: action {i} has no following observation")
-            continue  # last action, no final observation
+            continue
         parts = Path(raw_steps[after]["screenshot_path"]).parts
         source = screenshots.joinpath(*parts[parts.index("screenshots") + 1:])
         if not source.exists():
@@ -134,8 +118,7 @@ def shard(args) -> None:
 
 
 def meter(args) -> None:
-    """Append one snapshot of the vLLM server's cumulative counters (tokens, requests) with a label and time.
-    Differences between snapshots give tokens and wall time per shard; UV itself does not record usage."""
+    """Append one snapshot of the vLLM server's cumulative counters (tokens, requests) with a label and time."""
     from urllib.request import urlopen
     import time
     text = urlopen(args.server.rstrip("/") + "/metrics", timeout=30).read().decode()
@@ -210,7 +193,6 @@ def read_run(folder: Path) -> dict:
         earned, top = inner["rubric_total_earned_points"], inner["rubric_total_max_points"]
     except (KeyError, TypeError, ValueError):
         return row
-    # UV writes score 0 when its outcome step returned nothing: no verdict, not a "no".
     if inner.get("success_criterion", "outcome") == "outcome" and inner.get("outcome_success") is None:
         return row
     row.update(verdict=int(payload["score"]), rubric_score=float(earned) / float(top) if top else None)
@@ -236,8 +218,7 @@ MIDTERM = ROOT / "results" / "uv" / "runs" / "midterm_seen.json"
 
 
 def outcome(row: dict, reported: bool) -> str:
-    """completed; model_abstention (UV finished, no usable verdict); execution_failure (UV gave up on the run with an
-    error); not_run. UV writes its report only when a whole invocation ends, so only score files prove a run finished."""
+    """completed; model_abstention (UV finished, no usable verdict); execution_failure (UV gave up on the run with an error); not_run."""
     if row["scored"]:
         return "completed" if row["verdict"] is not None and row["rubric_score"] is not None else "model_abstention"
     return "execution_failure" if reported else "not_run"
@@ -247,7 +228,7 @@ def score_systems(done: list[dict]) -> dict:
     keys = [tuple(r["key"]) for r in done]
     y = np.array([r["label"] for r in done])
     verdict = np.array([r["verdict"] for r in done], dtype=float)
-    systems = {"UV outcome verdict (binary)": (None, verdict >= 0.5),  # yes/no only: an AUROC would just be balanced accuracy
+    systems = {"UV outcome verdict (binary)": (None, verdict >= 0.5),
                "UV rubric score (process)": (np.array([r["rubric_score"] for r in done]), None)}
     for name, (score, threshold) in saved_scores(keys).items():
         systems[name] = (score, score >= threshold)
@@ -258,9 +239,9 @@ def score_systems(done: list[dict]) -> dict:
         if score is not None:
             row["auroc"] = auroc(list(zip(score.tolist(), y.tolist())))
             boot = [auroc(list(zip(score[i].tolist(), y[i].tolist()))) for i in samples]
-            boot = [v for v in boot if v is not None]  # a resample with one class has no AUROC
+            boot = [v for v in boot if v is not None]
             row["auroc_ci95"] = interval(boot) if boot else None
-        if pred is not None:  # the rubric score has no frozen threshold; it is ranked only
+        if pred is not None:
             row.update(prf(pred, y))
             for m in ("precision", "recall", "f1"):
                 row[f"{m}_ci95"] = interval([prf(pred[i], y[i])[m] for i in samples])

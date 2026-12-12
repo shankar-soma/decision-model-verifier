@@ -6,7 +6,7 @@ from pathlib import Path
 import time
 
 from verifier import followup, folds, per_change, released, reproduce
-from verifier.data import ROOT, official
+from verifier.data import ROOT, long_path, official
 from verifier.graph import stage as graph_stage
 from verifier.models import JEV_USD_PER_M, LLM_MODEL, load_env
 from verifier.pipeline import collect_stage, devcheck, fit
@@ -37,12 +37,22 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--refit", action="store_true", help="overwrite config.json (only before the test report is seen)")
     parser.add_argument("--offline", action="store_true", help="never send a request; stop if a saved answer is missing")
     parser.add_argument("--mock", action="store_true", help="fake model answers, for testing the pipeline")
+    parser.add_argument("--data", type=Path, default=ROOT / "trajectories", help="reproduce: local AgentRewardBench folder, if you have one")
+    parser.add_argument("--stream", action="store_true", help="prepare: fetch runs with no local file from Hugging Face, one at a time")
+    parser.add_argument("--saved-llm", action="store_true", help="reproduce without a GPU: reuse our saved Qwen answers")
+    parser.add_argument("--graph", action="store_true", help="reproduce: also run the graph verifier (streams the test set, 26.7 GB)")
+    parser.add_argument("--graph-budget", type=float, default=6.0, help="reproduce --graph: Jev cap in dollars for the graph questions")
+    parser.add_argument("--judges", action="store_true", help="reproduce: compare with the released judges (downloads 3.7 GB)")
+    parser.add_argument("--check", action="store_true", help="reproduce --replay: also compare every rebuilt number with ours; exit 1 on a difference")
+    parser.add_argument("--replay", action="store_true", help="reproduce: only recompute from our saved answers (no data, key or GPU)")
     parser.add_argument("--split", choices=["dev", "test"], default="dev", help="graph stages: which split to run on")
-    parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()) / "arb_tmp", help="graph-fetch-build: where each raw file sits briefly")
+    parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()) / "arb_tmp", help="where each fetched raw file sits briefly")
     parser.add_argument("--chat-model", default="gpt-6-luna", help="OpenAI model for requirement extraction (graph-ask)")
     args = parser.parse_args(argv)
+    if args.judgments:
+        args.judgments = long_path(args.judgments)
     if args.stage == "reproduce":
-        args.out = args.out or ROOT / "outputs" / f"reproduce_{time.strftime('%Y%m%d_%H%M%S')}"
+        args.out = args.out or ROOT / "outputs" / (f"reproduce_{time.strftime('%Y%m%d_%H%M%S')}" if args.replay else "fresh_run")
     elif args.out is None:
         parser.error("--out is required")
     if args.stage == "per-change" and args.per_change_out is None:
@@ -58,7 +68,6 @@ def prepare_stage(runner: Runner) -> None:
     print(f"prepared {len(keys)} runs")
     if not all("texts" in rows[k] for k in keys):
         return
-    # Rough upper estimate of the whole Jev stage (3 characters per token).
     chars = sum(sum(len(rows[k]["texts"][a]) for a in INPUT_ARMS) + sum(len(rows[k]["texts"][a]) for a in MAIN_ARMS)
                 + len(CHANGE_QUESTION) * len(rows[k]["changes"]) * len(CHANGE_ARMS) + 4000 for k in keys)
     print(f"jev stage, rough upper estimate: ${chars / 3 * JEV_USD_PER_M / 1e6:.2f}")

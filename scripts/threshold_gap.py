@@ -1,14 +1,4 @@
-"""How much does test F1 depend on where the cut sits inside its dev gap? (methods audit, finding 3; free, saved scores)
-
-Every cut is the midpoint between two neighbouring dev scores (`verifier.metrics.best_threshold`). Any cut inside that
-gap gives the same dev F1, so dev cannot choose between them, but test scores that fall inside the gap can change test
-F1. For each reported method this prints test F1 at the reported cut and at both ends of the gap (accept scores above
-the lower dev score; accept scores at or above the upper one), and how many test runs fall inside the gap.
-
-Usage (from the repository root; needs outputs/graph unpacked: python -m verifier.graph.unpack):
-  python scripts/threshold_gap.py
-Writes results/threshold_gap.json and .txt. Exploratory: a reanalysis of saved test scores, no model calls.
-"""
+"""How much does test F1 depend on where the cut sits inside its dev gap? (methods audit, finding 3; free, saved scores)"""
 from __future__ import annotations
 
 import argparse
@@ -33,8 +23,8 @@ def gap_row(dev_s, dev_y, test_s, test_y, cut) -> dict:
     lo = float(below.max()) if below.size else None
     hi = float(above.min()) if above.size else None
     f1 = lambda pred, y: 100 * prf(pred, y)["f1"]
-    low_end = (test_s > lo) if lo is not None else np.ones_like(test_s, dtype=bool)  # loosest cut in the gap
-    high_end = (test_s >= hi) if hi is not None else np.zeros_like(test_s, dtype=bool)  # strictest cut in the gap
+    low_end = (test_s > lo) if lo is not None else np.ones_like(test_s, dtype=bool)
+    high_end = (test_s >= hi) if hi is not None else np.zeros_like(test_s, dtype=bool)
     inside = ((test_s > (lo if lo is not None else -np.inf)) & (test_s < (hi if hi is not None else np.inf))).sum()
     dev_f1s = {f1(dev_s >= cut, dev_y), f1(dev_s > lo, dev_y) if lo is not None else None, f1(dev_s >= hi, dev_y) if hi is not None else None}
     assert len({round(v, 9) for v in dev_f1s if v is not None}) == 1, "dev F1 must be the same anywhere in the gap"
@@ -85,7 +75,6 @@ def main() -> None:
     methods[("loop", "Jev, looping question, record (control)")] = (
         *stage1("dev", "trajectory_looping", f), *stage1("test", "trajectory_looping", f), control_cuts["loop_record"])
 
-    # Graph verifier: recompute every saved variant score exactly as the test stage did.
     args = argparse.Namespace(out=ROOT / "outputs" / "graph")
     frozen = json.loads((ROOT / "results" / "graph" / "frozen_config.json").read_text(encoding="utf-8"))
     _, _, dev_y, dev_v, dev_base, _ = stage._variants(args, "dev")

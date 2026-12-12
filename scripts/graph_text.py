@@ -1,12 +1,4 @@
-"""Rebuild the graph text Jev read for "graph, whole-run, wording 1" and save it for the Qwen judge.
-
-Run from a checkout of the surendra branch (it needs verifier/graph and outputs/graph), with no API key:
-  python /path/to/scripts/graph_text.py dev  /path/to/data/graph_text_dev.jsonl.gz
-  python /path/to/scripts/graph_text.py test /path/to/data/graph_text_test.jsonl.gz
-
-Same calls, in the same order, as verifier.graph.stage.ask_stage. Before writing, it checks that every text is
-byte-identical to the one Jev read, by recomputing the request id saved with Jev's answer.
-"""
+"""Rebuild the graph text Jev read for "graph, whole-run, wording 1" and save it for the Qwen judge."""
 import gzip
 import json
 import os
@@ -14,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, ".")
-os.environ.pop("OPENAI_API_KEY", None)  # everything must come from saved files; a cache miss stops the script
+os.environ.pop("OPENAI_API_KEY", None)
 
 from verifier.data import read_jsonl
 from verifier.graph.embed import Embedder

@@ -12,12 +12,11 @@ def questions_for(count: int, arm: str, qset: str, prompt: str) -> dict[str, str
     if qset.startswith("review"):
         return {"unwanted": REVIEW_PROMPT}
     if qset.startswith("change"):
-        return {"unwanted": CHANGE_QUESTION.format(n=int(qset[len("change"):])) + DATA_NOTE}  # Jev's exact wording
+        return {"unwanted": CHANGE_QUESTION.format(n=int(qset[len("change"):])) + DATA_NOTE}
     if qset == "main":
         return {"success": PROMPTS[prompt]}
     if qset == "side":
         return {"side_effect": SIDE_QUESTION + DATA_NOTE}
-    # "full": one request carries the success question, the checklist and the side-effect questions.
     out = {"success": PROMPTS[prompt], **{n: q + DATA_NOTE for n, q in CHECKLIST.items()},
            "side_effect": SIDE_QUESTION + DATA_NOTE}
     if arm in CHANGE_ARMS:

@@ -20,18 +20,18 @@ class AppendAfterInterruptedWrite(unittest.TestCase):
             stream.write(json.dumps(row) + "\n")
 
     def test_cut_off_line_is_dropped_and_next_answer_kept(self):
-        self.path.write_bytes(b'{"id": "a", "v": 1}\n{"id": "b", "v"')  # stopped mid-record
+        self.path.write_bytes(b'{"id": "a", "v": 1}\n{"id": "b", "v"')
         self.append({"id": "c", "v": 3})
         self.assertEqual([r["id"] for r in read_jsonl(self.path)], ["a", "c"])
 
     def test_complete_record_without_newline_is_kept(self):
-        self.path.write_bytes(b'{"id": "a", "v": 1}\n{"id": "b", "v": 2}')  # stopped before the newline
+        self.path.write_bytes(b'{"id": "a", "v": 1}\n{"id": "b", "v": 2}')
         self.append({"id": "c", "v": 3})
         self.assertEqual([r["id"] for r in read_jsonl(self.path)], ["a", "b", "c"])
 
     def test_cut_inside_a_character(self):
         self.path.write_bytes('{"id": "a", "t": "é"}\n{"id": "b", "t": "'.encode("utf-8") + "é".encode("utf-8")[:1])
-        self.assertEqual([r["id"] for r in read_jsonl(self.path)], ["a"])  # reading does not fail
+        self.assertEqual([r["id"] for r in read_jsonl(self.path)], ["a"])
         self.append({"id": "c"})
         self.assertEqual([r["id"] for r in read_jsonl(self.path)], ["a", "c"])
 

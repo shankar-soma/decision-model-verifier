@@ -1,16 +1,4 @@
-"""Accept / reject / review with two cut-offs on a judge's success score (exploratory: test was already used).
-
-The midterm plan had a third answer, "insufficient evidence", that sends a run to a person. This approximates it with
-a rule on the score, fixed before this script was first run:
-  accept if the score is at or above the lowest dev cut-off where at least 90% of the dev runs above it succeeded;
-  reject if the score is at or below the highest dev cut-off where at least 90% of the dev runs below it failed;
-  everything else goes to review. Both cut-offs are applied once to test.
-95% intervals resample whole tasks (`verifier.metrics.task_samples`), as everywhere else.
-
-Usage (from the repository root):
-  python scripts/review_band.py
-Writes results/review_band.json and .txt.
-"""
+"""Accept / reject / review with two cut-offs on a judge's success score (exploratory: test was already used)."""
 from __future__ import annotations
 
 import json

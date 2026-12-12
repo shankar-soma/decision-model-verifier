@@ -19,9 +19,6 @@ def dev_folds(keys: list[tuple], seed: int | None = None) -> np.ndarray:
     """Cross-validation fold of each dev run. All runs of one task share a fold."""
     tasks = [task_group(k) for k in keys]
     if seed is None:
-        # The saved folds (data/dev_folds.json) are frozen and keyed by task_group, so the two ids of a
-        # VisualWebArena twin share a fold. data/dev_folds_v1.json is the earlier split by raw task id,
-        # which put 8 twin tasks in two folds; it is kept only as a record.
         saved = json.loads((ROOT / "data" / "dev_folds.json").read_text())
         return np.array([saved[t] for t in tasks])
     unique = sorted(set(tasks))
@@ -79,10 +76,7 @@ def average_score(spec: dict, keys: list[tuple], data: dict) -> np.ndarray:
 
 
 def fit_logistic(x: np.ndarray, y: np.ndarray, folds: np.ndarray) -> tuple[dict, np.ndarray]:
-    """L2 logistic regression. Returns the weights and out-of-fold dev scores.
-
-    Features are standardized with the training rows of each fold only, so a held-out fold never shapes its own
-    scaling (reliability audit M2); the final model is scaled and fitted on all dev rows after C is chosen."""
+    """L2 logistic regression."""
     from sklearn.linear_model import LogisticRegression
 
     scale = lambda rows: (x[rows].mean(0), x[rows].std(0) + 1e-9)
@@ -116,8 +110,6 @@ def cascade(s1: np.ndarray, llm: np.ndarray, centre: float, width: float) -> tup
 
 
 def second_scores(spec: dict, keys: list[tuple], data: dict) -> np.ndarray:
-    # Qwen was only run on the raw input and the full record, so the "- change list" and "- page content" variants
-    # remove the part from Jev's input only; escalated runs still give Qwen the full record (reliability audit H2).
     return np.array([data["llm"]["raw" if spec["arm"] == "raw" else "record"][k] for k in keys])
 
 
@@ -136,7 +128,7 @@ def fit_variant(spec: dict, keys: list[tuple], y: np.ndarray, data: dict, featur
         threshold = best_threshold(final, y)
         options.append({"fraction": fraction, "width": width, "threshold": threshold, "dev_f1": prf(final >= threshold, y)["f1"]})
     top = max(o["dev_f1"] for o in options)
-    chosen = next(o for o in options if o["dev_f1"] >= top - 0.01)  # the cheapest option that is nearly best
+    chosen = next(o for o in options if o["dev_f1"] >= top - 0.01)
     return {**out, "centre": centre, **chosen}
 
 
