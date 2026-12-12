@@ -30,8 +30,8 @@ def run(args) -> None:
         folds = dev_folds(dev_keys, seed)
         for name, spec in VARIANTS.items():
             fitted = fit_variant(spec, dev_keys, dev_y, dev, features, folds)
-            _, pred, _ = score_variant(spec, fitted, keys, test, features)
-            table[name].append({**prf(pred, y), "second_judge_fraction": fitted["fraction"]})
+            _, pred, escalated = score_variant(spec, fitted, keys, test, features)
+            table[name].append({**prf(pred, y), "second_judge_test_share": float(escalated.mean())})
         if (seed + 1) % 10 == 0:
             print(f"  {seed + 1}/{SEEDS} splits")
 
@@ -47,7 +47,8 @@ def run(args) -> None:
         precision = np.array([r["precision"] for r in rows])
         entry = {"reported_f1": reported[name]["f1"], "f1_median": float(np.median(f1)),
                  "f1_min": float(f1.min()), "f1_max": float(f1.max()), "precision_median": float(np.median(precision)),
-                 "f1_by_split": [float(v) for v in f1]}
+                 "f1_by_split": [float(v) for v in f1],
+                 "second_judge_test_share_by_split": [r["second_judge_test_share"] for r in rows]}
         extra = ""
         if name != "Ours (full)":
             for metric, values, base in (("f1", f1, full_f1), ("precision", precision, full_precision)):
@@ -61,6 +62,9 @@ def run(args) -> None:
                      f"{100 * entry['f1_min']:6.1f} {100 * entry['f1_max']:6.1f}{extra}")
     result["full_beats_jev_alone_share"] = float((full_f1 > alone["f1"]).mean())
     lines += ["", f"Full system F1 above Jev alone in {result['full_beats_jev_alone_share']:.0%} of splits."]
+    shares = result["variants"]["Ours (full)"]["second_judge_test_share_by_split"]
+    lines.append(f"Full system sends test runs to the second judge in {sum(s > 0 for s in shares)} of {SEEDS} splits, "
+                 f"at most {max(shares):.0%} of the runs.")
     for name, entry in result["variants"].items():
         if name != "Ours (full)":
             lines.append(f"{name:30s} F1 above full in {entry['f1_change']['share_above_zero']:4.0%} of splits, "

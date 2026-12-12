@@ -82,7 +82,7 @@ def fold_splits(folds: dict, out: Path) -> None:
     rows = [("Full system", "Ours (full)")] + [("No " + label[0].lower() + label[1:], name) for label, name in PARTS]
     rows[1] = ("Raw input, not short record", PARTS[0][1])
     rows[-1] = ("Average, not fitted combiner", PARTS[-1][1])
-    fig, ax = plt.subplots(figsize=(5.5, 2.9))
+    fig, ax = plt.subplots(figsize=(3.25, 2.2))
     for i, (_, name) in enumerate(rows):
         entry = folds["variants"][name]
         values = [100 * v for v in entry["f1_by_split"]]
@@ -91,11 +91,13 @@ def fold_splits(folds: dict, out: Path) -> None:
         ax.scatter(100 * entry["reported_f1"], i, s=42, marker="D", facecolor="none", edgecolor=ORANGE, linewidth=1.3, zorder=4)
     alone = 100 * folds["jev_record_alone"]["f1"]
     ax.axvline(alone, color=DARK, linewidth=0.8, linestyle=(0, (3, 2)))
-    ax.annotate("Jev alone", (alone, -0.9), xytext=(3, 0), textcoords="offset points", fontsize=7.2, color=DARK)
+    ax.annotate("Jev alone", (alone, -0.9), xytext=(-3, 0), textcoords="offset points", ha="right",
+                fontsize=7, color=DARK)
     ax.set_yticks(range(len(rows)), [label for label, _ in rows])
     ax.set_ylim(len(rows) - 0.5, -1.3)
     ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("Success F1 on test (dots: random dev splits, diamond: reported split)")
+    ax.tick_params(labelsize=7)
+    ax.set_xlabel("Success F1 on test", fontsize=7)
     ax.grid(True, axis="x", linewidth=0.4, color="#e4e4e4", zorder=0)
     fig.tight_layout()
     fig.savefig(out / "fold_splits.pdf")
